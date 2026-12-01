@@ -1,5 +1,12 @@
 # BangBang Web
 
+## v44 — 2026-12-02
+
+- Sửa collision của cổng/script gate khi hạ hoặc mở; cập nhật client và engine để đi xuyên được.
+- Đồng bộ packet gỡ gate khi chuyển stage PvE; sửa các barrier cửa công tắc ở map 402/403/406.
+- Huỷ tiến độ giữ xe nâng/công sự nếu tank bị khoá điều khiển, mất đường nhìn hoặc đổi mạng.
+
+
 ## v43 — 2026-12-01
 
 - Cập nhật tài nguyên theo SHA-256: dùng lại file không đổi thay vì xoá cache và tải toàn bộ lại.

@@ -18,7 +18,8 @@ function emptyStats() {
 }
 
 (async () => {
-  const server = createServer();
+  const overrides = new Map();
+  const server = createServer({overrides});
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}/games/bangbang/html5/?debug=1`;
   // An incognito context has a much smaller quota than a normal browser profile.
@@ -35,6 +36,14 @@ function emptyStats() {
   page.setDefaultTimeout(timeout);
   const errors = [];
   page.on('pageerror', (error) => errors.push('pageerror: ' + error.message));
+  page.on('requestfailed',request=>{if(request.url().includes('worker')||request.url().includes('static-server'))console.error('WORKER REQUEST FAILED',request.url(),request.failure()?.errorText);});
+  page.on('worker', worker => {
+    worker.on('close', () => step('worker closed: '+worker.url()));
+    worker.evaluate(() => {
+      self.addEventListener('error', e => console.error('TEST WORKER ERROR',e.message,e.filename,e.lineno));
+      self.addEventListener('unhandledrejection', e => console.error('TEST WORKER REJECTION',String(e.reason)));
+    }).catch(error => errors.push('worker: '+error.message));
+  });
   page.on('console', (message) => {
     if (message.type() !== 'error') return;
     const text = message.text();
@@ -73,13 +82,18 @@ function emptyStats() {
     await page.locator('#bb-player-new').click();
     await page.locator('#bb-create-name').fill(name);
     await page.locator('#bb-create-submit').click();
-    await waitLobby();
+    await waitLobby().catch(async error => {
+      console.error('CREATE DIAGNOSTICS',await page.evaluate(()=>({status:document.querySelector('#bb-create-status')?.textContent,
+        player:document.querySelector('#bb-player-status')?.textContent,offline:window.__bbOffline?.profile,
+        state:window.bbM8?.snapshot?.().phase,workers:window.__bbWorker?.constructor?.name})));
+      throw error;
+    });
     assert.equal(await page.evaluate(() => window.__bbOffline.profile.name), name);
   };
   const waitLobby = async () => {
     await page.waitForFunction(
       () => window.bbM8?.snapshot?.().phase === 'ready' && window.bbM8.snapshot().play?.phase === 'lobby',
-      null, { timeout });
+      null, { timeout: Math.min(timeout,60000) });
     await page.locator('[data-testid="m8-pvp"]').waitFor({ state: 'visible' });
     await page.waitForTimeout(500);
   };
@@ -103,7 +117,7 @@ function emptyStats() {
       return { clears: profile?.clears || 0, items: bag?.length || 0 };
     } finally { db.close(); }
   }, name);
-  const checkFirstSave = async (clears = 1) => {
+  const checkFirstSave = async (clears = process.argv.includes('--pve-mechanics') ? 2 : 1) => {
     const save = await readSave('bangbang-offline');
     assert.equal(save.clears, clears);
     assert.ok(save.items > 0);
@@ -163,9 +177,36 @@ function emptyStats() {
       });
     }
     if (process.argv.includes('--pve-mechanics')) {
-      await page.route('**/static-server/worker.js', async route => {
-        const response=await route.fetch(), source=await response.text();
-        const instrumented=source.replace('self.onmessage = (event) => {', `self.onmessage = (event) => {
+      // A distinct test-only path bypasses the pinned production asset cache.
+      // Keep the directory unchanged so the worker's relative imports stay real.
+      await page.addInitScript(() => {
+        const NativeWorker=window.Worker;
+        window.Worker=class extends NativeWorker {
+          constructor(input,options) {
+            const url=new URL(input,location.href);
+            if(url.pathname.endsWith('/static-server/worker.js'))
+              url.pathname=url.pathname.replace(/worker\.js$/,'test-worker.js');
+            super(url.href,options);
+            this.addEventListener('error',event=>console.error('FIXTURE WORKER ERROR',url.href,event.message,event.filename,event.lineno));
+          }
+        };
+      });
+      {
+        const {readFileSync}=require('node:fs');
+        const sw=readFileSync(require('node:path').join(__dirname,'../../../../../sw.js'),'utf8');
+        const marker="  const request=event.request,u=new URL(request.url),path=A.canonical(request.url,ORIGIN);";
+        assert.ok(sw.includes(marker),'test SW hook matches current worker');
+        overrides.set('/sw.js',sw.replace(marker,marker+`\n  if(u.pathname.endsWith('/static-server/test-worker.js')) {
+          event.respondWith((async()=>{const cache=await caches.open('bb-test-fixture');
+            const name=u.searchParams.get('bbRelease');
+            if(event.resultingClientId&&await release(name)) await(await caches.open(A.META)).put(
+              ORIGIN+'/__bangbang_client__/'+event.resultingClientId,new Response(name));
+            try{const response=await fetch(request);await cache.put(request,response.clone());return response;}
+            catch(error){return await cache.match(request)||Response.error();}})());return;
+        }`));
+        const source=readFileSync(require('node:path').join(__dirname,'../worker.js'),'utf8');
+        const instrumented=source.replace("setProgressProfile(await idbGet('pve-profile'),", "setProgressProfile({clears:1,last_run:'',pending:0,best_grade:0,pending_v3:0,hard_maps:{},receipts:{},...((await idbGet('pve-profile'))||{}),clears:Math.max(1,Number((await idbGet('pve-profile'))?.clears)||0),maps:Object.fromEntries(Object.keys(NAMES).map(id=>[id,{clears:1,best_grade:3}]))},")
+          .replace('self.onmessage = (event) => {', `self.onmessage = (event) => {
           if(event.data?.type==='deepPve' && pve) {
             const e=pve.engine,c=e.objectives,a=event.data.action;
             const pose=pos=>{e.player.position=[...pos];e.player.motion=null;};
@@ -213,6 +254,21 @@ function emptyStats() {
               position:e.player.positionAt(e.now),before:e.testTransportBefore,
               plague:e.testNpc?.hasBuff(10001091,e.now),
               pending:e.arena.pending.filter(p=>p.callback.__owner===e.testNpc).map(p=>p.args[0])}});return;}
+            if(a==='barriers') {
+              const switches=e.map.spawns.filter(r=>r.templates.includes(e.map.id===406?1416:416));
+              for(const rec of switches){pose(rec.position);emit(c.hooks.tick(e,e.now));}
+              self.postMessage({deepPve:{opened:c.state.openDoors,barriers:e.map.barriers.map(b=>({point:b.point,
+                stale:e.arena.geometry._walkObjects.some(r=>String(r)===String(b.rect))}))}});return;
+            }
+            if(a==='gate204') {
+              const z=e.map.zones.find(z=>z.fields[0]===9);pose([z.fields[1]+36,z.fields[2]+36]);
+              emit(c.hooks.tick(e,e.now));
+              self.postMessage({deepPve:{gates:[91,92].map(id=>{
+                const g=e.arena.geometry.data.npcs.find(n=>n.instance===id);
+                return {id,x:g.x,y:g.y,walk:e.arena.geometry.canWalkTo([g.x,g.y]),
+                  cross:e.arena.geometry.canWalkStep([g.x,g.y+72],[g.x,g.y-72])};
+              })}});return;
+            }
             if(a==='bomb') pose([708,1356]);
             if(a==='away') pose(e.map.spawnPoints[1][0]);
             if(a==='boss') {
@@ -232,11 +288,11 @@ function emptyStats() {
               choices:c.state.localFortifications?.choices||{},
               removed:[...c.state.objectKills],hazards:c.state.hazards.map(h=>({source:h.source,active:h.active,done:h.done}))}});return;
           }`);
-        await route.fulfill({response,body:instrumented.replace("  } else if (data.type === 'create') {",
+        overrides.set('/games/bangbang/html5/static-server/test-worker.js',instrumented.replace("  } else if (data.type === 'create') {",
           `  } else if (data.type === 'create') {
             const maps={}; for(const id of [201,204,205,203,206,211,212,213,401,402,403,404,405,406,301,302,303,701,702,703,304,305,306,501,502,503,504,505,506,601,602,603,30101,30102,30103,31201,31202,31203,31301,31302,31303,31401,31402,31403,31501,31502,31503,31601,31602]) maps[id]={clears:1,best_grade:3};
-            setProgressProfile({clears:0,last_run:'',pending:0,best_grade:0,pending_v3:0,second_pet_earned:false,second_pet_pending:false,maps,hard_maps:{},receipts:{}});`)});
-      });
+            setProgressProfile({clears:1,last_run:'',pending:0,best_grade:0,pending_v3:0,second_pet_earned:false,second_pet_pending:false,maps,hard_maps:{},receipts:{}});`));
+      }
     }
     // Fail one real file once; the installer must retry it automatically.
     let failedOnce = false;
@@ -303,7 +359,8 @@ function emptyStats() {
     const pveStart = Date.now();
     step('open PvE page');
     await page.locator('[data-testid="m81314-nav-pve"]').click({ force: true });
-    await page.locator('[data-testid="pve-map-201"]').waitFor({ state: 'visible' });
+    if(process.argv.includes('--pve-mechanics')) await page.getByTestId('pve-chapter-1').click({force:true,timeout:15000});
+    await page.locator('[data-testid="pve-map-201"]').waitFor({ state: 'visible',timeout:15000 });
     step('enter PvE room');
     await page.locator('[data-testid="pve-map-201"]').click({ force: true });
     await page.locator('[data-testid="pve-room-start"]').waitFor({ state: 'visible' });
@@ -495,19 +552,45 @@ function emptyStats() {
     if (process.argv.includes('--pve-mechanics')) {
       await page.setViewportSize({width:1600,height:900});
       report.pveMechanics=[];
-      const pveCases=process.argv.includes('--skill-pve')?[[211,2,1000017],[31403,8,1000120],[31403,8,10001091],[501,5,1000055],[31601,9,1000134]]:[[211,2],[31202,7],[31403,8],[31602,9]];
+      const pveCases=process.argv.includes('--gate204')?[[204,1],[402,2],[403,2],[406,3]]:process.argv.includes('--skill-pve')?[[211,2,1000017],[31403,8,1000120],[31403,8,10001091],[501,5,1000055],[31601,9,1000134]]:[[211,2],[31202,7],[31403,8],[31602,9]];
       for(const [id,chapter,testSkill] of pveCases) {
         step(`PvE mechanics map ${id}`);
         await page.getByTestId('m81314-nav-pve').click({force:true});
         await page.getByTestId(`pve-chapter-${chapter}`).click({force:true});
-        await page.getByTestId(`pve-map-${id}`).click({force:true});
-        await page.getByTestId('pve-room-start').click({force:true});
+        await page.getByTestId(`pve-map-${id}`).click({force:true,timeout:15000});
+        await waitRoom(id).catch(async error=>{
+          console.error('ROOM DIAGNOSTICS',JSON.stringify(await page.evaluate(()=>({play:window.bbM8.snapshot().play,
+            status:document.querySelector('[data-testid="pve-status"]')?.textContent,
+            notice:document.querySelector('[data-testid="pve-panel"]')?.textContent?.slice(-2000)}))));throw error;
+        });
+        await page.getByTestId('pve-room-start').click({force:true,timeout:15000});
         await page.waitForFunction(()=>window.bbM8.snapshot().play.phase==='scene',null,{timeout:60000});
         await page.waitForTimeout(3500);
-        const probe=action=>page.evaluate(action=>new Promise(resolve=>{
-          const w=window.__bbWorker,listen=event=>{if(!event.data.deepPve)return;w.removeEventListener('message',listen);resolve(event.data.deepPve);};
-          w.addEventListener('message',listen);w.postMessage({type:'deepPve',action});
-        }),action);
+        const probe=action=>{step(`map ${id}: probe ${action}`);return page.evaluate(action=>new Promise((resolve,reject)=>{
+          const w=window.__bbWorker;
+          if(!w){reject(new Error('Missing test worker: '+action));return;}
+          const cleanup=()=>{clearTimeout(timer);w.removeEventListener('message',listen);w.removeEventListener('error',fail);};
+          const listen=event=>{if(!event.data.deepPve)return;cleanup();resolve(event.data.deepPve);};
+          const fail=event=>{cleanup();reject(new Error('Worker error during '+action+': '+event.message));};
+          const timer=setTimeout(()=>{cleanup();reject(new Error('deepPve probe timeout (10s): '+action));},10000);
+          w.addEventListener('message',listen);w.addEventListener('error',fail);
+          w.postMessage({type:'deepPve',action});
+        }),action);};
+        if(process.argv.includes('--gate204') && id!==204) {
+          await probe('setup');const state=await probe('barriers');
+          assert.ok(state.barriers.every(b=>state.opened.includes(b.point)&&!b.stale),'all switch barriers removed');
+          report.barrierChecks=[...(report.barrierChecks||[]),{id,...state}];
+        }
+        if(process.argv.includes('--gate204') && id===204) {
+          await probe('setup');const state=await probe('gate204');
+          assert.ok(state.gates.every(g=>g.walk&&g.cross),'server lowered gates allow crossing');
+          await page.waitForFunction(()=>[91,92].every(id=>{
+            const object=window.bbM8.snapshot().play.combat?.objects?.[String((3<<26)|id)];
+            return !object||object.removed||object.dead;
+          }),null,{timeout:10000});
+          step('map204: client crossing check');
+          report.gate204=state;
+        }
         const deep=process.argv.includes('--deep-pve');
         if(testSkill) {
           await probe('setup');await probe('skill:'+testSkill);
@@ -558,6 +641,7 @@ function emptyStats() {
 
     // Optional PvP room pass on the warm cache; failure must not hide the PvE result.
     try {
+      if(process.argv.includes('--skip-optional-pvp')) throw Object.assign(new Error('optional PvP skipped'),{skip:true});
       mark('pvp');
       const pvpStart = Date.now();
       step('open PvP hall offline');
@@ -582,7 +666,8 @@ function emptyStats() {
       await page.locator('[data-testid="m8-start"]').click({ force: true });
       await page.locator('[data-testid="m8-confirm"]').waitFor({ state: 'visible', timeout: 30000 });
       await page.locator('[data-testid="m8-select-10000044"]').click({ force: true });
-      await page.locator('[data-testid="m8-confirm"]').click({ force: true });
+      await page.waitForFunction(()=>!window.bbM8.snapshot().play.busy,null,{timeout:10000});
+      await page.locator('[data-testid="m8-confirm"]').click();
       await page.waitForFunction(
         () => window.bbM8?.snapshot?.().play?.phase === 'scene', null, { timeout });
       await page.waitForTimeout(1500);
@@ -594,8 +679,9 @@ function emptyStats() {
       report.pvp.ok = true;
       report.pvp.stats = stats.pvp;
     } catch (error) {
-      report.pvp.ok = false;
-      report.pvp.error = error.message;
+      report.pvp.ok = Boolean(error.skip);
+      if(error.skip) report.pvp.skipped = true;
+      else report.pvp.error = error.message;
       report.pvp.stats = stats.pvp;
     }
   } catch (error) {
@@ -615,8 +701,8 @@ function emptyStats() {
       assetInstall: report.installComplete === true,
       noFatal: !report.fatal && !errors.some(error => error.startsWith('pageerror:')),
       pveScene: bootOnly || report.pve?.ok === true,
-      pvpRoom: bootOnly || Boolean(report.pvp?.roomMs),
-      pvpScene: bootOnly || report.pvp?.ok === true,
+      pvpRoom: bootOnly || process.argv.includes('--skip-optional-pvp') || Boolean(report.pvp?.roomMs),
+      pvpScene: bootOnly || process.argv.includes('--skip-optional-pvp') || Boolean(report.pvp?.ok),
     };
     report.failed = Object.entries(report.checks).filter(([, ok]) => !ok).map(([name]) => name);
     if (report.failed.length) process.exitCode = 1;

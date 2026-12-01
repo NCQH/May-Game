@@ -26,8 +26,17 @@ function resolvePath(pathname) {
   return path.join(root, url.slice(1));
 }
 
-function createServer() {
+function createServer({ overrides = new Map() } = {}) {
   return http.createServer((request, response) => {
+    const pathname = (request.url || '/').split('?')[0];
+    if (overrides.has(pathname)) {
+      const body = overrides.get(pathname);
+      response.writeHead(200, {'Content-Type':'text/javascript; charset=utf-8',
+        'Content-Length':Buffer.byteLength(body),'Cache-Control':'no-store',
+        'Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp',
+        'Cross-Origin-Resource-Policy':'same-origin',...(pathname==='/sw.js'?{'Service-Worker-Allowed':'/'}:{})});
+      response.end(body); return;
+    }
     let file = resolvePath(request.url || '/');
     if (file.endsWith(path.sep) || (fs.existsSync(file) && fs.statSync(file).isDirectory())) file = path.join(file, 'index.html');
     file = path.resolve(file);

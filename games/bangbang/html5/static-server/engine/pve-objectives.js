@@ -468,6 +468,17 @@ function removeObjects(c, instances) {
       actor.hp = D(0);
       if (actor.info) { actor.info.hp = 0; actor.info.in_room = false; }
       actor.motion = null;
+    } else if (!c.state.removedOnce.has(instance)) {
+      // Script-only gates have snapshots but no actor. Remove their native
+      // rectangle too, otherwise the lowered gate remains an invisible wall.
+      const geometry = c.engine?.arena?.geometry;
+      const gate = geometry?.data?.npcs?.find(npc => num(npc.instance) === instance);
+      if (gate?.pve_gate && gate.width > 0 && gate.height > 0) {
+        const rect = gate.rectangle || [gate.x-gate.width/2,gate.y-gate.height/2,
+          gate.x+gate.width/2,gate.y+gate.height/2];
+        const arena = c.engine.arena;
+        arena.openedMapRects = [...(arena.openedMapRects || []), [...rect]];
+      }
     }
     if (!c.state.removedOnce.has(instance)) {
       c.state.removedOnce.add(instance);
@@ -667,6 +678,8 @@ function pendingHostiles(c) {
 
 function progressStages(c, now) {
   const id = c.id;
+  const packets = [];
+  const advance = wave => packets.push(...setStage(c, wave, now));
   if (c.chapter === 1 && CHAPTER1_STAGES[id]) {
     const stage = c.state.stage;
     if (id === 206 && stage === 5) {
@@ -696,7 +709,7 @@ function progressStages(c, now) {
       && !(DECOR[2] || []).includes(num(entry.npc.template)));
     if (!enemies && !pendingHostiles(c).length) {
       const wave = c.state.stage;
-      if (wave < stages[stages.length - 1]) setStage(c, stages[stages.indexOf(wave) + 1], now);
+      if (wave < stages[stages.length - 1]) advance(stages[stages.indexOf(wave) + 1]);
       else if (id === 402) c.state.won = true;
     }
   } else if (c.chapter === 3) {
@@ -711,7 +724,7 @@ function progressStages(c, now) {
     if (!enemies && !waiting) {
       const wave = c.state.stage;
       if (id === 405 && wave === 2 && c.state.claimedGuns.length < 2) return;
-      if (wave < stages[stages.length - 1]) setStage(c, stages[stages.indexOf(wave) + 1], now);
+      if (wave < stages[stages.length - 1]) advance(stages[stages.indexOf(wave) + 1]);
       else if (id === 404) c.state.won = true;
     }
   } else if (c.chapter === 4) {
@@ -719,7 +732,7 @@ function progressStages(c, now) {
     if (stages && c.state.stage < stages[stages.length - 1]
       && (c.map.spawns || []).filter((rec) => num(rec.wave) === c.state.stage)
         .every((rec) => completed(c, rec))) {
-      setStage(c, c.state.stage + 1, now);
+      advance(c.state.stage + 1);
     }
     if ([701, 703].includes(id) && c.state.stage === stages?.[stages.length - 1]
       && allCompleted(c)) c.state.won = true;
@@ -735,7 +748,7 @@ function progressStages(c, now) {
     if (count && c.state.stage < count
       && (c.map.spawns || []).filter((rec) => num(rec.wave) === c.state.stage)
         .every((rec) => completed(c, rec))) {
-      setStage(c, c.state.stage + 1, now);
+      advance(c.state.stage + 1);
     }
     const allClear = allCompleted(c) && !livingHostiles(c).length;
     if ([501, 502].includes(id) && c.state.stage === count && allClear
@@ -745,18 +758,19 @@ function progressStages(c, now) {
       && !liveSpawned(c.state).some((entry) => num(entry.npc.camp) === 0
         && !(DECOR[5] || []).includes(num(entry.npc.template)))) c.state.won = true;
     else if (id === 506 && c.state.stage === 1
-      && new Set(c.state.switches).size === 3) setStage(c, 2, now);
+      && new Set(c.state.switches).size === 3) advance(2);
   } else if (c.chapter === 6) {
     const count = STAGE_COUNT[id];
     if (count && c.state.stage < count
       && (c.map.spawns || []).filter((rec) => num(rec.wave) === c.state.stage)
         .every((rec) => completed(c, rec))) {
-      setStage(c, c.state.stage + 1, now);
+      advance(c.state.stage + 1);
     }
     if (id === 601 && c.state.stage === 5 && c.state.rescued.length) c.state.won = true;
   } else if (c.chapter === 7) {
     if (id === 31301 && allCompleted(c)) c.state.won = true;
   }
+  return packets;
 }
 
 // ------------------------------------------------------------- death handling
@@ -893,6 +907,13 @@ function fireFixed(c, npc, offset, now) {
     return arr(npc.shoot(skill, pos, dest, now, raw, { school: 'physical', basic: true }));
   }
   return [];
+}
+
+function openBarrier(c, point) {
+  const arena = c.engine.arena;
+  const rects = (c.map.barriers || []).filter(barrier => num(barrier.point) === num(point)).map(barrier => [...barrier.rect]);
+  arena.openedMapRects = [...(arena.openedMapRects || []), ...rects];
+  arena.rebuildGeometry?.();
 }
 
 function removeActorPackets(c, npc) {
@@ -1040,6 +1061,7 @@ function chapterMechanisms(c, now) {
         if (!rec || c.state.openDoors.includes(num(door))) continue;
         if (distance(pos, rec.position) > switchRadius(id, num(point))) continue;
         c.state.openDoors.push(num(door));
+        openBarrier(c, door);
         for (const entry of liveSpawned(c.state)) {
           if ([414, 415].includes(num(entry.npc.template))
             && num(entry.npc.info?.point) === num(door)) {
@@ -1080,6 +1102,7 @@ function chapterMechanisms(c, now) {
           (record.templates || []).map(num).includes(1416));
         if (rec && distance(pos, rec.position) <= 96) {
           c.state.openDoors.push(48);
+          openBarrier(c, 48);
           for (const entry of liveSpawned(c.state)) {
             if (num(entry.npc.template) === 1414) packets.push(...removeActorPackets(c, entry.npc));
           }
@@ -1391,6 +1414,15 @@ function spawnLocalVehicle(c, now) {
   return result.packets;
 }
 
+function canHold(c, center, radius, now) {
+  const player = c.engine.player, pos = playerPos(c, now), arena = c.engine.arena;
+  return isPlayerPresent(c.engine) && player.info?.in_room !== false
+    && !player.blocked?.('move', now) && !player.blocked?.('attack', now)
+    && distance(pos, center) <= radius
+    && (!arena.geometry?.wallContact || arena.geometry.wallContact(pos, center) === null)
+    && rectContact(pos, center, arena.waterRects?.(now) || []) === null;
+}
+
 export function forkliftTick(c, now) {
   if (!c.localMechanics || c.id !== FORKLIFT.MAP || c.state.won) return [];
   const state = c.state.localForklift;
@@ -1401,10 +1433,10 @@ export function forkliftTick(c, now) {
   const player = c.engine.player;
   const pos = playerPos(c, now);
   if (state.phase === 'capture') {
-    if (!isPlayerPresent(c.engine) || distance(pos, posOf(vehicle, now)) > FORKLIFT.CAPTURE_RADIUS) {
+    if (!canHold(c, posOf(vehicle, now), FORKLIFT.CAPTURE_RADIUS, now)) {
       state.capture = null; return packets;
     }
-    if (!state.capture || state.capture.owner !== player.id) {
+    if (!state.capture || state.capture.owner !== player.id || state.capture.generation !== player.generation) {
       state.capture = { owner: player.id, generation: player.generation, end: now + FORKLIFT.CAPTURE_MS };
       return packets;
     }
@@ -1424,11 +1456,11 @@ export function forkliftTick(c, now) {
     state.phase = 'driving'; state.clear = null;
     return packets;
   }
-  if (distance(pos, posOf(vehicle, now)) > FORKLIFT.CLEAR_RADIUS) {
+  if (!canHold(c, posOf(vehicle, now), FORKLIFT.CLEAR_RADIUS, now)) {
     state.clear = null; state.phase = 'driving'; return packets;
   }
   if (state.phase !== 'clearing') state.phase = 'clearing';
-  if (!state.clear || state.clear.owner !== player.id) {
+  if (!state.clear || state.clear.owner !== player.id || state.clear.generation !== player.generation) {
     state.clear = { owner: player.id, generation: player.generation, end: now + FORKLIFT.CLEAR_MS };
     return packets;
   }
@@ -1440,13 +1472,14 @@ export function forkliftTick(c, now) {
 }
 
 function fortificationTick(c, now) {
-  if (!c.localMechanics || c.id !== 31403 || !isPlayerPresent(c.engine)) return [];
+  if (!c.localMechanics || c.id !== 31403) return [];
   if (!c.state.localFortifications) {
     c.state.localFortifications = { choices: {}, pending: null };
   }
   const state = c.state.localFortifications;
   const player = c.engine.player;
   const pos = playerPos(c, now);
+  if (!canHold(c, pos, 0, now)) { state.pending = null; return []; }
   for (const [index, row] of FORT_ROWS.entries()) {
     if (state.choices[index] != null) continue;
     const [y, templates] = row;
@@ -1454,7 +1487,7 @@ function fortificationTick(c, now) {
       const front = side === 0 ? (pos[0] >= 480 && pos[0] <= 550) : (pos[0] >= 950 && pos[0] <= 1020);
       if (!front || Math.abs(pos[1] - y) > 64) continue;
       const pending = state.pending;
-      if (!pending || pending.row !== index || pending.side !== side || pending.owner !== player.id) {
+      if (!pending || pending.row !== index || pending.side !== side || pending.owner !== player.id || pending.generation !== player.generation) {
         state.pending = { row: index, side, owner: player.id, generation: player.generation,
           end: now + FORT_HOLD_MS };
         return [];
@@ -1473,6 +1506,7 @@ function fortificationTick(c, now) {
       return result.packets;
     }
   }
+  state.pending = null;
   return [];
 }
 
@@ -2287,7 +2321,7 @@ function tickObjectives(c, now) {
     && isPlayerPresent(c.engine)
     && distance(playerPos(c, now), [852, 324]) <= 120) c.state.won = true;
   const progression = progressStages(c, now);
-  if (c.chapter === 1 && progression) packets.push(...progression);
+  if (progression) packets.push(...progression);
   return packets;
 }
 
