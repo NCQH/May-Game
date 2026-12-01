@@ -5,6 +5,9 @@ const assert = require('node:assert/strict');
 const { chromium } = require('@playwright/test');
 const legacyFixture = require('../migrate/legacy-fixture.cjs');
 const { createServer } = require('./serve.cjs');
+const {mkdtempSync,rmSync}=require('node:fs');
+const {tmpdir}=require('node:os');
+const {join}=require('node:path');
 
 const readProfile = async () => {
   const db = await new Promise((resolve, reject) => {
@@ -31,7 +34,8 @@ const readProfile = async () => {
   const server = createServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({
+  const dataDir=mkdtempSync(join(tmpdir(),'bangbang-migration-'));
+  const browser = await chromium.launchPersistentContext(dataDir, {
     headless: true,
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
   });
@@ -45,13 +49,8 @@ const readProfile = async () => {
       if (/fonts\.(googleapis|gstatic)\.com|ERR_NAME_NOT_RESOLVED|favicon\.ico/.test(message.text())) return;
       errors.push('console: ' + message.text());
     });
-    // The browser smoke already downloads the whole release. Keep this fixture
-    // focused on migration; the worker and client can fetch other files locally.
-    await page.route('**/cache-manifest.json?v=27', async (route) => {
-      const response = await route.fetch();
-      const manifest = await response.json();
-      await route.fulfill({ response, json: { ...manifest, assets: manifest.essential } });
-    });
+    // Use the real complete hashed release: pinned workers cannot fetch files
+    // omitted by a shortened manifest. Persistent context provides full quota.
     await page.route('**/e2e-fixture.db', (route) => route.fulfill({
       status: 200, contentType: 'application/octet-stream', body: bytes,
     }));
@@ -133,6 +132,7 @@ const readProfile = async () => {
   } finally {
     await browser.close();
     server.close();
+    rmSync(dataDir,{recursive:true,force:true});
   }
 })().catch((error) => {
   console.error(error.stack || error);
