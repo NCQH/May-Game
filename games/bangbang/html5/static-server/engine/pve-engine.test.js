@@ -7,8 +7,9 @@ import {
 } from './pve-data.js';
 import { MAP201, rulesForMap } from './pve-rules.js';
 import { createData } from './data.js';
-import { ZERO } from './math.js';
+import { D, ZERO } from './math.js';
 import { PveEngine } from './pve-engine.js';
+import { advancePatrol } from './pve-ai.js';
 
 // --------------------------------------------------------------- catalogs
 const html5 = new URL('../../', import.meta.url);
@@ -50,6 +51,15 @@ function sceneCounts(body) {
   return { counts, total, length: body.byteLength };
 }
 
+// Production defaults to Math.random (a function); test RNGs are objects.
+for (const rng of [() => 0, { next: () => 0 }, { choice: list => list[0] }]) {
+  const actor = { routePoint: 1, logic: 0 };
+  assert.deepEqual(advancePatrol({ rng, map: {
+    logic: { flat: [{ id: 1, next: [2] }] },
+    paths: [{ ends: [1, 2], points: [[24, 24], [48, 24]] }],
+  } }, actor), [24, 24]);
+}
+
 // --------------------------------------------------- 1. spawns and templates
 assert.equal(m201.id, 201);
 assert.deepEqual(m201.spawnPoints, { 1: [[684, 2316]] });
@@ -86,7 +96,15 @@ const init = engine.drain();
 assert.ok(has(init, 1550), 'S1550 self snapshot');
 assert.ok(has(init, 1551), 'S1551 other list');
 assert.ok(has(init, 1561), 'S1561 actor stats');
-assert.equal(init.filter((frame) => frame[0] === 1556).length, 3, 'three gate objects');
+assert.equal(engine.mapObjects.length, 13, 'static crates/turrets installed');
+assert.equal(init.filter((frame) => frame[0] === 1556).length, 16, 'three gates + thirteen statics');
+const crate = engine.mapObjects.find((object) => object.instance === 27);
+assert.ok(crate, 'static crate instantiated');
+const cratePoint = [...crate.position];
+assert.equal(engine.arena.geometry.canWalkTo(cratePoint), false, 'static crate blocks walking');
+for (let i = 0; i < 4; i += 1) crate.commitHp(D(0), engine.now);
+assert.equal(crate.alive, false, 'four hits destroy the PvE crate');
+assert.equal(engine.arena.geometry.canWalkTo(cratePoint), true, 'destroyed crate stops blocking');
 assert.deepEqual(engine.tick(0), [], 'no battle tick during intro');
 const intro = engine.advance(3000);
 assert.equal(engine.now, 3000);
@@ -113,6 +131,12 @@ const deathFrames = engine.advance(50);
 assert.equal(engine.stage, 'waves');
 assert.equal(engine.pendingSpawns.length, 5, 'two waves + boss');
 assert.equal(engine.gatesOpen, true);
+assert.equal(engine.arena.geometry.canWalkTo(cratePoint), true, 'gate opening preserves destroyed crate path');
+for (const npc of engine.map.npcs.filter(npc => npc.pve_gate)) {
+  assert.equal(engine.arena.geometry.canWalkTo([npc.x,npc.y]), true, 'opened gate does not block');
+}
+engine.arena.rebuildGeometry();
+assert.equal(engine.arena.geometry.canWalkTo(cratePoint), true, 'repeated rebuild keeps paths open');
 assert.ok(has(deathFrames, 1566), 'S1566 ambush kill');
 const gateScene = deathFrames.filter((frame) => frame[0] === 1564)
   .map((frame) => sceneCounts(frame[1])).find((scene) => scene.counts[7] > 0);
@@ -195,6 +219,24 @@ assert.equal(loser.lives, 0);
 const loseIds = ids(loseFrames);
 for (const id of [1707, 1104, 1708]) assert.ok(loseIds.includes(id), `lose frame ${id}`);
 assert.ok(has(loseFrames, 1708));
+
+// Native runtime enables staged checkpoints only for chapters 2–4.
+for (const map of index.maps.values()) {
+  if (![2, 3, 4].includes(map.chapter)) continue;
+  const checkpointEngine = makeEngine({ map });
+  for (const stage of [0, ...map.respawns.map(row => row[3])]) {
+    checkpointEngine.objectives = { state: { stage } };
+    const eligible = map.respawns.filter(row => row[0] === 1 && row[3] <= stage);
+    const best = eligible.reduce((best, row) => !best || row[3] > best[3] ? row : best, null);
+    const expected = best ? best.slice(1, 3) : map.spawnPoints[1][0];
+    assert.deepEqual(checkpointEngine.arena.geometry.spawn(1, 0, { respawn: true }), expected);
+    const player = checkpointEngine.player;
+    player.hp = ZERO;
+    player.info.in_room = true;
+    player._respawn(checkpointEngine.now, player.generation);
+    assert.deepEqual(player.position, expected, `map ${map.id}, checkpoint stage ${stage}`);
+  }
+}
 
 console.log('PvE engine self-check OK');
 console.log(JSON.stringify({

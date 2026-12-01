@@ -97,10 +97,11 @@ export class M8UI {
     }
     const payment=this.imageButton('currency.payment','Nạp tiền chưa mở',null,0,(31-this.assets.ui.assets['currency.payment'].height)/2,{className:'m83-native-unavailable'});payment.disabled=true;this.wallet.append(payment);
     this.settings=actionButton('Cài đặt',()=>this.showSettings(),{testId:'m8-settings'});
-    this.exit=this.imageButton('public.returnSmall','Đăng xuất',()=>{
+    this.exit=this.imageButton('public.returnSmall','Đổi người chơi',()=>{
       if(this.pveRoomController?.interactionLocked)return;
       if(this.state?.play.phase==='room')return this.run(()=>this.client.leaveRoom());
       if(['hall','pve'].includes(this.screen))return this.navigate('lobby');
+      if(window.__bbOffline) return location.reload();
       return this.run(()=>this.client.logout());
     },719,7,{width:32,height:32,testId:'m8-logout'});
     this.exit.append(place(assetImage(this.assets.get('public.return'),''),-1,-1,34,34));

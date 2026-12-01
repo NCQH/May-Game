@@ -393,6 +393,21 @@ check('map 101 walls and spawns', () => {
   assert.ok(map.wallContact([600, 612], [600, 300]) !== null, 'inner wall not seen');
 });
 
+check('cumulative object removals preserve overlapping living copies', () => {
+  const rect = [100,100,172,172];
+  const map = new BattleMap({id:99,width:400,height:400,bounds:[36,36,364,364],
+    walls:[rect,rect], movementWalls:[rect,rect],
+    npcs:[{rectangle:rect},{rectangle:rect}]});
+  map.removeObjects([rect]);
+  map.removeObjects([rect]);
+  assert.equal(map.walls.length,1);
+  assert.equal(map.movementWalls.length,1);
+  assert.equal(map._walkObjects.length,1);
+  assert.equal(map.canWalkTo([136,136]),false);
+  map.removeObjects([rect,rect]);
+  assert.equal(map.canWalkTo([136,136]),true);
+});
+
 check('table_row adapter stringifies and indexes', () => {
   assert.equal(data.tableRow('TankUpTemplate_table.xml', { nTankId: 10000001, nLevel: 1 }).iHp, '1000');
   assert.equal(data.tableRow('SkillTemplate_table.xml', { nId: 1000114 }).iFlyRange, '600');

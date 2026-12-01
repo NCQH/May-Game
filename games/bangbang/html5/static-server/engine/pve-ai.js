@@ -58,7 +58,8 @@ const moving = (a, now) => Number(a.motionUntil || 0) > now;
 const choice = (world, list) => {
   if (!list.length) return null;
   if (world.rng && typeof world.rng.choice === 'function') return world.rng.choice(list);
-  return list[Math.floor((world.rng ? world.rng.next() : Math.random()) * list.length)];
+  const random = typeof world.rng === 'function' ? world.rng() : world.rng?.next?.() ?? Math.random();
+  return list[Math.floor(random * list.length)];
 };
 
 // ------------------------------------------------------------ geometry hooks

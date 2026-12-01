@@ -11,6 +11,8 @@
  * rows); rows may use numbers and are stringified exactly like storage.py.
  */
 
+import { PVP_TERRAIN } from '../../pvp_terrain.js';
+
 const TABLES = {
   tankBase: 'TankBaseTemplate_table.xml',
   tankUp: 'TankUpTemplate_table.xml',
@@ -74,6 +76,11 @@ function flattenStats(target, stats) {
 }
 
 function normalizeBlocks(raw) {
+  const native = PVP_TERRAIN[raw.mapId];
+  if (native) return {
+    walls: native.walls.map(rect => [...rect]),
+    movementWalls: native.movementWalls.map(rect => [...rect]),
+  };
   const walls = [], movementWalls = [];
   if (Array.isArray(raw.blocks) && raw.blocks.length) {
     for (const [x, y, width, height, value] of raw.blocks) {
@@ -84,6 +91,9 @@ function normalizeBlocks(raw) {
     }
     return { walls, movementWalls };
   }
+  // Map 12 has no terrain rectangles in native battle_map_12; its grid
+  // includes rendered NPC footprints, which must stay in the live layer only.
+  if (Number(raw.mapId) === 12) return { walls, movementWalls };
   const cell = 24;
   const columns = raw.columns || Math.trunc(raw.width / cell);
   for (const [index, value] of raw.gridCells || []) {
@@ -102,7 +112,23 @@ export function normalizeMapDefinition(raw, fallbackId = 0) {
     throw new Error(`Map ${fallbackId} has no verified geometry`);
   }
   const { walls, movementWalls } = normalizeBlocks(raw);
-  const npcs = raw.npcs || raw.staticNPCs || [];
+  const npcs = (raw.npcs || raw.staticNPCs || []).map(npc => {
+    const row = raw.npcTemplates?.[npc.template ?? npc.templateId];
+    const fields = row?.raw || row || {};
+    return { ...npc, type: npc.type ?? Number(fields.iType || 0),
+      width: npc.width ?? Number(fields.iWidth || 0),
+      height: npc.height ?? Number(fields.iHeight || 0) };
+  });
+  // Native walls include each NPC copy; BattleMap subtracts these from terrain
+  // and removes dead copies cumulatively without losing overlapping scenery.
+  for (const npc of npcs) {
+    if ([51, 52, 53].includes(npc.type) || !npc.width || !npc.height
+      || (Number(raw.mapId) === 70 && npc.script_only)) continue;
+    const rect = [npc.x - npc.width / 2, npc.y - npc.height / 2,
+      npc.x + npc.width / 2, npc.y + npc.height / 2];
+    walls.push(rect);
+    movementWalls.push([...rect]);
+  }
   return {
     id: Number(raw.mapId ?? fallbackId),
     width: raw.width,

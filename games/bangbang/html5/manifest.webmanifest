@@ -1,7 +1,7 @@
 {
   "name": "Bang Bang Offline",
   "short_name": "Bang Bang",
-  "description": "Bang Bang PvE offline (JavaScript engine; Pyodide opt-in via ?engine=py)",
+  "description": "Bang Bang PvE và PvP với bot, chạy trên trình duyệt",
   "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",

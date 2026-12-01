@@ -10,6 +10,9 @@ import { scenePacket } from '../arena.js';
 import { distance, pointAt, pyRound } from '../math.js';
 import { encodeS1554 } from '../protocol.js';
 import { AI_TANKS } from './tank-classes.js';
+import { repairContact } from './modes.js';
+import { mayaVisible } from '../../../maya_visibility.js';
+import { mayaGoal } from './maya.js';
 
 export const STEP = 24;
 export const DIRECTIONS = Object.freeze([
@@ -63,6 +66,14 @@ export class Navigation {
   }
 
   _clearKey(a, b) { return `${a[0]},${a[1]}|${b[0]},${b[1]}`; }
+
+  /** Geometry changed (a map object died): drop cached edges/components. */
+  invalidate() {
+    this.components.clear();
+    this.edges.clear();
+    this.clearCache.clear();
+    this.nearestCache.clear();
+  }
 
   clear(a, b) {
     const key = this._clearKey(a, b);
@@ -243,7 +254,11 @@ function targetKind(engine, observer, target, now) {
   if (!target || target === observer || !target.alive) return null;
   if (target.camp === observer.camp) return null;
   const info = target.info || {};
+  if (observer.info.map_spider && info.npc_template) return null;
   if (info.cow_object) return null;
+  if (observer.info.robo && engine.mapId === 35 && info.map_object) return null;
+  if (observer.info.base_robot && info.npc_template
+    && !info.base_robot && !info.base && !info.map_turret) return null;
   if (info.map_object && !(info.base || info.map_turret || info.bomb_cart)) return null;
   if (target.turret_locked && target.turret_locked()) return null;
   if (target.isUntargetable && target.isUntargetable()) return null;
@@ -257,18 +272,19 @@ function targetKind(engine, observer, target, now) {
 
 function visibleLine(engine, observer, target, now, radius, pos, exclude, start = null) {
   const from = start || observer.positionAt(now);
-  if (distance(from, pos) > radius) return false;
+  if (distance(from, pos) > radius || (engine.mapId === 1 && !mayaVisible(from, pos))) return false;
   return engine.arena.geometry.wallContact(from, pos, 0, { exclude }) === null;
 }
 
 /** server/bot_ai.observe: delayed samples from all allied observers. */
 export function observe(engine, actor, brain, now) {
   const previous = new Map((brain.observations || []).map((o) => [o.id, o]));
-  const scouts = [...engine.arena.actors.values()].filter((a) => a.alive
+  const npc = actor.info.robo || actor.info.base_robot || actor.info.mascot || actor.info.map_spider;
+  const scouts = npc ? [actor] : [...engine.arena.actors.values()].filter((a) => a.alive
     && a.camp === actor.camp && !a.info.npc_template);
   const starts = (scouts.length ? scouts : [actor])
     .map((a) => [a, a.positionAt(now)]);
-  const radius = 960;
+  const radius = actor.info.base_robot ? 650 : npc ? 600 : 960;
   const seen = [];
   for (const target of engine.arena.actors.values()) {
     const kind = targetKind(engine, actor, target, now);
@@ -288,7 +304,8 @@ export function observe(engine, actor, brain, now) {
     const sample = {
       id: target.id, generation: target.generation, pos,
       velocity, hp: ratio(target), observed_at: now,
-      objective: Boolean(kind.structure || kind.bomb_cart || kind.barrier),
+      objective: Boolean(kind.structure || kind.bomb_cart || kind.barrier || target.info.robo
+        || target.info.base_robot || target.info.mascot || target.info.totem),
       barrier: kind.barrier, structure: kind.structure, bomb_cart: kind.bomb_cart,
     };
     if (kind.structure) sample.turret_rect = target.map_rect || target.mapRect;
@@ -522,16 +539,75 @@ export function advanceGoal(engine, actor, brain, now) {
   return goal;
 }
 
+/** server/bot_ai.seek_repair: pick a reachable side of a same-camp repair box. */
+export function seekRepair(engine, actor, brain, seen, now) {
+  if (now < (actor.repair_ready_at || 0) || actor.hasBuff(10, now)) return false;
+  if (!engine.navigation) engine.navigation = new Navigation(engine.arena.geometry);
+  const nav = engine.navigation;
+  if (now >= (brain.repair_check_at || 0)) {
+    brain.repair_check_at = now + 1000;
+    const pos = actor.positionAt(now);
+    const threats = seen.map((s) => s.pos);
+    const friends = [...engine.arena.actors.values()]
+      .filter((a) => a.id !== actor.id && a.camp === actor.camp && a.alive && !a.info.npc_template)
+      .map((a) => a.positionAt(now));
+    const options = [];
+    for (const box of engine.arena.actors.values()) {
+      if (!box.alive || !box.repair_box || ![0, actor.camp].includes(box.camp)) continue;
+      const waiting = Boolean(box.repair) || [...engine.brains].some(([id, other]) =>
+        id < actor.id && other.repair_box === box.id
+        && engine.arena.actors.get(id)?.alive
+        && engine.arena.actors.get(id)?.camp === actor.camp
+        && (other.repair_check_at || 0) > now);
+      const [left, top, right, bottom] = box.map_rect;
+      const cx = box.position[0], cy = box.position[1];
+      const gap = waiting ? 144 : 36;
+      for (const candidate of [[left - gap, cy], [right + gap, cy],
+        [cx, top - gap], [cx, bottom + gap]]) {
+        const point = nav.nearest(candidate);
+        if (!point || (!waiting && !repairContact(engine.arena, box, point, now))) continue;
+        if (friends.some((p) => distance(point, p) < 64)) continue;
+        const danger = threats.reduce((sum, p) => sum + Math.max(0, 400 - distance(point, p)) * 3, 0);
+        options.push([distance(pos, point) + danger + (waiting ? 120 : 0), box.id, point]);
+      }
+    }
+    options.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    delete brain.repair_goal; delete brain.repair_box;
+    if (options.length) {
+      const source = nav.nearest(actor.positionAt(now));
+      const reachable = source ? nav.reachable(source) : new Set();
+      for (const [, ident, point] of options) {
+        if (!reachable.has(`${point[0]},${point[1]}`)) continue;
+        Object.assign(brain, { repair_box: ident, repair_goal: point,
+          repair_threats: threats, repathAt: 0 });
+        break;
+      }
+    }
+  }
+  if (!brain.repair_goal) return false;
+  brain.goal = brain.repair_goal;
+  return true;
+}
+
 // ----------------------------------------------------------------- decision
 export function decide(engine, actor, brain, seen, now) {
+  if (actor.info.robo || actor.info.base_robot || actor.info.mascot || actor.info.map_spider) {
+    return decideRobo(engine, actor, brain, seen, now);
+  }
   const pos = actor.positionAt(now);
   const nearby = seen.filter((s) => distance(pos, s.pos) < 960);
   const allies = [...engine.arena.actors.values()].filter((a) => a.alive
     && a.camp === actor.camp && !a.info.npc_template
     && !a.info.map_object && distance(pos, a.positionAt(now)) < 600);
   const tanks = nearby.filter((s) => !s.objective);
-  const objective = engine.mode ? engine.mode.goal(actor, brain, seen, now) : null;
+  const objective = mayaGoal(engine, actor, seen, now)
+    || (engine.mode ? engine.mode.goal(actor, brain, seen, now) : null);
   brain.objective = objective ? objective.kind : null;
+  if (ratio(actor) < 0.4 && !actor.hasBuff(10, now)
+      && seekRepair(engine, actor, brain, nearby, now)) {
+    brain.target = null;
+    return support(engine, actor, allies, now);
+  }
   if (!nearby.length) {
     brain.target = null;
     if (!brain.goal || !objective) {
@@ -630,6 +706,33 @@ function combat(engine, actor, brain, seen, nearby, allies, target, dest,
   return [];
 }
 
+function decideRobo(engine, actor, brain, seen, now) {
+  const pos = actor.positionAt(now);
+  const targets = actor.info.mascot ? [] : seen.filter(s =>
+    distance(pos, s.pos) <= (actor.info.base_robot ? 650 : 600));
+  if (targets.length) {
+    const target = targets.reduce((a, b) => distance(pos, a.pos) <= distance(pos, b.pos) ? a : b);
+    const reach = Number(actor.stats.nFireRange), dist = distance(pos, target.pos);
+    brain.target = target.id;
+    brain.goal = actor.info.base_robot || dist <= reach - 60 ? pos : target.pos;
+    return dist <= reach ? perform(engine, actor, 0, aim(engine, actor, target, now), target.id, now) : [];
+  }
+  brain.target = null;
+  if (!actor.routeQueue.length) {
+    const node = actor.info.logic?.find(node => node.id === actor.routePoint);
+    if (!node?.next.length) { brain.goal = pos; return []; }
+    const forward = node.next.filter(id => id !== actor.routePrevious);
+    const end = randChoice(engine, forward.length ? forward : node.next);
+    const edge = actor.info.paths.find(edge => edge.ends.includes(actor.routePoint) && edge.ends.includes(end));
+    if (!edge) { brain.goal = pos; return []; }
+    actor.routeQueue = edge.ends[0] === actor.routePoint ? [...edge.points] : [...edge.points].reverse();
+    actor.routePrevious = actor.routePoint; actor.routePoint = end;
+  }
+  while (actor.routeQueue.length && distance(pos, actor.routeQueue[0]) < 24) actor.routeQueue.shift();
+  if (actor.routeQueue.length) brain.goal = actor.routeQueue[0];
+  return [];
+}
+
 /** One PvP AI tick, called by the engine at 20 Hz. */
 export function tickBots(engine, now) {
   if (!engine.botsEnabled || !engine.botIds || !engine.botIds.size) return [];
@@ -638,7 +741,8 @@ export function tickBots(engine, now) {
   const packets = [];
   for (const id of engine.botIds) {
     const actor = engine.arena.actors.get(id);
-    if (!actor || !actor.alive || actor.info.npc_template) continue;
+    if (!actor || !actor.alive || (actor.info.npc_template
+      && !actor.info.robo && !actor.info.base_robot && !actor.info.mascot && !actor.info.map_spider)) continue;
     let brain = engine.brains.get(id);
     if (!brain || brain.generation !== actor.generation) {
       brain = {
@@ -653,7 +757,7 @@ export function tickBots(engine, now) {
       const seen = brain.observations || [];
       packets.push(...decide(engine, actor, brain, seen, now));
       if (engine.pk.finished) break;
-      evade(engine, actor, brain, now);
+      if (!actor.info.robo && !actor.info.base_robot && !actor.info.mascot) evade(engine, actor, brain, now);
       brain.observations = observe(engine, actor, brain, now);
       brain.bullets = observeBullets(engine, actor, now);
       brain.notice_at = now + randInt(engine, 180, 350);

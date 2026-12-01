@@ -1,20 +1,16 @@
 (() => {
   const tokenReady = new Promise((resolve) => { window.__bbOfflineResolve = resolve; });
   const profileReady = new Promise((resolve) => { window.__bbOfflineProfileResolve = resolve; });
+  let failWorker;
+  const workerFailure = new Promise((_, reject) => { failWorker = reject; });
+  workerFailure.catch(() => {});
   let token = null;
   let profile = {};
   const buffers = {};
   const sockets = { AUTH: null, GATE: null };
   const pending = { AUTH: [], GATE: [] };
   const inputQueue = { AUTH: [], GATE: [] };
-  // JavaScript engine is the default; ?engine=py (or bb-engine=py) opts into Pyodide.
-  const engine = (() => {
-    const query = () => new URLSearchParams(location.search).get('engine');
-    try { return (query() || localStorage.getItem('bb-engine')) === 'py' ? 'py' : 'js'; }
-    catch { return query() === 'py' ? 'py' : 'js'; }
-  })();
-  window.__bbEngine = engine;
-  const workerUrl = engine === 'py' ? './offline-worker.js' : './static-server/worker.js';
+  const workerUrl = './static-server/worker.js';
   let worker = null;
   const outbox = [];
   const post = (message) => { if (worker) worker.postMessage(message); else outbox.push(message); };
@@ -74,19 +70,17 @@
       migration = import('./static-server/migrate/migrate-save.js')
         .then((mod) => mod.migrateSaveFromIndexedDb({ initSqlJs: loadLegacySqlJs }))
         .then((result) => { window.__bbMigration = result; return result; })
-        .catch((error) => { window.__bbMigration = { migrated: false, error: String(error) }; console.warn('Legacy save migration skipped:', error); return null; });
+        .catch((error) => { migration = null; throw error; });
     }
     return migration;
   }
   let starting = null;
-  function start() {
-    if (worker) return worker;
+  function start(player) {
     if (starting) return starting;
-    starting = migrateLegacySave().then(() => {
-    if (worker) return worker;
-    // Read the profile after migration so a restored legacy character is used.
-    try { post({ type: 'init', profile: { name: localStorage.getItem('bb-character-name') || '', body: localStorage.getItem('bb-character-body') || '' } }); } catch {}
-    worker = new Worker(workerUrl, { type: 'module' });
+    profile = player;
+    starting = Promise.resolve().then(() => {
+    worker = new Worker(workerUrl, { type: 'module', name: player.id });
+    worker.postMessage({ type: 'init', profile: player });
     try { if (new URLSearchParams(location.search).get('debug') === '1') window.__bbWorker = worker; } catch {}
     worker.onmessage = (event) => {
       const data = event.data || {};
@@ -98,8 +92,18 @@
         for (const role of Object.keys(inputQueue)) { const q = inputQueue[role].splice(0); for (const bytes of q) writeFrame(role, bytes); }
         return;
       }
-      if (data.fatal) { console.error('Offline worker:', data.fatal); return; }
-      if (data.ready) { profile = data.profile || {}; window.__bbOfflineProfileResolve(profile); return; }
+      if (data.fatal) { failWorker(new Error(data.fatal)); return; }
+      if (data.profileName) {
+        profile.name = String(data.profileName);
+        try {
+          const key = 'bb-local-players';
+          const players = JSON.parse(localStorage.getItem(key) || '[]');
+          const me = players.find((row) => row.id === profile.id);
+          if (me) { me.name = profile.name; localStorage.setItem(key, JSON.stringify(players)); }
+        } catch {}
+        return;
+      }
+      if (data.ready) { window.__bbOfflineProfileResolve(data.profile || {}); return; }
       if (data.token) { token = String(data.token); window.__bbOfflineResolve(token); return; }
       if (data.role && data.out) {
         const bytes = Uint8Array.from(data.out);
@@ -113,7 +117,7 @@
         deliver(data.role, bytes);
       }
     };
-    worker.onerror = (event) => console.error('Offline worker error:', event.error?.stack || event.message || event);
+    worker.onerror = (event) => failWorker(new Error(event.message || 'Không khởi động được game.'));
     for (const message of outbox.splice(0)) worker.postMessage(message);
     return worker;
     });
@@ -122,18 +126,16 @@
 
   window.__bbOffline = {
     ready: profileReady,
-    start,
-    create(name, body) {
-      start();
-      // The Pyodide worker installs onmessage only after Python is ready; send
-      // create after ready so the message is not dropped.
-      profileReady.then(() => post({ type: 'create', name, body }));
-      return tokenReady;
+    migrateLegacySave,
+    async enter(player) {
+      await start(player);
+      // Wait until the worker has loaded this player's save before logging in.
+      await Promise.race([profileReady, workerFailure]);
+      post({ type: 'create', name: player.name, body: player.body });
+      return Promise.race([tokenReady, workerFailure]);
     },
     get profile() { return profile; },
   };
-  // Compatibility: an older cached index.html waits for ready before painting.
-  setTimeout(start, 8000);
 
   class WorkerSocket {
     static CONNECTING = 0; static OPEN = 1; static CLOSING = 2; static CLOSED = 3;

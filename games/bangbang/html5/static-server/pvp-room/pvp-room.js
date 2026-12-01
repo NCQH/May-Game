@@ -415,6 +415,8 @@ export class PvpRoom {
     return {
       ...this.player, objectId: 1, camp: 1,
       tankId: this.tankId, tankLevel: this.tankLevel,
+      tankStrength: this.player.strengths?.[this.tankId] ?? this.player.tankStrength ?? 0,
+      haloId: this.player.halos?.[this.tankId] ?? this.player.haloId ?? 0,
       externalId: look.externalId, skinFrameType: look.skinFrameType,
       commandSkill: 0, ready: this.ready ? 1 : 0, battle: 0,
     };
@@ -484,7 +486,7 @@ export class PvpRoom {
     const roomId = r.u32();
     r.u8(); r.u8(); // requested room type / numeric mode: the hall row owns both.
     const mapId = r.u32();
-    if (roomId !== this.roomId) return [];
+    if (roomId !== 0 && roomId !== this.roomId) return [];
     if (this.phase !== PHASE.LOBBY) return [];
     const row = MAP_BY_ID.get(mapId);
     return [this._open({
@@ -530,6 +532,7 @@ export class PvpRoom {
     if (sceneId !== this.roomId || roomType !== this.room?.roomType) return [];
     if (containerType !== 0 || !NATIVE_TANKS.has(tankId)) return [];
     this.tankId = tankId;
+    this.tankLevel = this.player.levels?.[tankId] ?? this.player.tankLevel;
     if (this.selection) {
       this.selection.selectedTankId = tankId;
       this.selection.lockedAccountIds = this._lockedAccountIds();
@@ -580,6 +583,7 @@ export class PvpRoom {
       sceneId: this.sceneId, mapId: this.room.config.mapId,
       roomType: this.room.roomType, characters: this.characters(),
       selfAccountId: this.player.accountId,
+      startTime: Math.floor(Date.now() / 1000),
     });
   }
 

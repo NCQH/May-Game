@@ -1,4 +1,5 @@
 import {LobbyConnection, webRequest} from './net.js';
+import {BATTLE_MAPS} from './m810_modes.js';
 import {encodeHallRequest, encodeCreateRoom, encodeJoinRoom, encodeRoomOp,
   encodeStartMatch, encodeSelectTank, encodeConfirmTank} from './room_protocol.js';
 import {encodeLoadProgress, encodeBattleEnter, encodeExitBattle} from './scene_protocol.js';
@@ -192,6 +193,9 @@ export class M3Connection extends LobbyConnection {
           else p.lastExit = {kind: 'scene', sceneId: packet.sceneId, accountId: mine, exitType: packet.exitType};
         }
         break;
+      case 'systemError':
+        if (packet.requestId === 552 && p.phase === 'loading') p.error = packet.params?.join('\n') || 'Không mở được trận.';
+        break;
       case 'backToMain':
         this.returnToLobby('Đã trở về sảnh. Có thể vào phòng tiếp theo.', p.lastExit || {kind: 'selection'});
         break;
@@ -249,7 +253,12 @@ export class M3Connection extends LobbyConnection {
   request(gate, frame, accept, description, timeout = 12000) {
     const after = gate.sequence;
     gate.send(frame);
-    return gate.until(history => history.find(packet => packet.sequence > after && accept(packet)), description, timeout);
+    const id = frame[2] | frame[3] << 8;
+    return gate.until(history => history.find(packet => packet.sequence > after && (accept(packet)
+      || packet.type === 'systemError' && packet.requestId === id)), description, timeout).then(packet => {
+      if (packet.type === 'systemError' && !accept(packet)) throw new Error(packet.params?.join('\n') || 'Thao tác bị từ chối.');
+      return packet;
+    });
   }
 
   refreshHall() {
@@ -273,8 +282,10 @@ export class M3Connection extends LobbyConnection {
   }
 
   createRoom() {
+    const map = BATTLE_MAPS.find(map => map.mode === this.state.play.setup?.mode);
     return this.action('create', ['lobby'], gate => this.request(gate,
-      encodeCreateRoom({name: 'Phòng PK HTML5'}), p => p.type === 'roomEntered', 'xác nhận tạo phòng'));
+      encodeCreateRoom({name: 'Phòng PK HTML5', ...(map ? {mapId: map.mapId} : {})}),
+      p => p.type === 'roomEntered', 'xác nhận tạo phòng'));
   }
 
   joinRoom(roomId) {
@@ -327,8 +338,12 @@ export class M3Connection extends LobbyConnection {
       if (generation !== this.generation || this.state.play.scene !== scene) return;
       const after = gate.sequence;
       gate.send(encodeBattleEnter(scene.sceneId));
-      await gate.until(history => [1586, 1550, 1551].every(id =>
-        history.some(p => p.sequence > after && p.msgId === id)), 'snapshot scene từ server', 30000);
+      const refusal = await gate.until(history => {
+        const packets = history.filter(p => p.sequence > after);
+        return packets.find(p => p.type === 'backToMain' || p.type === 'systemError' && p.requestId === 552)
+          || [1586, 1550, 1551].every(id => packets.some(p => p.msgId === id));
+      }, 'snapshot scene từ server', 30000);
+      if (refusal.type === 'systemError') throw new Error(refusal.params?.join('\n') || 'Không mở được trận.');
       if (generation !== this.generation || this.state.play.scene !== scene) return;
       if (play.phase !== 'scene') throw new Error('Chưa nhận đủ snapshot scene hợp lệ.');
       this.update();

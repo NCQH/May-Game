@@ -1,0 +1,14 @@
+# BangBang Web
+
+## v42 — 2026-12-01
+
+- Sửa vật cản phá được, collision và vị trí xuất hiện; đồng bộ dự đoán di chuyển với engine.
+- Bổ sung bò, xe mỏ, totem, Robo, mascot, robot wave, portal, địa hỏa, phóng xạ, tháp điện và lốc.
+- Bổ sung thử thách Tù Trưởng Maya, ổ nhện và tầm nhìn bụi cỏ.
+- Sửa tiến trình chương 1, checkpoint, puzzle bom, xe nâng và công sự PvE.
+- Sửa phân luồng skill NPC: hỗ trợ, laser, tự nổ, lob/radiation, điện lan, transport và plague.
+- Bảo vệ giao dịch lưu cục bộ, khôi phục gara/túi đồ và các thao tác nhân vật; cải thiện cài tài nguyên và chơi offline.
+
+### Phạm vi kiểm chứng
+
+Regression engine/bridge production và Chromium dùng hồ sơ test riêng. Một số ca bố trí vị trí hoặc tăng tốc combat bằng fixture; không phải chứng nhận tự chơi hoàn tất toàn bộ 49 màn. AI né hazard/chọn đường portal và một số công thức skill vẫn cần đối chiếu thêm. Economy/shop đợt 6 chưa mở.

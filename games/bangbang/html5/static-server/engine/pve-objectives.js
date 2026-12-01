@@ -1,5 +1,5 @@
-// PvE chapter 2-9 objectives and scripted controllers (M4 port of
-// server/pve_chapter2.py ... pve_chapter8_9.py, pve_hazards.py, pve_bosses.py,
+// PvE chapter 1-9 objectives and scripted controllers (M4 port of
+// server/pve_chapter1.py ... pve_chapter8_9.py, pve_hazards.py, pve_bosses.py,
 // pve_boss_tactics.py, pve_boss_tactics_v2.py, pve_dooku.py, pve_support.py,
 // pve_shots.py, pve_bomb_puzzles.py, pve_spawn_exits.py, pve_local_late.py).
 //
@@ -25,7 +25,7 @@ import { D, distance, rectContact } from './math.js';
 import { scenePacket } from './arena.js';
 import { encodeS1556 } from './protocol.js';
 import {
-  chooseGoal, chooseAirGoal, patrolGoal, observable, weaponLine, DIRECTIONS,
+  chooseGoal, chooseAirGoal, patrolGoal, nextWalkStep, observable, weaponLine, DIRECTIONS,
 } from './pve-ai.js';
 
 const num = (value, fallback = 0) => {
@@ -42,6 +42,12 @@ const posOf = (actor, now = 0) => (typeof actor?.positionAt === 'function'
   ? actor.positionAt(now) : [num(actor?.x), num(actor?.y)]);
 
 // ------------------------------------------------------------------ constants
+const CHAPTER1_STAGES = Object.freeze({
+  203: [1, 2, 3], 204: [1, 2, 3, 5, 6, 7, 8], 205: [1, 3, 4, 5], 206: [1, 2, 3, 4, 5],
+});
+const CHAPTER1_HELPERS = [261, 263, 264];
+const CHAPTER1_HOSTAGES = [265, 266];
+
 export const STAGES = Object.freeze({
   401: [1, 2, 3, 4, 5], 402: [1, 2, 3, 4, 5], 403: [1, 2, 3, 4],
   404: [1, 2, 3, 4, 5, 6], 405: [1, 2, 3, 4, 5], 406: [1, 2, 3, 4],
@@ -245,6 +251,11 @@ function objectiveFor(c, rec, template) {
   const repeat = num(rec.repeat);
   const camp = num(rec.camp);
   const decor = DECOR[c.chapter] || [];
+  if (c.chapter === 1 && CHAPTER1_STAGES[c.id]) {
+    return tpl !== 255 && !CHAPTER1_HOSTAGES.includes(tpl)
+      && ((camp === 0 && repeat >= 0 && CHAPTER1_STAGES[c.id].includes(num(rec.wave)))
+        || (c.id === 205 && num(rec.wave) === 0));
+  }
   if (c.chapter === 2) {
     return camp === 0 && repeat >= 0 && !decor.includes(tpl);
   }
@@ -346,6 +357,16 @@ function applySpawn(c, npc, now, ctx = {}) {
     }
   }
   const tpl = num(npc.info?.npc_template, npc.template);
+  if (c.chapter === 1 && CHAPTER1_STAGES[c.id]) {
+    npc.logic = num(npc.info.pve_logic, npc.logic);
+    if (CHAPTER1_HOSTAGES.includes(tpl)) {
+      npc.hostage = true;
+      npc.info.pve_hostage = true;
+      npc.info.damage_immune = true;
+      // The objective controller owns hostage movement, not fallback combat AI.
+      npc.pveNpc = false;
+    }
+  }
   const buff = (template) => {
     if (typeof npc._buff !== 'function') return;
     npc._buff(template, now);
@@ -406,6 +427,19 @@ function applySpawn(c, npc, now, ctx = {}) {
   return changed ? correctedSpawnPacket(c, npc, changed) : [];
 }
 
+// Chapter 1 retains the native loop/delay override, including finite-count
+// manual records that loop until their boss dies. Marker 255 is never an actor.
+function scheduleChapter1(c, rec, now, { loop = false, delay = Math.max(0, num(rec.delay)) } = {}) {
+  if (c.state.activeRules.includes(num(rec.index))) return;
+  c.state.activeRules.push(num(rec.index));
+  for (const [n, template] of (rec.templates || []).entries()) {
+    if (num(template) === 255) continue;
+    c.state.spawns.push({ rule: num(rec.index), template: num(template),
+      remaining: num(rec.repeat), loop,
+      due: now + (delay + n * Math.max(1, num(rec.interval))) * 1000 });
+  }
+}
+
 // ------------------------------------------------------------- script engine
 function stopPoints(c, points) {
   const set = new Set(points.map(num));
@@ -440,6 +474,7 @@ function removeObjects(c, instances) {
       packets.push(scenePacket({ removedObjects: [id] }));
     }
   }
+  if (instances.length) c.engine?.arena?.rebuildGeometry?.();
   return packets;
 }
 
@@ -480,6 +515,14 @@ function schedule(c, rec, now, { triggered = false } = {}) {
 }
 
 function triggerRecords(c, point, now) {
+  if (c.chapter === 1 && CHAPTER1_STAGES[c.id]) {
+    for (const rec of c.map.spawns || []) {
+      if (num(rec.point) === num(point) && num(rec.wave) === 0 && num(rec.delay) < 0) {
+        scheduleChapter1(c, rec, now, { loop: true, delay: 0 });
+      }
+    }
+    return;
+  }
   for (const rec of c.map.spawns || []) {
     if (num(rec.point) !== num(point) || num(rec.delay) >= 0) continue;
     const wave = num(rec.wave);
@@ -502,10 +545,10 @@ function runScripts(c, script, now) {
       const zoneId = num(arg);
       if (!c.state.disabledZones.includes(zoneId)) c.state.disabledZones.push(zoneId);
     } else if (kind === 4) {
-      packets.push(...removeObjects(c, arr(arg)));
+      packets.push(...removeObjects(c, Array.isArray(arg) ? arg : [arg]));
     } else if (kind === 5) {
       if ([4, 6, 7, 8, 9].includes(c.chapter)) {
-        stop(c, arr(arg));
+        stop(c, Array.isArray(arg) ? arg : [arg]);
         if (c.chapter === 6) {
           // A laser's stop command also retires the existing immortal actor.
           for (const entry of liveSpawned(c.state)) {
@@ -517,7 +560,7 @@ function runScripts(c, script, now) {
           }
         }
       } else {
-        stopPoints(c, arr(arg));
+        stopPoints(c, Array.isArray(arg) ? arg : [arg]);
       }
     } else if (kind === 7) {
       triggerRecords(c, arg, now);
@@ -542,6 +585,23 @@ function setStage(c, wave, now) {
   const next = num(wave);
   const old = c.state.stage;
   c.state.stage = next;
+  if (c.chapter === 1 && CHAPTER1_STAGES[c.id]) {
+    for (const rec of c.map.spawns || []) {
+      if (num(rec.wave) === next && !(c.id === 205 && next === 4)) {
+        scheduleChapter1(c, rec, now);
+      }
+    }
+    const packets = [];
+    for (const record of c.map.waves || []) {
+      if (num(record.fields) === next) packets.push(...runScripts(c, record.scripts, now));
+    }
+    if (c.id === 203 && next === 3) {
+      for (const rec of c.map.spawns || []) {
+        if ([27, 30].includes(num(rec.point))) scheduleChapter1(c, rec, now, { loop: true, delay: 0 });
+      }
+    }
+    return packets;
+  }
   if (old && old !== next) {
     for (const rec of c.map.spawns || []) {
       if (num(rec.wave) === old && num(rec.repeat) < 0) {
@@ -607,6 +667,28 @@ function pendingHostiles(c) {
 
 function progressStages(c, now) {
   const id = c.id;
+  if (c.chapter === 1 && CHAPTER1_STAGES[id]) {
+    const stage = c.state.stage;
+    if (id === 206 && stage === 5) {
+      if (c.state.rescued.length === 3) c.state.won = true;
+      return [];
+    }
+    const enemies = liveSpawned(c.state).some(({ npc }) =>
+      num(npc.camp) !== num(c.engine.player?.camp, 1) && !npc.info?.pve_hostage);
+    const waiting = c.state.spawns.some(({ template }) =>
+      !CHAPTER1_HELPERS.includes(template) && !CHAPTER1_HOSTAGES.includes(template));
+    if (enemies || waiting) return [];
+    if (id === 204 && stage === 8) {
+      const exit = c.map.zones.find((zone) => num(zone.fields?.[0]) === 1);
+      if (c.engine.player?.alive && inside(playerPos(c, now), exit?.fields)) c.state.won = true;
+    } else if (!(id === 205 && stage === 4 && !c.state.bridge)
+      && !(id === 204 && stage === 2 && !chapter1ZoneDone(c, 9))) {
+      const stages = CHAPTER1_STAGES[id];
+      if (stage === stages[stages.length - 1]) c.state.won = true;
+      else return setStage(c, stages[stages.indexOf(stage) + 1], now);
+    }
+    return [];
+  }
   if (c.chapter === 2) {
     const stages = STAGES[id];
     if (!stages) return;
@@ -704,6 +786,26 @@ export function onNpcDeath(c, npc, now = c.engine?.now || 0) {
   if (!npc) return [];
   const tpl = num(npc.info?.npc_template, npc.template);
   const rec = resolveRecordForNpc(c, npc);
+  if (c.chapter === 1 && CHAPTER1_STAGES[c.id]) {
+    if (num(npc.camp) !== num(c.engine.player?.camp, 1)) c.state.statKills += 1;
+    if (rec) {
+      c.state.ruleKills[num(rec.index)] = num(c.state.ruleKills[num(rec.index)]) + 1;
+      if (CHAPTER1_HELPERS.includes(tpl)) {
+        c.state.spawns.push({ rule: num(rec.index), template: tpl,
+          remaining: Math.max(0, num(npc.info?.pve_remaining) - 1),
+          loop: Boolean(npc.info?.pve_loop), due: now + 3000 });
+      } else maybeRespawn(c, npc, rec, now);
+    }
+    if ((c.id === 203 && tpl === 233) || (c.id === 206 && tpl === 226)) {
+      const rules = new Set((c.map.spawns || [])
+        .filter((record) => num(record.wave) === 0 && num(record.camp) === 0)
+        .map((record) => num(record.index)));
+      c.state.activeRules = c.state.activeRules.filter((rule) => !rules.has(rule));
+      c.state.spawns = c.state.spawns.filter((event) => !rules.has(event.rule));
+      c.state.bossKills += 1;
+    }
+    return [];
+  }
   if (c.chapter >= 7 && (npc.info?.pve_local_forklift || npc.info?.pve_fortification
     || npc.info?.pve_boss_add)) return [];
   if (npc.info?.pve_fortification) return [];
@@ -875,10 +977,59 @@ function queuedShotTick(c, now) {
   return packets;
 }
 
+function chapter1ZoneDone(c, id) {
+  return c.state.zoneDone.some((index) => num(c.map.zones?.[index]?.fields?.[0]) === id);
+}
+
+function chapter1Hostages(c, now) {
+  const packets = [];
+  const exit = c.map.spawnPoints?.[1]?.[0];
+  if (c.id !== 206 || !exit) return packets;
+  for (const { npc } of liveSpawned(c.state)) {
+    if (num(npc.template) !== 266) continue;
+    const pos = posOf(npc, now);
+    if (distance(pos, exit) <= 120) {
+      if (!c.state.rescued.includes(npc.id)) {
+        c.state.rescued.push(npc.id);
+        npc.info.in_room = false;
+        npc.motion = null;
+        c.engine.alive?.set(npc.id, false); // Extraction is not an NPC death.
+        packets.push(scenePacket({ removedObjects: [npc.id] }));
+      }
+      continue;
+    }
+    const world = c.engine.world;
+    if (!world) continue;
+    // Hostages never acquire combat targets. Keep their authored patrol, then
+    // use the existing collision/pathfinding step to reach native extraction.
+    let goal = patrolGoal(world, npc, now);
+    if (!npc.routeQueue?.length && [12, 14, 16].includes(num(npc.routePoint))) goal = exit;
+    const step = nextWalkStep(world, npc, goal, now);
+    if (!step) continue;
+    const speed = Math.max(1, num(npc.speed));
+    npc.position = [...step.to];
+    npc.motionUntil = now + Math.max(1, Math.round(distance(pos, step.to) * 1000 / speed));
+    npc.motion = [[...pos], [...step.to], now, npc.motionUntil];
+    npc.motionKind = 0;
+    [npc.x, npc.y] = step.to;
+    packets.push(scenePacket({ moves: [{ owner: npc.id, position: step.to,
+      speed, kind: 0, direction: step.direction }] }));
+  }
+  return packets;
+}
+
 function chapterMechanisms(c, now) {
   const packets = [];
   const id = c.id;
-  if (c.chapter === 2) {
+  if (c.chapter === 1 && CHAPTER1_STAGES[id]) {
+    if (id === 205 && c.state.stage === 4 && isPlayerPresent(c.engine)
+      && chapter1ZoneDone(c, 1) && !c.state.bridge) {
+      c.state.bridge = true;
+      (c.map.spawns || []).filter((rec) => num(rec.wave) === 4)
+        .forEach((rec, n) => scheduleChapter1(c, rec, now, { delay: 2 + n * 2 }));
+    }
+    packets.push(...chapter1Hostages(c, now));
+  } else if (c.chapter === 2) {
     packets.push(...rescueNear(c, [409], now, true));
     packets.push(...turretTick(c, now));
     if (isPlayerPresent(c.engine)) {
@@ -1114,9 +1265,9 @@ export function tickHazards(c, now) {
       : airstrike ? HAZARD_RADIUS.airstrike : HAZARD_RADIUS.bomb, now);
     if (rec.template === 800) packets.push(...detonate(c, rec, now));
     for (const actor of victims) {
-      const raw = mine ? num(actor.maxHp) * 0.25
-        : airstrike ? num(actor.maxHp) * 0.4
-          : 1000 + num(actor.maxHp) * 0.55;
+      const hp = D(String(actor.maxHp));
+      const raw = mine ? hp.mul(D('.25'))
+        : airstrike ? hp.mul(D('.4')) : D(1000).add(hp.mul(D('.55')));
       if (typeof actor.damage === 'function') {
         packets.push(...arr(actor.damage(D(raw), now, {
           target: actor, school: 'true', basic: true,
@@ -1330,6 +1481,9 @@ function transportEmitter(c, now) {
   const packets = [];
   for (const entry of liveSpawned(c.state)) {
     const npc = entry.npc;
+    // Production actor owns projectile contact and native latches; keep the
+    // legacy adapter only for controller-only harnesses.
+    if (typeof npc.transportContext === 'function') continue;
     const spec = TRANSPORT_SOURCES[key(c.id, num(npc.info?.point))];
     if (!spec || num(npc.template) !== spec[0] || !npc.info?.pve_trap) continue;
     if (!c.localMechanics) continue;
@@ -1862,7 +2016,7 @@ export function explode(actor, now) {
       })[0]));
     }
   }
-  if (isAlive(actor) && typeof actor.commitHp === 'function') actor.commitHp(D(0), now);
+  if (isAlive(actor) && typeof actor.commitHp === 'function') packets.push(...actor.commitHp(D(0), now));
   return packets;
 }
 
@@ -1872,7 +2026,7 @@ export function signal(actor, pos, now) {
   if (typeof actor._queue === 'function') {
     actor._queue(now + 2000, 'pve_signal_blast', ident, pos, actor.generation);
   }
-  return arr(packet);
+  return [packet];
 }
 
 export function shot(actor, dest, now, target = null) {
@@ -2009,7 +2163,13 @@ function startObjectives(c, now) {
   if (engine && Array.isArray(engine.pendingSpawns)) engine.pendingSpawns.length = 0;
   if (engine && engine.boss == null) engine.boss = { sentinel: true };
   const packets = [];
-  if (c.chapter === 2) {
+  if (c.chapter === 1 && CHAPTER1_STAGES[c.id]) {
+    c.state.bridge = false;
+    packets.push(...setStage(c, 1, now));
+    for (const rec of c.map.spawns || []) {
+      if (num(rec.wave) === 0 && num(rec.delay) >= 0) scheduleChapter1(c, rec, now);
+    }
+  } else if (c.chapter === 2) {
     if (STAGES[c.id]) packets.push(...setStage(c, 1, now));
     else c.state.stage = 0;
   } else if (c.chapter === 3) {
@@ -2067,6 +2227,11 @@ function spawnEvent(c, event, now) {
     rule: num(event.rule),
     template,
   };
+  if (c.chapter === 1 && CHAPTER1_STAGES[c.id]) {
+    ctx.info.pve_unscored = Boolean(event.loop)
+      || CHAPTER1_HELPERS.includes(template) || CHAPTER1_HOSTAGES.includes(template);
+    if (CHAPTER1_HELPERS.includes(template) || CHAPTER1_HOSTAGES.includes(template)) ctx.camp = 1;
+  }
   // Authored birth corrections.
   if (c.id === 213 && template === 631 && rec && num(rec.point) === 4
     && distance(position, [1188, 2436]) === 0) {
@@ -2121,7 +2286,8 @@ function tickObjectives(c, now) {
   if (c.chapter === 2 && c.id === 212 && c.state.bossKills
     && isPlayerPresent(c.engine)
     && distance(playerPos(c, now), [852, 324]) <= 120) c.state.won = true;
-  progressStages(c, now);
+  const progression = progressStages(c, now);
+  if (c.chapter === 1 && progression) packets.push(...progression);
   return packets;
 }
 

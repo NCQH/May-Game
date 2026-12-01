@@ -16,7 +16,7 @@ import {
 } from './math.js';
 import { createData, setActiveData } from './data.js';
 import {
-  scene, stopMove, moveEvent, skillEvent, tankInfo, objectInfo,
+  scene, stopMove, moveEvent, skillEvent, tankInfo, objectInfo, props,
   encodeS1550, encodeS1553, encodeS1556, encodeS1558, encodeS1559, encodeS1560,
   encodeS1562, encodeS1572, encodeS1579, encodeS1581, encodeS1605,
 } from './protocol.js';
@@ -125,6 +125,9 @@ export class BattleMap {
     this._walkTerrain = BattleMap._subtract(this.movementWalls, this._walkObjects);
     this._walkTerrainBins = BattleMap._index(this._walkTerrain);
     this._walkObjectBins = BattleMap._index(this._walkObjects);
+    this._baseWalls = this.walls;
+    this._baseMovementWalls = this.movementWalls;
+    this._baseWalkObjects = this._walkObjects;
   }
 
   static _index(rectangles) {
@@ -154,6 +157,30 @@ export class BattleMap {
     const out = [];
     for (const { rect, count } of counts.values()) for (let i = 0; i < count; i += 1) out.push(rect);
     return out;
+  }
+
+  /** Python BattleMap.remove_objects: drop destroyed NPC copies, keep terrain. */
+  removeObjects(rectangles) {
+    const key = rect => rect.join(',');
+    // Fresh counts per layer: an NPC rect may exist in walls, movementWalls and
+    // walkObjects at once, and Python subtracts it from every layer.
+    const subtract = (list) => {
+      const counts = new Map();
+      for (const rect of rectangles) counts.set(key(rect), (counts.get(key(rect)) || 0) + 1);
+      return list.filter((rect) => {
+        const count = counts.get(key(rect)) || 0;
+        if (!count) return true;
+        counts.set(key(rect), count - 1);
+        return false;
+      });
+    };
+    // Callers supply all dead objects, not just the newest death.
+    this.walls = subtract(this._baseWalls);
+    this.movementWalls = subtract(this._baseMovementWalls);
+    this._walkObjects = subtract(this._baseWalkObjects);
+    this._bulletBins = BattleMap._index(this.walls);
+    this._moveBins = BattleMap._index(this.movementWalls);
+    this._walkObjectBins = BattleMap._index(this._walkObjects);
   }
 
   spawn(camp, index = 0, { respawn = false } = {}) {
@@ -418,6 +445,23 @@ export class BattleArena {
     }
     for (const actor of this.actors.values()) this.queue(this.clock(), actor.onSpawn.bind(actor));
     if (this.botAttacks) this.queue(this.clock() + 1000, this._botAttack);
+  }
+
+  /** Python map_objects.rebuild_geometry: dead map objects stop blocking. */
+  rebuildGeometry() {
+    const removed = [...(this.openedMapRects || [])];
+    for (const actor of this.actors.values()) {
+      if (actor.info?.map_object && !actor.alive && Array.isArray(actor.map_rect)) removed.push(actor.map_rect);
+    }
+    if (!removed.length) return;
+    this.geometry.removeObjects(removed);
+    const engine = this.engine;
+    if (engine?.navigation) {
+      engine.navigation.invalidate();
+      for (const brain of engine.brains?.values() || []) {
+        brain.path = []; brain.repathAt = 0; brain.avoid_repath_at = 0;
+      }
+    }
   }
 
   newId(objectType) {
@@ -1476,7 +1520,55 @@ export class TankActions {
   onDashHit() { return []; }
   onBulletHit() { return []; }
   extraShots() { return []; }
-  enhanceShot() { return []; }
+  /** server/map_objects.enhance_shot: consumed 105/106 map ammo. */
+  enhanceShot(flight, now) {
+    const ammo = this.mapAmmo;
+    if (!ammo || !this.alive || this.info.npc_template) return [];
+    if (!flight.basic || flight.proc || flight.reflected || flight.target !== null || flight.hits?.size) return [];
+    let base;
+    try { base = this.arena.data.tableRow('TankBaseTemplate_table.xml', { nTankId: this.info.tank_id }); }
+    catch { return []; }
+    if (flight.template !== Number(base.get('nBullet')) || flight.template === 386100) return [];
+    for (const template of this.buffStarted.keys()) {
+      if (template === 203 || template === 204 || !this.hasBuff(template, now)) continue;
+      const row = this.arena.data.tableRow('BuffTemplate_table.xml', { nBuffId: template });
+      if ([24, 25, 52].includes(Number(row.get('nEffectType')))) return [];
+    }
+    if (this.map_ammo_shot === flight.attack_key) return [];
+    this.map_ammo_shot = flight.attack_key;
+    ammo.remaining -= 1;
+    const packets = [];
+    for (const i of [1, 2]) {
+      const extra = { ...flight, id: this._newId(2), hits: new Set(),
+        source_generation: this.generation, context: null };
+      if (ammo.template === 105) {
+        const angle = Math.atan2(flight.end[1] - flight.start[1], flight.end[0] - flight.start[0])
+          + (i === 1 ? -15 : 15) * Math.PI / 180;
+        const length = Math.hypot(flight.end[0] - flight.start[0], flight.end[1] - flight.start[1]);
+        extra.end = [Math.round(flight.start[0] + length * Math.cos(angle)),
+          Math.round(flight.start[1] + length * Math.sin(angle))];
+        packets.push(...this.launchExtra(extra, now));
+      } else {
+        this._queue(now + i * 100, 'map_ammo_shot', extra);
+      }
+    }
+    if (ammo.remaining === 0) {
+      this.mapAmmo = null;
+      packets.push(...this.removeBuff(ammo.template === 105 ? 203 : 204, now));
+    }
+    return packets;
+  }
+  launchExtra(flight, now) {
+    if (!this.alive || this.generation !== flight.source_generation) return [];
+    const duration = flight.finish - flight.begin;
+    const dx = flight.end[0] - flight.start[0], dy = flight.end[1] - flight.start[1];
+    const start = this.positionAt(now);
+    Object.assign(flight, { start, pos: start, end: [start[0] + dx, start[1] + dy],
+      begin: now, previous: now, finish: now + duration });
+    this._queue(now + Math.min(20, duration), 'flight', flight);
+    return [scenePacket({ fires: [{ bulletId: flight.id, ownerId: this.id, start,
+      dest: flight.end, speed: flight.speed, templateId: flight.template }] })];
+  }
 
   _respawn(now, generation) {
     if (generation !== this.generation || this.alive || this.info.in_room === false) return [];
@@ -1512,10 +1604,20 @@ export class TankActions {
   selfSnapshotPackets() {
     const skills = [];
     for (const slot of [0, 1, 2, 3, 10]) {
-      if (!this.skillForSlot(slot)) continue;
-      // battle_entry takes the first 22 bytes of the actor's own cooldown packet.
-      const body = this._cooldown(slot)[1];
-      if (body.length >= 22) skills.push(body.slice(0, 22));
+      const skillId = this.skillForSlot(slot);
+      if (!skillId) continue;
+      // Passive slot 3 has no class cooldown; battle_entry sends its generic
+      // PropsInfo. Only cooldown-bearing slots may call the class override.
+      let body = null;
+      if (slot in this.cooldowns) {
+        try { body = this._cooldown(slot)[1]; } catch { body = null; }
+      }
+      if (!body || body.length < 22) {
+        let count = 0;
+        try { count = Number(this.arena.data.tableRow('SkillTemplate_table.xml', { nId: skillId }).get('iStackCount', 0)) || 0; } catch {}
+        body = props(skillId, slot, count, 0, 0);
+      }
+      skills.push(body.slice(0, 22));
     }
     const buffs = []; // battle_entry._tank_info carries only the level-6 visual ring
     const tank = {
@@ -1672,6 +1774,7 @@ export class TankActions {
   _event(now, kind, data) {
     if (kind === 'object_expire') return this.removeObject(data[0]);
     if (kind === 'flight') return this._flight(data[0], now);
+    if (kind === 'map_ammo_shot') return this.launchExtra(data[0], now);
     if (kind === 'damage') {
       const [generation, raw, buffId, version] = data;
       const target = data.length > 4 ? this.arena.actors.get(data[4]) : this.enemy;

@@ -364,7 +364,10 @@ export class BattleInput {
     const {state, self, geometry} = current;
     const entry = state.skills[String(self.objectId)]?.[String(slot)];
     const skill = geometry.skillCatalog?.[String(entry?.skillId)];
-    if (!entry || !skill) return reject('metadata', 'Chưa có dữ liệu chiêu từ server.');
+    // A tank kit may legitimately omit R/Q; pressing that empty slot is a no-op,
+    // not a server-data error. Keep the message for a real missing catalog row.
+    if (!entry) return reject('unavailable', null);
+    if (!skill) return reject('metadata', 'Chưa có dữ liệu chiêu từ server.');
     const mode = selectionMode(skill, entry.skillId);
     if (!mode) return reject('selection', 'Kiểu chọn đích không khớp source hiện hành.', {entry});
     const catalog = this.client.sceneAssets?.catalog;

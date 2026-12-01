@@ -221,9 +221,11 @@ export function roboHudSkills(state, catalog, hudCatalog, now, castAvailability 
       icon: path ? roboHudAsset(hudCatalog, path) : null, availability,
       locked: !skill && key !== 'P', cooldownText: availability.cooldownIgnored && availability.ready
         ? '' : nativeCooldownText(skill?.remainingMs),
-      tooltip:catalog?.modePresentation?.skillText?.[String(skill?.skillId)]||
+      tooltip:key==='Q'&&!skill?{name:'Kỹ năng Guild',description:'Chưa có kỹ năng Guild. Tham gia Guild và trang bị kỹ năng chủ động để mở ô này.'}
+        :catalog?.modePresentation?.skillText?.[String(skill?.skillId)]||
         (template?{skillId:skill.skillId,name:template.szName,description:template.szDesc,cooldownMs:template.iCoolTime,mpCost:template.iMpCost}:null),
-      name: catalog?.modePresentation?.skillText?.[String(skill?.skillId)]?.name||template?.szName || (key === 'P' ? 'Nội tại' : `${key}: chưa có kỹ năng`)};
+      name:key==='Q'&&!skill?'Kỹ năng Guild'
+        :catalog?.modePresentation?.skillText?.[String(skill?.skillId)]?.name||template?.szName || (key === 'P' ? 'Nội tại' : `${key}: chưa có kỹ năng`)};
   });
 }
 

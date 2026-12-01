@@ -18,8 +18,11 @@ import {
 } from '../protocol.js';
 import { tankClass, TANK_CLASSES } from './tank-classes.js';
 import { tickBots, makeRoster, Navigation } from './bots.js';
+import { installNativeNpcs, tickNativeWaves } from './native-npcs.js';
+import { portalSnapshot, tickPortals } from './map-portals.js';
+import { installMaya, mayaDeath, tickMaya, openMayaNest } from './maya.js';
 import {
-  modeForMap, createMode, MapObjectiveActor,
+  modeForMap, createMode, MapObjectiveActor, mapObjectsTick,
   encodeS1710, encodeS1731, encodeS1733, encodeS1736,
 } from './modes.js';
 
@@ -151,7 +154,7 @@ export class PvpEngine {
       begin: this.now, end: this.now + this.modeDef.durationMs,
       intro_until: introUntil, finished: false, winner: 0,
       scores: { 1: 0, 2: 0 }, stats: new Map(), streaks: new Map(),
-      multi: new Map(), contributors: new Map(), first_blood: false,
+      multi: new Map(), contributors: new Map(), first_blood: false, drops: new Map(),
       structure_damage: new Map(), elapsed: 0,
     };
 
@@ -194,10 +197,18 @@ export class PvpEngine {
     this._installMapObjects();
     this.mode = createMode(this);
     const modePackets = this.mode.install(this.now) || [];
-    this.modeInstallPackets = modePackets;
+    this.portals = new Map((this.rawMap.portals || []).map(point =>
+      [point.index, { ...point, readyAt: 0 }]));
+    this.modeInstallPackets = modePackets.concat(installNativeNpcs(this));
+    if (this.portals.size) this.modeInstallPackets.push(portalSnapshot(this));
+    installMaya(this);
     for (const actor of this.arena.actors.values()) {
-      if (actor.info && actor.info.npc_template && !this.pk.stats.has(actor.id)) {
-        this._attachHooks(actor, { structureOnly: true });
+      if (actor.info && actor.info.npc_template && !this.pk.stats.has(actor.id)
+        && !actor.info.robo && !actor.info.mascot && !actor.info.base_robot) {
+        if (actor.info.totem) {
+          this.pk.stats.set(actor.id, Array(STATS).fill(0));
+          this._attachHooks(actor);
+        } else this._attachHooks(actor, { structureOnly: true });
       }
     }
     this._emit(this._startPackets());
@@ -302,7 +313,9 @@ export class PvpEngine {
     const originalDeath = actor.rewardDeath.bind(actor);
     actor.rewardDeath = (now) => {
       const packets = originalDeath(now) || [];
-      if (!actor.info.npc_template) packets.push(...this._death(actor, now));
+      if (!actor.info.npc_template || actor.info.robo || actor.info.mascot || actor.info.totem) {
+        packets.push(...this._death(actor, now));
+      }
       return packets;
     };
     actor.respawnDelay = (now, delay) => this._respawnDelay(actor, now, delay);
@@ -437,14 +450,15 @@ export class PvpEngine {
   }
 
   _death(victim, now) {
-    if (this.pk.finished || !this.pk.stats.has(victim.id)) return [];
+    if (this.pk.finished || (victim.info.npc_template
+      && !victim.info.robo && !victim.info.mascot && !victim.info.totem)) return [];
     const credit = victim.damage_credit;
     let killer = credit ? this.arena.actors.get(credit[0]) : null;
     if (killer && credit && killer.generation !== credit[1]) killer = null;
     const camp = 3 - victim.camp;
     if (camp !== 1 && camp !== 2) return [];
     if (this.modeDef.killScoring) this.pk.scores[camp] += 1;
-    this.pk.stats.get(victim.id)[0] += 1;
+    if (this.pk.stats.has(victim.id)) this.pk.stats.get(victim.id)[0] += 1;
     if (killer && killer.camp === camp && this.pk.stats.has(killer.id)) {
       const stats = this.pk.stats.get(killer.id);
       stats[1] += victim.info.npc_template ? 0 : 1;
@@ -491,6 +505,7 @@ export class PvpEngine {
         assists: assistants,
       })]);
     }
+    packets.push(...mayaDeath(this, victim, now));
     packets.push(...this._scorePackets(now));
     if (this.modeDef.killScoring
       && Math.max(this.pk.scores[1], this.pk.scores[2]) >= this.modeDef.killScore) {
@@ -514,6 +529,12 @@ export class PvpEngine {
     return delay;
   }
 
+  onMapObjectDeath(actor, now) {
+    if (this.mapId !== 1) return [];
+    const point = actor.info.spider_nest || ({46:1,47:3})[actor.instance];
+    return point ? openMayaNest(this,point,now) : [];
+  }
+
   timeLimitHit(now = this.now) {
     return !this.pk.finished && now >= this.pk.end;
   }
@@ -530,10 +551,13 @@ export class PvpEngine {
       if (this.hooks.tick) packets.push(...(this.hooks.tick(this, this.now) || []));
       return this._record(packets);
     }
+    packets.push(...tickNativeWaves(this, this.now), ...tickMaya(this, this.now));
     if (this.botIds.size && !this.navigation) {
       this.navigation = new Navigation(this.arena.geometry);
     }
     packets.push(...tickBots(this, this.now));
+    packets.push(...mapObjectsTick(this.arena, this.now));
+    packets.push(...tickPortals(this, this.now));
     if (this.pk.finished) return this._record(packets);
     if (this.mode) packets.push(...(this.mode.tick(this.now) || []));
     if (this.hooks.tick) packets.push(...(this.hooks.tick(this, this.now) || []));

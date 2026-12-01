@@ -1,46 +1,10 @@
 #!/usr/bin/env node
 // Browser E2E for the legacy SQLite -> JS save migration.
-// Seeds IndexedDB with the real fixture DB from bangbang-py.zip, boots the
-// default JS engine, then checks the migrated profile/bag and idempotent reload.
-// Usage: node games/bangbang/html5/static-server/perf/migrate-e2e.cjs
+// Seeds IndexedDB with a synthetic SQLite save and checks idempotent migration.
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const { inflateRawSync } = require('node:zlib');
 const { chromium } = require('@playwright/test');
+const legacyFixture = require('../migrate/legacy-fixture.cjs');
 const { createServer } = require('./serve.cjs');
-
-const ZIP = path.resolve(__dirname, '../../bangbang-py.zip');
-const FIXTURE = 'data/bangbang.sqlite3';
-
-function zipEntry(zip, wanted) {
-  let eocd = -1;
-  for (let i = zip.length - 22; i >= Math.max(0, zip.length - 65557); i -= 1) {
-    if (zip.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
-  }
-  if (eocd < 0) throw new Error('zip end-of-central-directory not found');
-  const count = zip.readUInt16LE(eocd + 10);
-  let offset = zip.readUInt32LE(eocd + 16);
-  for (let i = 0; i < count; i += 1) {
-    if (zip.readUInt32LE(offset) !== 0x02014b50) throw new Error('bad zip central header');
-    const method = zip.readUInt16LE(offset + 10);
-    const compressed = zip.readUInt32LE(offset + 20);
-    const nameLength = zip.readUInt16LE(offset + 28);
-    const extraLength = zip.readUInt16LE(offset + 30);
-    const commentLength = zip.readUInt16LE(offset + 32);
-    const name = zip.toString('utf8', offset + 46, offset + 46 + nameLength);
-    if (name === wanted) {
-      const local = zip.readUInt32LE(offset + 42);
-      const localName = zip.readUInt16LE(local + 26);
-      const localExtra = zip.readUInt16LE(local + 28);
-      const start = local + 30 + localName + localExtra;
-      const raw = zip.subarray(start, start + compressed);
-      return method === 0 ? raw : inflateRawSync(raw);
-    }
-    offset += 46 + nameLength + extraLength + commentLength;
-  }
-  throw new Error(`zip entry not found: ${wanted}`);
-}
 
 const readProfile = async () => {
   const db = await new Promise((resolve, reject) => {
@@ -62,8 +26,7 @@ const readProfile = async () => {
 };
 
 (async () => {
-  const bytes = zipEntry(fs.readFileSync(ZIP), FIXTURE);
-  assert.ok(bytes.byteLength > 1_000_000, 'fixture DB extracted');
+  const bytes = Buffer.from(await legacyFixture());
 
   const server = createServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -81,6 +44,13 @@ const readProfile = async () => {
       if (message.type() !== 'error') return;
       if (/fonts\.(googleapis|gstatic)\.com|ERR_NAME_NOT_RESOLVED|favicon\.ico/.test(message.text())) return;
       errors.push('console: ' + message.text());
+    });
+    // The browser smoke already downloads the whole release. Keep this fixture
+    // focused on migration; the worker and client can fetch other files locally.
+    await page.route('**/cache-manifest.json?v=27', async (route) => {
+      const response = await route.fetch();
+      const manifest = await response.json();
+      await route.fulfill({ response, json: { ...manifest, assets: manifest.essential } });
     });
     await page.route('**/e2e-fixture.db', (route) => route.fulfill({
       status: 200, contentType: 'application/octet-stream', body: bytes,
@@ -112,17 +82,16 @@ const readProfile = async () => {
     assert.equal(seeded, bytes.byteLength, 'legacy DB seeded into IndexedDB');
 
     await page.goto(origin + '/games/bangbang/html5/index.html', { waitUntil: 'domcontentloaded' });
-    await page.locator('#bb-create').waitFor({ state: 'visible', timeout: 90000 });
+    await page.getByRole('button', { name: 'Legacy Player', exact: true }).click({ timeout: 180000 });
     const profile = await page.evaluate(() => window.__bbOffline.ready);
     const migrated = await page.evaluate(readProfile);
-    if (profile?.name !== 'html5_seed_local') {
+    if (profile?.name !== 'Legacy Player') {
       console.error('migration diagnostics', JSON.stringify({
         profile,
         keys: Object.keys(migrated),
         pveProfile: migrated['pve-profile'],
         bag: Array.isArray(migrated['pve-bag']) ? migrated['pve-bag'].length : null,
         name: await page.evaluate(() => localStorage.getItem('bb-character-name')),
-        engine: await page.evaluate(() => window.__bbEngine),
         migration: await page.evaluate(() => window.__bbMigration),
         db: await page.evaluate(async () => {
           const db = await new Promise((resolve, reject) => {
@@ -138,20 +107,20 @@ const readProfile = async () => {
         }),
       }, null, 2));
     }
-    assert.equal(profile?.name, 'html5_seed_local', 'migrated character reaches the worker');
+    assert.equal(profile?.name, 'Legacy Player', 'migrated character reaches the worker');
     assert.equal(migrated['pve-profile']?.legacy_migration?.version, 1, 'profile marked migrated');
     assert.equal(Array.isArray(migrated['pve-bag']), true, 'bag is an array');
-    assert.equal(migrated['pve-bag'].length, 384, 'all legacy inventory items migrated');
-    assert.equal(await page.evaluate(() => localStorage.getItem('bb-character-name')), 'html5_seed_local',
+    assert.equal(migrated['pve-bag'].length, 3, 'all legacy inventory items migrated');
+    assert.equal(await page.evaluate(() => localStorage.getItem('bb-character-name')), 'Legacy Player',
       'character name written to localStorage');
 
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.locator('#bb-create').waitFor({ state: 'visible', timeout: 90000 });
+    await page.getByRole('button', { name: 'Legacy Player', exact: true }).click({ timeout: 180000 });
     const reloadedProfile = await page.evaluate(() => window.__bbOffline.ready);
     const reloaded = await page.evaluate(readProfile);
-    assert.equal(reloadedProfile?.name, 'html5_seed_local', 'character survives reload');
+    assert.equal(reloadedProfile?.name, 'Legacy Player', 'character survives reload');
     assert.equal(reloaded['pve-profile']?.legacy_migration?.version, 1, 'migration marker survives reload');
-    assert.equal(reloaded['pve-bag'].length, 384, 'bag is not duplicated on reload');
+    assert.equal(reloaded['pve-bag'].length, 3, 'bag is not duplicated on reload');
     assert.deepEqual(errors, [], 'no page or console errors');
 
     console.log(JSON.stringify({

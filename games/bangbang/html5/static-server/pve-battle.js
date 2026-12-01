@@ -1,14 +1,14 @@
 // Browser bridge: load the real PvE catalogs, build the core arena, and expose
 // frame-ready packets for the local JS worker. Map 201 is the first target;
 // other maps use the same data-driven hooks.
-import { M6_PARTS, buildPveIndex } from './engine/pve-data.js';
+import { M6_PARTS, buildPveIndex, resolveRequest } from './engine/pve-data.js';
 import { createData } from './engine/data.js';
 import { PveEngine } from './engine/pve-engine.js';
 import { npcStatsAtQuality, mapQuality } from './engine/pve-balance.js';
 import { frame } from './engine/protocol.js';
 import { Writer } from '../protocol.js';
-import { PveProgress, cityPacket, replaceSettlement } from './engine/pve-progress.js';
-import { installObjectives, objectDestroyed } from './engine/pve-objectives.js';
+import { PveProgress, cityPacket, defaultProfile, replaceSettlement, unlocked } from './engine/pve-progress.js';
+import { installObjectives } from './engine/pve-objectives.js';
 import { NarutoActions } from './engine/tanks/naruto.js';
 import { QuanVuActions } from './engine/tanks/quanvu.js';
 import { GundamActions } from './engine/tanks/gundam.js';
@@ -212,7 +212,8 @@ export function setBag(items, save) {
   for (const item of bagItems) bagSlot = Math.max(bagSlot, Number(item.slotNo) + 1 || 0);
 }
 export function bagLoginFrames() { return bagItems.length ? [frame(...bagFrame(bagItems))] : []; }
-export function cityLoginFrames() { return pveProfile ? [frame(...cityPacket(pveProfile))] : []; }
+export function cityLoginFrames() { return [frame(...cityPacket(pveProfile || defaultProfile()))]; }
+export function canEnterPve(requestedMapId) { return unlocked(pveProfile || defaultProfile(), requestedMapId); }
 export function setProgressProfile(profile, save) {
   pveProfile = profile || null;
   if (typeof save === 'function') savePveProfile = save;
@@ -296,10 +297,11 @@ export function s1586(startTime = 0, overtime = 0) {
   return frame(1586, payload);
 }
 
-export async function createPveBattle({ mapId = 201, tankId = 10000044, name = '', sceneId = 1, level = 1 } = {}) {
+export async function createPveBattle({ mapId = 201, tankId = 10000044, name = '', sceneId = 1, level = 1, now = Date.now() } = {}) {
   const { index, data } = await catalogs();
-  const map = index.maps.get(Number(mapId));
-  if (!map) throw new Error('Unknown PvE map ' + mapId);
+  const { mapId: normalId, difficulty } = resolveRequest(mapId);
+  const map = index.maps.get(normalId);
+  const quality = difficulty ? mapQuality({ native: data.tableRow('MapTemplate_table.xml', { nMapId: mapId }) }) : mapQuality(map);
   const store = {
     load: () => pveProfile,
     save: (profile) => { pveProfile = profile; savePveProfile(profile); },
@@ -310,29 +312,21 @@ export async function createPveBattle({ mapId = 201, tankId = 10000044, name = '
     bagItems.push(item); granted.push(item); saveBag(bagItems);
   };
   const progress = new PveProgress({ store, grant });
+  const runId = crypto.randomUUID();
+  progress.beginRun({ requestedMapId: mapId, runId });
   const engine = new PveEngine({
     map, data, npcProfiles: index.npcProfiles,
-    npcStats: npcStatsAtQuality(mapQuality(map)),
+    npcStats: npcStatsAtQuality(quality),
     npcArmorConstant: 100,
     tank: { tankId: Number(tankId), level: Number(level) || 1 },
-    charId: 30000797, name, sceneId: Number(sceneId) || 1, runId: 'js-pve-' + Number(mapId),
+    charId: 30000797, name, sceneId: Number(sceneId) || 1, now, runId,
     classes: TANKS, hooks: progress.hooks,
   });
-  const objectives = Number(map.id) !== 201 ? installObjectives(engine) : null;
-  if (objectives) {
-    const handle = engine.handle.bind(engine);
-    engine.handle = (message, payload) => {
-      const frames = handle(message, payload);
-      if (message === 503 && payload && payload.length >= 8) {
-        const target = new DataView(payload.buffer, payload.byteOffset, payload.byteLength).getUint32(4, true);
-        if ((target >>> 26) === 3) {
-          const extra = objectDestroyed(objectives, target & 0x3ffffff, engine.now);
-          if (extra.length) frames.push(...extra);
-        }
-      }
-      return frames;
-    };
-  }
+  // Static map objects are now real actors; MapObjectiveActor reports their
+  // death through engine.onMapObjectDeath -> objectDestroyed.
+  if (Number(map.id) !== 201) installObjectives(engine, {
+    localMechanics: true, bombPuzzlesVersion: 1, frozen: true,
+  });
   const pack = (frames) => frames.map(([id, payload]) => frame(id, payload));
   const settled = (raw) => {
     if (!engine.finished) return raw;

@@ -68,6 +68,11 @@ assert.equal(advertised.roomType, 2);
 assert.equal(advertised.name, 'PK Robo - 25 điểm / 4 phút');
 
 // --- join bot room (C601 -> S1700) --------------------------------------------
+const quickRoom = new PvpRoom();
+assert.deepEqual(quickRoom.handle(encodeJoinRoom({roomId: 999})), [], 'unknown room is not auto-joined');
+const quick = roomPacket(only(quickRoom.handle(encodeJoinRoom({roomId: 0, roomType: 1, mode: 0, mapId: 0})), 1700));
+assert.equal(quick.roomId, BOT_ROOM.roomId);
+assert.equal(quick.config.mapId, BOT_ROOM.mapId);
 const entered = roomPacket(only(game.handle(encodeJoinRoom(advertised)), 1700));
 assert.equal(entered.type, 'roomEntered');
 assert.equal(entered.roomId, 1001);

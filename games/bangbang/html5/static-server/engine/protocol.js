@@ -194,6 +194,11 @@ export function encodeS1560(accountId, attrType, value) {
   return payload(w => w.u32(accountId).u8(attrType).i32(value));
 }
 
+/** S1603 native cannon aim: object + aim point (client turns the barrel). */
+export function encodeS1603(objectId, x, y) {
+  return payload(w => w.u32(objectId).i16(pyRound(x)).i16(pyRound(y)));
+}
+
 /** S1561 actor stats: uint16 count + <IH21iB rows. */
 export function encodeS1561(actors) {
   return payload(w => {

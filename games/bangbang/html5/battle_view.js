@@ -1,4 +1,5 @@
 import {SpriteSurface, rendererPreference, saveRendererPreference} from './sprite_surface.js';
+import {GodotBuffVfx} from './godot_buff_vfx.js';
 import {createBattleGeometry} from './battle_geometry.js';
 import {BattleInput} from './battle_input.js';
 import {visualPosition, visualProjectilePosition, projectileDestination,
@@ -115,6 +116,8 @@ export class BattleView {
       if (this.client.state.phase === 'ready'
           && this.spectator.selectAccount(this.client.combat, accountId, performance.now())) this.input.releaseAll();
     });
+    this.godotBuffVfx = new GodotBuffVfx();
+    this.godotBuffVfx.enabled = new URLSearchParams(location.search).get('vfx') !== '0';
     this.input = new BattleInput({canvas: this.canvas, client,
       worldPoint: (x, y) => this.worldPoint(x, y), getGeometry: () => this.geometry,
       onMessage: text => this.message(text)});
@@ -411,6 +414,20 @@ export class BattleView {
       for (const object of active) {
         if ((object.objectId >>> 26) === 3 && this.mapNpcTemplate(object)) this.drawNpc(object, now);
         else this.drawActor(object, state, now);
+      }
+      if (this.godotBuffVfx.enabled) {
+        const seen = new Set();
+        const self = state.actors[String(state.selfObjectId)];
+        for (const actor of self ? [self] : []) {
+          if (actor.removed || actor.dead || !actor.buffs) continue;
+          const pos = visualPosition(actor, now), screen = this.screenPoint(pos.x, pos.y);
+          for (const buff of Object.values(actor.buffs)) {
+            const id = String(buff.templateId);
+            if (seen.has(`${actor.objectId}:${id}`) || !this.godotBuffVfx.has(id)) continue;
+            seen.add(`${actor.objectId}:${id}`);
+            this.godotBuffVfx.draw(this.surface, id, now, screen.x, screen.y, {scale: this.camera.zoom * .5});
+          }
+        }
       }
       for (const object of underSky.sort((a, b) => a.y - b.y || a.x - b.x)) this.drawNpc(object, now);
       if (this.prepared.map.sky) this.drawMapImage(this.prepared.map.sky);

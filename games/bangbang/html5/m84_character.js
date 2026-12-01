@@ -81,7 +81,7 @@ export function createCharacterAppearance(ui,appearance,{mode='account',classNam
   badge.setAttribute('aria-label',`Cấp ${level}`);host.append(badge);
   const name=nativeLabel(character.name||'',profile?49:48,13,152,24,{align:'center',className:'m84-character-name'});
   name.title=character.name||'';host.append(name);
-  let localBody=null;try{localBody=localStorage.getItem('bb-character-body');}catch{}
+  let localBody=window.__bbOffline?.profile?.body;
   const bodyAsset=localBody?panelAsset(ui,localBody):null;
   const avatar=bodyAsset||characterAsset(ui,character.avatarId);
   if(avatar)host.append(panelArt(ui,avatar,profile?12:15,profile?46:44,180,240,{className:'m84-character-body',alt:character.name||'Nhân vật'}));

@@ -37,7 +37,6 @@ const graphSize = (entry) => {
 const manifest = JSON.parse(fs.readFileSync(path.join(html5, 'cache-manifest.json'), 'utf8'));
 const sum = (urls) => urls.reduce((total, url) => total + bytes(fileOf(url)), 0);
 const common = manifest.essential || [];
-const pyodide = manifest.pyodide || [];
 
 const workerCatalogs = [
   path.join(html5, 'static-server/engine/pve-compact.json'),
@@ -53,7 +52,6 @@ const report = {
   cache: manifest.cache,
   assets: manifest.assets.length,
   essential: { files: common.length, bytes: sum(common), mib: mib(sum(common)) },
-  pyodide: { files: pyodide.length, bytes: sum(pyodide), mib: mib(sum(pyodide)) },
   worker: {
     moduleGraph: graphSize(path.join(html5, 'static-server/worker.js')),
     pveCatalogsBytes: workerCatalogBytes,
@@ -68,9 +66,7 @@ if (process.argv.includes('--check')) {
   const essential = manifest.essential || [];
   if (!essential.includes('/games/bangbang/html5/shim.js')) failures.push('shim.js missing from essential');
   if (!essential.includes('/games/bangbang/html5/index.html')) failures.push('index.html missing from essential');
-  if (essential.some((url) => /\/pyodide\/|bangbang-py\.zip/.test(url))) failures.push('Pyodide leaked into essential');
-  if (!pyodide.some((url) => url.endsWith('bangbang-py.zip'))) failures.push('bangbang-py.zip missing from pyodide');
-  if (!pyodide.some((url) => url.includes('/pyodide/pyodide.asm.wasm'))) failures.push('Pyodide wasm missing from pyodide');
+  if (manifest.assets.some((url) => /\/pyodide\/|bangbang-py\.zip|offline-worker\.js/.test(url))) failures.push('Legacy Python runtime leaked into assets');
   const sw = fs.readFileSync(path.resolve(root, 'sw.js'), 'utf8');
   if (!sw.includes(`'${manifest.cache}'`)) failures.push(`sw.js does not default to ${manifest.cache}`);
   if (failures.length) {

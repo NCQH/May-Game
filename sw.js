@@ -1,5 +1,7 @@
-let CACHE = 'bangbang-web-v15';
-const DAY = 24 * 60 * 60 * 1000;
+const CACHE = 'bangbang-web-v42';
+const MANIFEST = '/games/bangbang/html5/cache-manifest.json';
+const ENTRY = '/games/bangbang/html5/';
+const BOOT = ENTRY + 'index.html';
 
 function cacheKey(url, origin) {
   const u = new URL(url);
@@ -10,44 +12,28 @@ function cacheKey(url, origin) {
   return null;
 }
 
-self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil((async () => {
-    try {
-      const manifest = await (await fetch('/games/bangbang/html5/cache-manifest.json', { cache: 'no-store' })).json();
-      if (manifest.cache) CACHE = manifest.cache;
-      const cache = await caches.open(CACHE);
-      // essential is the common set only; Pyodide runtime files live in
-      // manifest.pyodide and are added by the page when ?engine=py is used.
-      await Promise.allSettled((manifest.essential || []).map((url) => cache.add(url)));
-    } catch (error) {
-      console.warn('BangBang cache install:', error);
-    }
-  })());
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)));
-    await self.clients.claim();
-  })());
-});
+self.addEventListener('install', (event) => event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
-  // Navigations must go to the network so Cloudflare's clean-URL redirects
-  // resolve normally; a service worker may not return a redirected response here.
-  if (request.mode === 'navigate') return;
+  const { pathname } = new URL(request.url);
+  if (pathname === MANIFEST || request.headers.has('X-BangBang-Install')) return; // Installer writes its own verified responses.
+  if (request.mode === 'navigate') {
+    if (pathname !== ENTRY && pathname !== BOOT && pathname !== ENTRY.slice(0, -1)) return;
+    // Online redirects must resolve normally; only an offline fallback uses the cache.
+    event.respondWith(fetch(request).catch(async () => {
+      const hit = await (await caches.open(CACHE)).match(BOOT);
+      return hit ? new Response(hit.body, { headers: hit.headers }) : Response.error();
+    }));
+    return;
+  }
   const key = cacheKey(request.url, location.origin);
   if (!key) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const hit = await cache.match(key);
-    if (hit) return hit;
-    const response = await fetch(request);
-    if (response.ok) cache.put(key, response.clone());
-    return response;
+    const hit = await cache.match(key) || (/[?](?:v=[^&]+|boot\d+)$/.test(key) && await cache.match(key.replace(/[?](?:v=[^&]+|boot\d+)$/, '')));
+    return hit || fetch(request);
   })());
 });

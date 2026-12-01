@@ -4,6 +4,8 @@
  * All coordinates here are unmirrored server/world coordinates.
  */
 import {nativeControlFlags, visualPosition} from './combat_state.js';
+import {mayaBush} from './maya_visibility.js';
+import {PVP_TERRAIN} from './pvp_terrain.js';
 
 const NPC_OBJECT_TYPE = 3; // ShareTypes.GAME_OBJECT_TYPE.ZUOBJ_NPC; BattleObjectTool >>26.
 const DECORATION_TYPES = new Set([51, 52, 53]);
@@ -39,12 +41,12 @@ function rectContact(start, end, rectangles, padding = WALK_PADDING) {
 function terrainContactIndex(map, cells) {
   // The server imports raw rectangles when present; older maps use cells.
   // Do not derive a larger/smaller footprint from the rendered skin.
-  const rectangles = map.blocks?.length
+  const rectangles = PVP_TERRAIN[map.mapId]?.movementWalls ?? (map.blocks?.length
     ? map.blocks.filter(row => row[4] === -1 || row[4] === -2)
       .map(([x, y, width, height]) => [x - width / 2, y - height / 2, x + width / 2, y + height / 2])
-    : [...cells].filter(([, value]) => value === -1 || value === -2)
+    : [...cells].filter(([, value]) => Number(map.mapId) !== 12 && (value === -1 || value === -2))
       .map(([index]) => { const x = index % map.columns * 24, y = Math.floor(index / map.columns) * 24;
-        return [x, y, x + 24, y + 24]; });
+        return [x, y, x + 24, y + 24]; }));
   const bins = new Map();
   for (const rect of rectangles) {
     for (let x = Math.floor(rect[0] / 192); x <= Math.floor(rect[2] / 192); x += 1) {
@@ -86,7 +88,7 @@ export function createBattleGeometry(map, catalog) {
       && spawn.templates.some(id => [414, 415, 1414].includes(id))).map(spawn =>
       ({rect: barrier.rect, position: spawn.position, templates: spawn.templates})));
   const gridValueAt = (x, y) => cells.get(Math.trunc(y / 24) * map.columns + Math.trunc(x / 24)) ?? 0;
-  const turfAt = (x, y) => { const value = gridValueAt(x, y); return value <= -3 ? value : 0; };
+  const turfAt = (x, y) => { const value = Number(map.mapId) === 1 ? mayaBush([x, y]) : gridValueAt(x, y); return value <= -3 ? value : 0; };
   const losRange = Number(map.raw?.nVisualrange) > 0 ? Number(map.raw.nVisualrange) : 10000;
   const bounds = map.bounds ?? [36, 36, map.width - 36, map.height - 36];
   const exterior = Number(map.mapId) === 7 ? [[0, 0, map.width, 216], [0, 0, 216, 504]] : [];

@@ -14,10 +14,13 @@ import {
   BattleArena, BattleMap, TankActions, scenePacket,
 } from './arena.js';
 import { createData } from './data.js';
-import { D, ZERO, distance, rectContact } from './math.js';
+import { D, ZERO, distance, rectContact, pointAt, pyRound } from './math.js';
 import { rulesForMap, MAP201 } from './pve-rules.js';
 import { REWARDS, classifyNpc } from './pve-data.js';
 import { tickAll } from './pve-ai.js';
+import { tickEmitter, shot as transportShot, flightStep as transportFlight } from './pve-transport.js';
+import { MapObjectiveActor, mapObjectsTick } from './pvp/modes.js';
+import { objectDestroyed, supportPulse, explode, signal, shotTargets } from './pve-objectives.js';
 import {
   encodeS1550, encodeS1551, encodeS1556, encodeS1560, encodeS1561,
   encodeS1566, encodeS1707, encodeS1104, encodeS1708,
@@ -43,6 +46,16 @@ function num(value, fallback = 0) {
 
 /** Catalog rects are [x1,y1,x2,y2]; BattleMap expects the same. */
 export function battleMapDefinition(map, { openGates = false } = {}) {
+  const templates = map.npcTemplates || {};
+  const npcs = (map.npcs || []).filter((n) => !(openGates && n.pve_gate)).map((npc) => {
+    const row = templates[String(npc.template)]?.raw;
+    return {
+      ...npc,
+      width: npc.width ?? (Number(row?.iWidth) || 0),
+      height: npc.height ?? (Number(row?.iHeight) || 0),
+      type: npc.type ?? (Number(row?.iType) || 0),
+    };
+  });
   return {
     id: Number(map.id),
     width: num(map.width),
@@ -50,7 +63,7 @@ export function battleMapDefinition(map, { openGates = false } = {}) {
     bounds: [...map.bounds],
     walls: (map.walls || []).map((r) => [...r]),
     movementWalls: (map.movementWalls || []).map((r) => [...r]),
-    npcs: (map.npcs || []).filter((n) => !(openGates && n.pve_gate)),
+    npcs,
     pve_barriers: map.barriers || [],
     spawns: map.spawnPoints || { 1: [[36, 36]] },
     respawns: map.respawnPoints || map.spawnPoints || { 1: [[36, 36]] },
@@ -138,7 +151,7 @@ export class PveNpcActor extends TankActions {
     this.fireInterval = num(profile && profile.fireInterval, num(this.stats.iFireInterv, 1000));
     this.fireCount = num(profile && profile.fireCount, 1);
     this.fireBreak = num(profile && profile.fireBreak);
-    this.skill = num(profile && profile.skill);
+    this.skill = ({261:304100,263:363100,264:301100})[this.template] ?? num(profile && profile.skill);
     this.shotSkill = this.skill;
     this.cooldowns = { 0: 0 };
     this.routePoint = info.point;
@@ -156,10 +169,51 @@ export class PveNpcActor extends TankActions {
     this.stationary = flags.stationary;
     this.trap = flags.trap;
     this.info.pve_hostage = flags.hostage;
+    this.info.pve_trap = flags.trap;
+    this.info.pve_stationary = flags.stationary;
+    this.info.pve_flying = flags.flying;
+    if (chapter >= 5 && Number(profile?.arms?.fHpCoef) < 0) {
+      this.stats.iHp = '1'; this.hp = this.maxHp = D(1);
+      this.info.hp = this.info.max_hp = 1; this.info.damage_immune = true;
+    }
     this.lastSpeed = Number(this.stats.iSpeed ?? 0);
   }
 
   syncSpeed() { return []; }
+
+  transportContext() { const engine=this.arena.engine;
+    return {map:engine?.map,enabled:Boolean(engine?.objectives?.localMechanics)}; }
+  _event(now,kind,data) {
+    if (kind === 'pve_transport') return transportFlight(this,data[0],now,this.transportContext());
+    if (kind === 'pve_radiation') return this.radiation(data[0],now);
+    if (kind === 'pve_plague') {
+      if (this.arena.pk.finished || !this.alive || this.generation !== data[0] || !this.hasBuff(10001091,now)) return [];
+      const packets=[];
+      for (const target of shotTargets(this,this.positionAt(now),168,now)) {
+        packets.push(...this.damage(this.combatStat('iAttack',now).mul(D('.5')),now,{target,school:'physical',periodic:true})[0]);
+        if(this.arena.pk.finished) return packets;
+      }
+      this._queue(now+500,kind,this.generation); return packets;
+    }
+    if (kind === 'pve_support_pulse') return this.generation === data[0]
+      && !this.blocked('attack',now) && !this.skillSealed(0,now) ? supportPulse(this,now) : [];
+    if (kind === 'pve_signal_blast') {
+      const [id,pos,generation] = data, packets = this.removeObject(id);
+      if (this.arena.pk.finished) return packets;
+      for (const target of shotTargets(this,pos,216,now)) packets.push(...this.damage(D(220),now,
+        {target,school:'physical',basic:true,source_generation:generation})[0]);
+      return packets;
+    }
+    if (kind !== 'pve_bio_poison') return super._event(now,kind,data);
+    if (this.arena.pk.finished) return [];
+    const [id,targetGeneration,buff,version,generation,remaining] = data;
+    const target = this.arena.actors.get(id);
+    if (!target?.alive || target.generation !== targetGeneration || target.buffVersions.get(buff) !== version
+      || target.buffSources.get(buff) !== this.id || (!target.hasBuff(buff,now) && remaining !== 1)) return [];
+    const packets = this.damage(target.maxHp.mul(D('.05')),now,{target,school:'true',periodic:true,source_generation:generation})[0];
+    if (remaining > 1 && !this.arena.pk.finished) this._queue(now+1000,kind,id,targetGeneration,buff,version,generation,remaining-1);
+    return packets;
+  }
 
   deathHook() { return [scenePacket({ removedObjects: [this.id] })]; }
 
@@ -169,10 +223,141 @@ export class PveNpcActor extends TankActions {
     if (this.blocked('attack', now) || this.skillSealed(0, now)) return [];
     const start = this.positionAt(now);
     const dest = action.dest;
+    if ([1000055,1000134].includes(this.shotSkill)) return transportShot(this,dest,now,this.transportContext());
+    if (this.shotSkill === 1000120) return this.chain(start,this.arena.actors.get(action.targetId),now);
+    if ([1000010,1000017,1000037,1000065,1000069].includes(this.shotSkill)) {
+      const row=this.arena.data.tableRow('SkillTemplate_table.xml',{nId:this.shotSkill});
+      const span=distance(start,dest); if(!span) return [];
+      const end=pointAt(start,dest,Math.min(1,Number(row.iFlyRange)/span)).map(pyRound);
+      const duration=Number(row.iLifeTime),id=this._newId(2);
+      const speed=Math.max(1,pyRound(distance(start,end)*1000/duration));
+      this._queue(now+20,'flight',{pveLob:true,id,template:this.shotSkill,start,end,begin:now,
+        finish:now+duration,previous:now,generation:this.generation,raw:this.combatStat('iAttack',now),
+        energyAp:this.combatStat('iEgAtk',now)});
+      return [scenePacket({fires:[{bulletId:id,ownerId:this.id,start,dest:end,speed,templateId:this.shotSkill}]})];
+    }
+    if ([1000057,1000060,1000061,50332].includes(this.shotSkill)) {
+      if (this.shotSkill === 1000060) for (let n=1;n<=4;n++) this._queue(now+n*1000,'pve_support_pulse',this.generation);
+      return supportPulse(this,now);
+    }
+    if ([1000034,1000062].includes(this.shotSkill)) return explode(this,now);
+    if (this.shotSkill === 1000054) return signal(this,dest,now);
+    if ([1000009,1000031,1000032,1000033,1000039,1000056].includes(this.shotSkill)) {
+      const length=({1000031:500,1000032:500,1000039:200,1000056:300})[this.shotSkill] || 360;
+      const span=distance(start,dest); if (!span) return [];
+      let end=start.map((v,i)=>Math.round(v+(dest[i]-v)*length/span));
+      const fraction=Math.min(this.arena.geometry.wallContact(start,end) ?? 1,
+        rectContact(start,end,this.arena.waterRects(now)) ?? 1);
+      end=start.map((v,i)=>Math.round(v+(end[i]-v)*fraction));
+      return this.fireLaser({...action,dest:end},now);
+    }
+    if (this.shotSkill === 1000040) {
+      const packets=[scenePacket({skills:[this._skillEvent(this.shotSkill,start,start,this.id)]})];
+      for(const target of shotTargets(this,start,96,now)) {
+        packets.push(...this.damage(this.combatStat('iAttack',now).mul(D('.5')),now,{target,school:'physical',basic:true})[0]);
+        if(target.alive) packets.push(...this._buff(222,now,target.id));
+      }
+      return packets;
+    }
+    if ([1000088,1000103,1000105,1000117,1000118,1000119,1000123,1000128,1000133,1000151].includes(this.shotSkill)) {
+      const area = [1000103,1000117,1000133].includes(this.shotSkill);
+      const packets = [scenePacket({ skills: [this._skillEvent(this.shotSkill,start,start,this.id)] })];
+      for (const target of this.arena.actors.values()) {
+        const pos = target.positionAt(now);
+        if ((!area && target.id !== action.targetId) || !target.alive || target.camp === this.camp
+          || !target.isAreaTargetable() || distance(start,pos) > (area ? 144 : this.fireRange)
+          || this.arena.geometry.wallContact(start,pos) !== null
+          || rectContact(start,pos,this.arena.waterRects(now)) !== null) continue;
+        packets.push(...this.damage(this.combatStat('iAttack',now),now,{target,school:'physical',basic:true})[0]);
+        const buff = [1000088,1000128].includes(this.shotSkill) ? 10000882 : this.shotSkill === 1000123 ? 10001062 : 0;
+        if (buff && target.alive && !this.arena.pk.finished) {
+          packets.push(...this._buff(buff,now,target.id,{duration:10000,refresh:true}));
+          if (target.hasBuff(buff,now) && target.buffSources.get(buff) === this.id)
+            this._queue(now+1000,'pve_bio_poison',target.id,target.generation,buff,target.buffVersions.get(buff),this.generation,10);
+        }
+      }
+      return packets;
+    }
+    if (this.shotSkill === 1000122) {
+      if (this.pveExploded) return [];
+      this.pveExploded = true;
+      const packets = [scenePacket({ skills: [this._skillEvent(1000122,start,start,this.id)] })];
+      for (const target of this.arena.actors.values()) {
+        const pos = target.positionAt(now);
+        if (!target.alive || target.camp === this.camp || !target.isAreaTargetable()
+          || distance(start,pos) > 144 || this.arena.geometry.wallContact(start,pos) !== null
+          || rectContact(start,pos,this.arena.waterRects(now)) !== null) continue;
+        packets.push(...this.damage(D(100).add(this.combatStat('iAttack',now)),now,
+          {target,school:'true',basic:true})[0]);
+      }
+      if (this.alive) packets.push(...this.commitHp(D(0),now));
+      return packets;
+    }
     if (start[0] === dest[0] && start[1] === dest[1] && this.shotSkill !== 1000034) return [];
     return this.shoot(this.shotSkill, start, dest, now, this.combatStat('iAttack', now), {
       school: 'physical', basic: true,
     });
+  }
+
+  chain(start,target,now,context=null) {
+    if(!target?.alive) return [];
+    const visible=[...this.arena.actors.values()].some(scout=>scout.alive&&scout.camp===this.camp
+      && distance(scout.positionAt(now),target.positionAt(now))<=600
+      && this.arena.geometry.wallContact(scout.positionAt(now),target.positionAt(now))===null
+      && (!target.buffTypes(now).has(26)||target.buffTypes(now).has(32)));
+    if(!visible||!shotTargets(this,start,context?312:450,now).includes(target)) return [];
+    const initial=!context; context ||= {hits:[],generation:this.generation};
+    return this.shoot(initial?1000120:1001120,start,target.positionAt(now),now,target.maxHp.mul(D('.25')),
+      {school:'energy',basic:true,target,context});
+  }
+  onBulletHit(flight,target,now) {
+    const context=flight.context;
+    if(![1000120,1001120].includes(flight.template)||!context||flight.reflected||context.generation!==this.generation) return [];
+    context.hits.push(`${target.id},${target.generation}`);
+    if(context.hits.length>=5||this.arena.pk.finished) return [];
+    const pos=target.positionAt(now);
+    const next=shotTargets(this,pos,312,now).filter(t=>!context.hits.includes(`${t.id},${t.generation}`))
+      .sort((a,b)=>distance(pos,a.positionAt(now))-distance(pos,b.positionAt(now))||a.id-b.id)[0];
+    return next?this.chain(pos,next,now,context):[];
+  }
+  _flight(flight,now) {
+    if(!flight.pveLob) return super._flight(flight,now);
+    const span=flight.finish-flight.begin;
+    const start=pointAt(flight.start,flight.end,(flight.previous-flight.begin)/span);
+    const end=pointAt(flight.start,flight.end,Math.min(1,(now-flight.begin)/span));
+    if(rectContact(start,end,this.arena.waterRects(now))!==null) return [scenePacket({expiredBullets:[flight.id]})];
+    if(now<flight.finish){flight.previous=now;this._queue(Math.min(now+20,flight.finish),'flight',flight);return [];}
+    const packets=[scenePacket({blownBullets:[flight.id]})],nuclear=[1000065,1000069].includes(flight.template);
+    for(const target of shotTargets(this,flight.end,nuclear?144:108,now)) {
+      if(flight.template===1000010&&this.projectileBlocked(target,now)) continue;
+      const raw=flight.template===1000065?D(200).add(flight.energyAp):nuclear?D(1000).add(target.maxHp.mul(D('.1'))):flight.raw;
+      packets.push(...this.damage(raw,now,{target,school:nuclear?'energy':'physical',basic:true,source_generation:flight.generation})[0]);
+      if(this.arena.pk.finished) return packets;
+      if(flight.template===1000010&&target.alive) packets.push(...this._buff(20001,now,target.id,{duration:3000}));
+    }
+    if(nuclear&&!this.arena.pk.finished) {
+      const [id,packet]=this.addObject(50303,flight.end);packets.push(packet);
+      const zone={id,position:flight.end,end:now+(flight.template===1000065?3000:5000),generation:flight.generation,nextTick:now+1000};
+      if(flight.template===1000065) zone.energyRaw=D(80).add(flight.energyAp.mul(D('.75')));
+      packets.push(...this.radiation(zone,now));
+    }
+    return packets;
+  }
+  radiation(zone,now) {
+    if(this.arena.pk.finished) return this.removeObject(zone.id);
+    const packets=[],tick=now>=zone.nextTick; this.radiationHits ||= new Map();
+    for(const target of shotTargets(this,zone.position,144,now)) {
+      if(now<zone.end) packets.push(...this._buff(50311,now,target.id,{duration:Math.min(100,zone.end-now),refresh:true}));
+      if(!tick||(this.radiationHits.get(target.id)??-1000)+1000>now) continue;
+      this.radiationHits.set(target.id,now);
+      packets.push(...this.damage(zone.energyRaw??target.maxHp.mul(D('.06')),now,
+        {target,school:zone.energyRaw?'energy':'physical',periodic:true,source_generation:zone.generation})[0]);
+      if(this.arena.pk.finished) return packets;
+    }
+    if(tick) zone.nextTick=now+1000;
+    if(now>=zone.end) packets.push(...this.removeObject(zone.id));
+    else this._queue(Math.min(now+100,zone.end),'pve_radiation',zone);
+    return packets;
   }
 
   /** 1115 fixed laser: 360px instant strip, clipped by walls/water. */
@@ -262,6 +447,21 @@ export class PveEngine {
     this.accountId = this.player.info.acct_id;
     // Common PvE gets exactly one 5s respawn (pve_rules.PLAYER_RESPAWN_MS).
     this.player.respawnDelay = () => this.rules.playerRespawnMs ?? 5000;
+    // Native battle_runtime selects authored stage checkpoints in chapters 2–4.
+    if ([2, 3, 4].includes(map.chapter)) {
+      const spawn = this.arena.geometry.spawn.bind(this.arena.geometry);
+      this.arena.geometry.spawn = (camp, slot = 0, options = {}) => {
+        if (camp === this.player.camp && options.respawn) {
+          const stage = this.objectives?.state.stage ?? 0;
+          let checkpoint;
+          for (const row of map.respawns || []) {
+            if (row[0] === 1 && row[3] <= stage && (!checkpoint || row[3] > checkpoint[3])) checkpoint = row;
+          }
+          return checkpoint ? checkpoint.slice(1, 3) : spawn(camp);
+        }
+        return spawn(camp, slot, options);
+      };
+    }
 
     this.introUntil = this.now + (this.rules.introMs ?? 3000);
     this.battleEnd = this.introUntil + (this.rules.timeLimitMs ?? 900000);
@@ -285,9 +485,32 @@ export class PveEngine {
     this.world = this._buildWorld();
     this.gateIds = (map.npcs || []).filter((n) => n.pve_gate)
       .map((n) => ((GATE_OBJECT_TYPE << 26) | num(n.instance)) >>> 0);
+    this.arena.engine = this;
+    this.arena.pk = { finished: false, drops: new Map() };
+    this.mapObjects = [];
+    this._installMapObjects();
 
     this._emit(this._startPackets());
     if (this.hooks.start) this._emit(this.hooks.start(this) || []);
+  }
+
+  /** server/map_objects.install: static crates/turrets/repair boxes. Gates stay
+   *  on the existing gateIds path so S1556/removal are not sent twice. */
+  _installMapObjects() {
+    for (const definition of this.map.npcs || []) {
+      if (definition.script_only || definition.pve_gate) continue;
+      if (definition.hp !== undefined && Number(definition.hp) <= 0) continue;
+      if ([51, 52, 53].includes(Number(definition.type ?? 0))) continue;
+      try {
+        const object = new MapObjectiveActor(this.arena, definition);
+        this.arena.actors.set(object.id, object);
+        this.mapObjects.push(object);
+      } catch { /* missing template: map.walls already owns the collision */ }
+    }
+  }
+
+  onMapObjectDeath(object, now) {
+    return this.objectives ? objectDestroyed(this.objectives, object.instance, now) : [];
   }
 
   // --------------------------------------------------------------- lifecycle
@@ -297,6 +520,10 @@ export class PveEngine {
     if (now < this.introUntil) return [];
     const packets = [];
     packets.push(...this.arena.tick(now));
+    packets.push(...mapObjectsTick(this.arena, now));
+    for (const npc of this.npcs.values()) {
+      if ([1000055,1000134].includes(npc.shotSkill)) packets.push(...tickEmitter(npc,now,npc.transportContext()));
+    }
     this._syncViews(now);
 
     packets.push(...this._checkPlayerDeath(now));
@@ -442,6 +669,7 @@ export class PveEngine {
         hp: num(npc.hp), camp: num(npc.camp), maxHp: num(npc.hp), ownerId: 0,
       })]);
     }
+    for (const object of this.mapObjects) packets.push(object.snapshot());
     return packets;
   }
 
@@ -554,7 +782,13 @@ export class PveEngine {
     if (this.gatesOpen) return [];
     this.gatesOpen = true;
     if (this.gateIds.length) {
-      this.arena.geometry = new BattleMap(battleMapDefinition(this.map, { openGates: true }));
+      // Gates are snapshot-only actors; keep their opened rectangles alongside
+      // dead crates so every subsequent geometry rebuild retains both removals.
+      this.arena.openedMapRects = battleMapDefinition(this.map).npcs
+        .filter(npc => npc.pve_gate && npc.width > 0 && npc.height > 0)
+        .map(npc => npc.rectangle || [npc.x - npc.width / 2, npc.y - npc.height / 2,
+          npc.x + npc.width / 2, npc.y + npc.height / 2]);
+      this.arena.rebuildGeometry();
     }
     return this.gateIds.length ? [scenePacket({ removedObjects: this.gateIds })] : [];
   }
@@ -627,6 +861,7 @@ export class PveEngine {
   _finish(won, now) {
     if (this.finished) return [];
     this.finished = true;
+    if (this.arena.pk) this.arena.pk.finished = true;
     this.won = Boolean(won);
     this.arena.pending.length = 0;
     this.pendingSpawns = [];

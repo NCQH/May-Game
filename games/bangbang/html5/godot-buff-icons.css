@@ -1,0 +1,94 @@
+/* Selected Godot buff icons for placeholder native icons. */
+.m7-buff[data-template-id="301403"]{background:url("/html5/assets_godot/buff/301403.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="301403"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="301403"]>img{visibility:hidden}
+.m7-buff[data-template-id="301411"]{background:url("/html5/assets_godot/buff/301411.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="301411"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="301411"]>img{visibility:hidden}
+.m7-buff[data-template-id="304312"]{background:url("/html5/assets_godot/buff/304312.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="304312"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="304312"]>img{visibility:hidden}
+.m7-buff[data-template-id="315411"]{background:url("/html5/assets_godot/buff/315411.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="315411"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="315411"]>img{visibility:hidden}
+.m7-buff[data-template-id="322412"]{background:url("/html5/assets_godot/buff/322412.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="322412"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="322412"]>img{visibility:hidden}
+.m7-buff[data-template-id="322431"]{background:url("/html5/assets_godot/buff/322431.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="322431"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="322431"]>img{visibility:hidden}
+.m7-buff[data-template-id="324313"]{background:url("/html5/assets_godot/buff/324313.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="324313"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="324313"]>img{visibility:hidden}
+.m7-buff[data-template-id="325613"]{background:url("/html5/assets_godot/buff/325613.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="325613"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="325613"]>img{visibility:hidden}
+.m7-buff[data-template-id="328304"]{background:url("/html5/assets_godot/buff/328304.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="328304"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="328304"]>img{visibility:hidden}
+.m7-buff[data-template-id="329301"]{background:url("/html5/assets_godot/buff/329301.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="329301"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="329301"]>img{visibility:hidden}
+.m7-buff[data-template-id="330402"]{background:url("/html5/assets_godot/buff/330402.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="330402"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="330402"]>img{visibility:hidden}
+.m7-buff[data-template-id="330403"]{background:url("/html5/assets_godot/buff/330403.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="330403"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="330403"]>img{visibility:hidden}
+.m7-buff[data-template-id="339122"]{background:url("/html5/assets_godot/buff/339122.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="339122"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="339122"]>img{visibility:hidden}
+.m7-buff[data-template-id="339306"]{background:url("/html5/assets_godot/buff/339306.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="339306"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="339306"]>img{visibility:hidden}
+.m7-buff[data-template-id="344205"]{background:url("/html5/assets_godot/buff/344205.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="344205"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="344205"]>img{visibility:hidden}
+.m7-buff[data-template-id="347102"]{background:url("/html5/assets_godot/buff/347102.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="347102"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="347102"]>img{visibility:hidden}
+.m7-buff[data-template-id="347312"]{background:url("/html5/assets_godot/buff/347312.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="347312"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="347312"]>img{visibility:hidden}
+.m7-buff[data-template-id="353601"]{background:url("/html5/assets_godot/buff/353601.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="353601"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="353601"]>img{visibility:hidden}
+.m7-buff[data-template-id="367311"]{background:url("/html5/assets_godot/buff/367311.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="367311"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="367311"]>img{visibility:hidden}
+.m7-buff[data-template-id="368201"]{background:url("/html5/assets_godot/buff/368201.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="368201"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="368201"]>img{visibility:hidden}
+.m7-buff[data-template-id="368204"]{background:url("/html5/assets_godot/buff/368204.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="368204"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="368204"]>img{visibility:hidden}
+.m7-buff[data-template-id="368408"]{background:url("/html5/assets_godot/buff/368408.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="368408"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="368408"]>img{visibility:hidden}
+.m7-buff[data-template-id="371201"]{background:url("/html5/assets_godot/buff/371201.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="371201"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="371201"]>img{visibility:hidden}
+.m7-buff[data-template-id="371232"]{background:url("/html5/assets_godot/buff/371232.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="371232"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="371232"]>img{visibility:hidden}
+.m7-buff[data-template-id="372204"]{background:url("/html5/assets_godot/buff/372204.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="372204"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="372204"]>img{visibility:hidden}
+.m7-buff[data-template-id="372207"]{background:url("/html5/assets_godot/buff/372207.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="372207"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="372207"]>img{visibility:hidden}
+.m7-buff[data-template-id="374435"]{background:url("/html5/assets_godot/buff/374435.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="374435"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="374435"]>img{visibility:hidden}
+.m7-buff[data-template-id="382322"]{background:url("/html5/assets_godot/buff/382322.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="382322"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="382322"]>img{visibility:hidden}
+.m7-buff[data-template-id="384342"]{background:url("/html5/assets_godot/buff/384342.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="384342"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="384342"]>img{visibility:hidden}
+.m7-buff[data-template-id="387210"]{background:url("/html5/assets_godot/buff/387210.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="387210"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="387210"]>img{visibility:hidden}
+.m7-buff[data-template-id="388302"]{background:url("/html5/assets_godot/buff/388302.webp") center/32px 32px no-repeat}
+.m7-buff[data-template-id="388302"]:has(>img[src*="offline_empty_buff"]){display:block!important}
+.m7-buff[data-template-id="388302"]>img{visibility:hidden}

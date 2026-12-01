@@ -7,6 +7,8 @@ import { frame } from './engine/protocol.js';
 const BASE = new URL('../', import.meta.url);
 const CATALOGS = ['m89_pk_catalog.json', 'm810_modes_catalog.json',
   'm811_death_catalog.json', 'm81330_worldboss_catalog.json'];
+// The three tanks absent from M6 still have source TankBase rows in F2.
+const F2_DATA = new URL('./engine/tanks/batch-f2-data.json', import.meta.url);
 let cached = null;
 
 function merge(assets, catalog) {
@@ -24,14 +26,30 @@ async function readParts(parts) {
 
 async function catalogs() {
   if (cached) return cached;
-  const [m6Text, garage, ...extra] = await Promise.all([
+  const [m6Text, garage, f2, ...extra] = await Promise.all([
     readParts(M6_PARTS),
     fetch(new URL('m8_garage_catalog.json', BASE)).then((r) => r.json()),
+    fetch(F2_DATA).then((r) => r.json()),
     ...CATALOGS.map((name) => fetch(new URL(name, BASE)).then((r) => r.json())),
   ]);
   const m6 = JSON.parse(m6Text);
   for (const catalog of extra) merge(m6, catalog);
-  cached = { data: createData({ garage, assets: m6 }), maps: m6.maps || {} };
+  const data = createData({ garage, assets: m6 });
+  const npcTemplates = new Map();
+  for (const map of Object.values(m6.maps || {})) {
+    for (const [id, row] of Object.entries(map.npcTemplates || {})) {
+      npcTemplates.set(String(id), { ...(row.raw || row), nTemplateId: row.nTemplateId ?? Number(id) });
+    }
+  }
+  const npcTable = 'NpcTemplate_table.xml';
+  const knownNpc = new Set((data.tables.get(npcTable) || []).map((row) => String(row.nTemplateId)));
+  const missingNpc = [...npcTemplates.values()].filter((row) => !knownNpc.has(String(row.nTemplateId)));
+  if (missingNpc.length) data.addRows(npcTable, missingNpc);
+  const baseTable = 'TankBaseTemplate_table.xml';
+  const known = new Set((data.tables.get(baseTable) || []).map((row) => String(row.nTankId)));
+  const missingBase = (f2.tankBase || []).filter((row) => !known.has(String(row.nTankId)));
+  if (missingBase.length) data.addRows(baseTable, missingBase);
+  cached = { data, maps: m6.maps || {} };
   return cached;
 }
 
@@ -39,14 +57,16 @@ export function preloadPvpCatalogs() { return catalogs(); }
 
 export async function createPvpBattle({
   mapId = 19, sceneId = 1, player = {}, bots = [], charId = 30000797, name = '',
+  now = Date.now(),
 } = {}) {
   const { data, maps } = await catalogs();
   const raw = maps[String(mapId)];
   if (!raw) throw new Error('Unknown PvP map ' + mapId);
   const engine = new PvpEngine({
-    map: raw, data, bots, sceneId: Number(sceneId) || 1,
+    map: raw, data, bots, sceneId: Number(sceneId) || 1, now,
     charId: Number(charId) || 30000797, name,
-    player: { tankId: Number(player.tankId) || 10000044, tankLevel: 1, human: true, name: player.name || name },
+    player: { tankId: Number(player.tankId) || 10000044, tankLevel: player.tankLevel ?? 1,
+      tankStrength: player.tankStrength ?? 0, human: true, name: player.name || name },
     runId: 'pvp-' + mapId,
   });
   const pack = (frames) => frames.map(([id, payload]) => frame(id, payload));

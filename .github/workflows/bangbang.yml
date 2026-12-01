@@ -3,6 +3,7 @@ name: Deploy Bang Bang
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'games/bangbang/**'
       - 'scripts/bangbang/**'
@@ -32,6 +33,36 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: PvE all-map asset check
         run: node games/bangbang/html5/static-server/engine/pve-all-maps.test.js
+      - name: PvP all-tank snapshot check
+        run: node games/bangbang/html5/static-server/engine/pvp-snapshot-all-tanks.test.js
+      - name: PvP engine self-check
+        run: node games/bangbang/html5/static-server/engine/pvp/pvp-engine.test.js
+      - name: Robo and base wave regressions
+        run: node games/bangbang/html5/static-server/engine/pvp/native-npcs.test.js
+      - name: Native terrain prediction regressions
+        run: node games/bangbang/html5/static-server/engine/pvp/terrain.test.js
+      - name: Map portal regressions
+        run: node games/bangbang/html5/static-server/engine/pvp/map-portals.test.js
+      - name: Production PvE mechanics bridge
+        run: node games/bangbang/html5/static-server/engine/pve-bridge.test.js
+      - name: Deep PvE mechanics transitions
+        run: node games/bangbang/html5/static-server/engine/pve-mechanics.test.js
+      - name: PvE NPC skill regressions
+        run: node games/bangbang/html5/static-server/engine/pve-skills.test.js
+      - name: PvE transport regressions
+        run: node games/bangbang/html5/static-server/engine/pve-transport.test.js
+      - name: PvE engine self-check
+        run: node games/bangbang/html5/static-server/engine/pve-engine.test.js
+      - name: PvE objectives self-check
+        run: node games/bangbang/html5/static-server/engine/pve-objectives.test.js
+      - name: PvE script argument regressions
+        run: node games/bangbang/html5/static-server/engine/pve-script.test.js
+      - name: Login state self-check
+        run: node games/bangbang/html5/static-server/local-state.test.js
+      - name: Transaction and protocol regressions
+        run: node games/bangbang/html5/static-server/perf/review-regression.cjs
+      - name: Core geometry self-check
+        run: node games/bangbang/html5/static-server/engine/selftest.js
       - name: Browser smoke
         run: node games/bangbang/html5/static-server/perf/smoke.cjs
       - name: Legacy save migration E2E

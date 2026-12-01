@@ -1,17 +1,20 @@
 // Assert-based M4 self-check for engine/pve-objectives.js.
 // Run: node games/bangbang/html5/static-server/engine/pve-objectives.test.js
 //
-// Uses the real m81314 catalog through pve-data.js (one representative map per
-// chapter 2-9), with a small PveEngine-shaped stub. Every case checks authored
+// Uses the real m81314 catalog through pve-data.js (chapter 1 maps 203-206 and
+// representative maps from chapters 2-9), with a PveEngine-shaped stub. Cases check authored
 // spawn/zone/objective data, script kinds and the win path; boss/hazard helpers
 // are exercised directly so no rendering or timer loop is needed.
 
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { M81314_PARTS, buildPveIndex } from './pve-data.js';
+import { M81314_PARTS, M6_PARTS, buildPveIndex } from './pve-data.js';
+import { PveEngine } from './pve-engine.js';
+import { createData } from './data.js';
+import { D } from './math.js';
 import { MAP_BOSSES } from './pve-rules.js';
 import {
-  createObjectives, bossArchetype, bossTacticsV2Tick, bossV1Tick, bossV1Phase,
+  createObjectives, installObjectives, bossArchetype, bossTacticsV2Tick, bossV1Tick, bossV1Phase,
   bossV1Release, dookuTick, BOSS_V1, DOOKU, FACTORIES_305, TANKS_305, ESCORT_ENDS,
   TRANSPORT_SOURCES, TRANSPORT_LANDINGS, LASERS, DECOR, PUZZLES,
 } from './pve-objectives.js';
@@ -136,6 +139,179 @@ function makeWorld(engine, actor, target) {
 let checks = 0;
 const ok = (condition, message) => { assert.ok(condition, message); checks += 1; };
 const equal = (a, b, message) => { assert.equal(a, b, message); checks += 1; };
+
+// ---------------------------------------------------------------- chapter 1
+function clearChapter1Stage(engine, c) {
+  const stage = c.state.stage;
+  for (let frame = 0; frame < 120 && c.state.stage === stage && !c.state.won; frame += 1) {
+    tick(c, engine, engine.now + 1000);
+    for (const entry of c.state.spawned) {
+      if (entry.npc.alive && entry.npc.info.in_room !== false && entry.npc.camp === 0) {
+        kill(engine, c, entry);
+      }
+    }
+  }
+}
+function enterChapter1Zone(engine, c, id) {
+  const zone = c.map.zones.find((entry) => entry.fields[0] === id);
+  engine.player.position = [zone.fields[1] + 1, zone.fields[2] + 1];
+  tick(c, engine, engine.now);
+}
+
+for (const id of [203, 204, 205, 206]) {
+  const { engine, c } = harness(id);
+  c.hooks.start(engine, 0);
+  equal(c.state.stage, 1, `${id} starts authored stage 1`);
+  ok(c.state.damageTotal > 0, `${id} has a finite authored damage denominator`);
+  tick(c, engine, 1000);
+  equal(c.state.stage, 1, `${id} waits for delayed stage-1 enemies`);
+  ok(c.state.spawns.every((event) => [0, 1].includes(c.map.spawns[event.rule].wave)),
+    `${id} does not spawn future waves at startup`);
+  tick(c, engine, 10000);
+  ok(c.state.spawned.some(({ npc }) => npc.camp === 0), `${id} actually spawns enemies`);
+  ok(c.state.spawned.every(({ template }) => template !== 255), `${id} skips transition markers`);
+}
+{
+  const { engine, c } = harness(203);
+  c.hooks.start(engine, 0);
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 2, '203 stage 1 clears into 2');
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 3, '203 stage 2 clears into 3');
+  const loops = c.state.spawns.filter((event) => event.loop);
+  equal(loops.length, 3, '203 stage 3 starts the three manual loop templates once');
+  ok(loops.every((event) => event.due >= engine.now && event.template !== 255),
+    '203 manual reinforcements have immediate first births and no markers');
+  tick(c, engine, engine.now);
+  const reinforcement = c.state.spawned.find((entry) => entry.npc.info.pve_loop);
+  ok(reinforcement.npc.info.pve_unscored, '203 manual loop is unscored');
+  kill(engine, c, reinforcement);
+  ok(c.state.spawns.some((event) => event.rule === reinforcement.rule && event.loop),
+    '203 manual finite-count record still loops on death');
+  tick(c, engine, engine.now + 25000);
+  const boss = c.state.spawned.find((entry) => entry.template === 233);
+  ok(boss, '203 native final boss spawns');
+  kill(engine, c, boss);
+  equal(c.state.spawns.filter((event) => c.map.spawns[event.rule].wave === 0).length, 0,
+    '203 boss cancels queued reinforcements');
+  equal(c.state.won, false, '203 boss alone does not win with living adds');
+  clearChapter1Stage(engine, c);
+  equal(c.hooks.complete(engine), 'win', '203 wins after the boss and remaining adds');
+}
+{
+  const { engine, c } = harness(204);
+  c.hooks.start(engine, 0);
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 2, '204 advances to 2');
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 2, '204 stage 2 waits for zone id 9, not zone array index 9');
+  enterChapter1Zone(engine, c, 9);
+  equal(c.state.stage, 3, '204 zone 9 unlocks stage 3');
+  ok(c.state.spawns.some((event) => c.map.spawns[event.rule].wave === 3),
+    '204 negative-delay numbered wave records schedule at their stage, not on early trigger');
+  for (const expected of [5, 6, 7, 8]) {
+    clearChapter1Stage(engine, c);
+    equal(c.state.stage, expected, `204 authored sequence reaches ${expected}`);
+  }
+  tick(c, engine, engine.now + 5000);
+  equal(c.state.won, false, '204 final clear still requires the exit zone');
+  const hostage = c.state.spawned.find((entry) => entry.template === 265);
+  equal(hostage.npc.camp, 1, '204 stationary hostage is allied');
+  ok(hostage.npc.info.damage_immune, '204 hostage is damage immune');
+  enterChapter1Zone(engine, c, 1);
+  equal(c.hooks.complete(engine), 'win', '204 wins inside native exit');
+}
+for (const early of [false, true]) {
+  const { engine, c } = harness(205);
+  c.hooks.start(engine, 0);
+  if (early) enterChapter1Zone(engine, c, 1);
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 3, '205 skips authored stage 2');
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 4, '205 reaches bridge stage');
+  equal(c.state.spawns.length, 0, '205 does not schedule raw 900-second bridge delays');
+  if (!early) {
+    tick(c, engine, engine.now + 1000);
+    equal(c.state.stage, 4, '205 cannot skip bridge before zone 1');
+    enterChapter1Zone(engine, c, 1);
+  } else tick(c, engine, engine.now);
+  equal(c.state.bridge, true, '205 remembers bridge zone entered before stage 4');
+  assert.deepEqual(c.state.spawns.map((event) => event.due - engine.now), [2000, 4000]);
+  checks += 1;
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 5, '205 bridge enemies must clear before stage 5');
+  clearChapter1Stage(engine, c);
+  equal(c.hooks.complete(engine), 'win', '205 final authored wave wins');
+}
+{
+  const { engine, c } = harness(206);
+  c.hooks.start(engine, 0);
+  tick(c, engine, 10000);
+  const helper = c.state.spawned.find((entry) => entry.template === 261);
+  kill(engine, c, helper);
+  equal(c.state.spawns.find((event) => event.rule === helper.rule).due, 13000,
+    '206 helper revives after three seconds even without remaining repeats');
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 2, '206 helpers do not block progression');
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 3, '206 stage 2 clears');
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 4, '206 repeat lives clear before boss stage');
+  equal(c.state.spawns.filter((event) => event.loop).length, 4,
+    '206 starts only four manual wave-0 records, not same-point future waves');
+  clearChapter1Stage(engine, c);
+  equal(c.state.stage, 5, '206 boss and adds clear into rescue stage');
+  tick(c, engine, engine.now);
+  equal(c.state.won, false, '206 does not win on boss death or empty hostile list');
+  const hostages = c.state.spawned.filter((entry) => entry.template === 266);
+  equal(hostages.length, 3, '206 spawns exactly three authored hostages');
+  ok(hostages.every(({ npc }) => npc.camp === 1 && npc.info.pve_unscored
+    && npc.info.pve_hostage && npc.pveNpc === false && npc.logic === 1),
+  '206 hostages are allied, unscored, scripted patrol actors');
+  engine.world = makeWorld(engine, hostages[0].npc, engine.player);
+  for (const { npc } of hostages) {
+    npc.speed = 100;
+    npc.routePoint = npc.info.point;
+    npc.routePrevious = null;
+    npc.routeQueue = [];
+  }
+  // Run the actual authored patrol and extraction steps, not teleport-to-win.
+  for (let frame = 0; frame < 1000 && !c.state.won; frame += 1) {
+    tick(c, engine, engine.now + 300);
+  }
+  equal(c.state.rescued.length, 3, '206 all three reach native player-spawn extraction');
+  ok(hostages.every(({ npc }) => npc.info.in_room === false), '206 rescues leave the scene');
+  equal(c.hooks.complete(engine), 'win', '206 extraction completes the mission');
+}
+
+// Real engine integration: script-driven gate removal and actual collision-aware
+// hostage extraction. Only combat is accelerated by killing hostiles per frame.
+const assets = JSON.parse((await Promise.all(M6_PARTS.map((name) =>
+  readFile(new URL(name, html5), 'utf8')))).join(''));
+const garage = JSON.parse(await readFile(new URL('m8_garage_catalog.json', html5), 'utf8'));
+const battleData = createData({ garage, assets, pve: catalog });
+for (const id of [203, 204, 205, 206]) {
+  const engine = new PveEngine({ map: index.maps.get(id), data: battleData,
+    npcProfiles: index.npcProfiles, rng: { next: () => 0.5, choice: (list) => list[0] } });
+  const c = installObjectives(engine);
+  engine.player.info.damage_immune = true;
+  for (let now = 3000; now <= 400000 && !engine.finished; now += 100) {
+    const zone = id === 204 ? (c.state.stage === 2 ? 9 : c.state.stage === 8 ? 1 : null)
+      : id === 205 && c.state.stage === 4 ? 1 : null;
+    if (zone !== null) {
+      const fields = c.map.zones.find((entry) => entry.fields[0] === zone).fields;
+      engine.player.position = [fields[1] + 20, fields[2] + 20];
+    }
+    engine.tick(now);
+    for (const npc of engine.npcs.values()) if (npc.alive && npc.camp === 0) npc.hp = D(0);
+  }
+  equal(engine.won, true, `${id} real-engine authored lifecycle wins`);
+  if (id === 206) {
+    equal(c.state.rescued.length, 3, '206 real-engine hostages walk to extraction');
+    ok(c.map.spawns.filter((rec) => rec.templates.includes(266))
+      .every((rec) => !c.state.ruleKills[rec.index]), '206 extraction is not counted as hostage death');
+  }
+}
 
 // ---------------------------------------------------------------- chapter 2
 {
@@ -446,8 +622,8 @@ const equal = (a, b, message) => { assert.equal(a, b, message); checks += 1; };
 
 console.log('PvE objectives self-check OK');
 console.log(JSON.stringify({
-  maps: [211, 404, 301, 305, 703, 506, 601, 602, 30101, 30103, 31202, 31301, 31402, 31602],
-  chapters: [2, 3, 4, 5, 6, 7, 8, 9],
+  maps: [203, 204, 205, 206, 211, 404, 301, 305, 703, 506, 601, 602, 30101, 30103, 31202, 31301, 31402, 31602],
+  chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9],
   checks,
   bossArchetypes: Object.keys({ 211: 1 }).length,
 }));
