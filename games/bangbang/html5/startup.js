@@ -12,7 +12,7 @@ const tabs = byId('bb-create-tabs');
 const submit = byId('bb-create-submit');
 const back = byId('bb-create-back');
 const playerKey = 'bb-local-players';
-const cacheName = 'bangbang-web-v42';
+const cacheName = 'bangbang-web-v43';
 const app = '/games/bangbang/html5/';
 const manifestPath = app + 'cache-manifest.json';
 const groups = { boy: [], girl: [], body: [] };
@@ -27,101 +27,47 @@ function progress(done, total, text) {
 }
 
 async function installAssets() {
-  if (!navigator.serviceWorker || !window.caches || !crossOriginIsolated) {
-    throw new Error('Cần mở game qua HTTPS (hoặc localhost) trong trình duyệt hỗ trợ lưu tài nguyên.');
+  if (!navigator.serviceWorker || !window.caches || !crossOriginIsolated || !navigator.locks) {
+    throw new Error('Cần HTTPS, Service Worker và Web Locks để lưu tài nguyên an toàn.');
   }
-  const worker = new URL('/sw.js', location.origin).href;
-  const cache = await caches.open(cacheName);
-  const version = Number(cacheName.split('-v')[1]);
-  // Drop older local releases before downloading; keep only the current one.
-  await Promise.allSettled((await caches.keys()).filter((key) => {
-    const old = /^bangbang-web-v(\d+)$/.exec(key);
-    return old && Number(old[1]) < version;
-  }).map((key) => caches.delete(key)));
-  const manifestUrl = manifestPath + '?v=27';
-  const response = await fetch(manifestUrl, { cache: 'no-store', signal: AbortSignal.timeout(30000) })
-    .catch(() => cache.match(manifestPath));
-  if (!response?.ok) throw new Error('Không tải được danh sách tài nguyên. Kiểm tra kết nối rồi thử lại.');
-  const manifest = await response.clone().json();
-  const manifestText = JSON.stringify(manifest);
-  if (manifest.cache !== cacheName || !Array.isArray(manifest.assets) || !manifest.assets.length) {
-    throw new Error('Phiên bản tài nguyên chưa khớp. Hãy tải lại trang.');
+  await import('./asset-cache.js');
+  const A = globalThis.BangBangAssets;
+  const registration = await navigator.serviceWorker.register('/sw.js', {scope:'/',updateViaCache:'none'});
+  try { await registration.update(); } catch(error) {
+    if (!navigator.serviceWorker.controller) throw error;
   }
-  // A stale registration without a matching controller must not block the game.
-  // Cache Storage still receives the install; the worker can claim on reload.
-  if (navigator.serviceWorker.controller?.scriptURL !== worker) {
-    try { await navigator.serviceWorker.register(worker, { scope: '/', updateViaCache: 'none' }); } catch {}
-    await new Promise((resolve) => {
-      const check = () => { if (navigator.serviceWorker.controller?.scriptURL === worker) finish(); };
-      const finish = () => {
-        clearTimeout(timer);
-        navigator.serviceWorker.removeEventListener('controllerchange', check);
-        resolve();
-      };
-      const timer = setTimeout(finish, 10000);
-      navigator.serviceWorker.addEventListener('controllerchange', check);
-      check();
-    });
-  }
-  const urls = [...new Set([...manifest.assets, ...manifest.essential].map((path) => {
-    const url = new URL(path, location.origin);
-    if (url.origin !== location.origin || !url.pathname.startsWith('/games/bangbang/')) throw new Error('Đường dẫn tài nguyên không hợp lệ.');
-    return url.href.replace(/\?v=[^&]+$/, '');
-  }))].filter((url) => url !== location.origin + manifestPath);
-  if (Number.isFinite(manifest.bytes)) {
-    byId('bb-loading-note').textContent = `Bộ tài nguyên khoảng ${new Intl.NumberFormat('vi', { maximumFractionDigits: 2 }).format(manifest.bytes / 1e9)} GB. Lần đầu nên dùng Wi-Fi. Tải lại chỉ lấy phần còn thiếu.`;
-  }
-  let done = 0;
-  const update = () => progress(done, urls.length, `Đã lưu ${done.toLocaleString('vi')}/${urls.length.toLocaleString('vi')} tài nguyên`);
-  update();
-  const failures = [];
-  let next = 0;
-  await Promise.all(Array.from({ length: 6 }, async () => {
-    while (next < urls.length) {
-      const url = urls[next++];
-      // Chromium rejects cache.keys() on a cache this large; check one key at a time.
-      if ((await cache.keys(url)).length) { done += 1; continue; }
-      let lastError = null;
-      for (let attempt = 1; attempt <= 3; attempt += 1) {
-        try {
-          const resource = await fetch(url, {
-            cache: 'no-store', headers: { 'X-BangBang-Install': '1' },
-            signal: AbortSignal.timeout(120000),
-          });
-          if (!resource.ok || resource.status === 206 || (!/\.html$/.test(new URL(url).pathname) && resource.headers.get('content-type')?.includes('text/html'))) {
-            throw new Error(`Không tải được ${new URL(url).pathname.split('/').pop()} (HTTP ${resource.status}).`);
-          }
-          await cache.put(url, resource);
-          lastError = null;
-          break;
-        } catch (error) {
-          lastError = error;
-          if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, 300 * attempt));
-        }
-      }
-      if (lastError) failures.push({ url, error: lastError });
-      done += 1;
-      if (done % 25 === 0 || done === urls.length) update();
+  await navigator.serviceWorker.ready;
+  if (!navigator.serviceWorker.controller) await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error('Service Worker chưa sẵn sàng. Tải lại trang.')),15000);
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(timer);resolve();},{once:true});
+  });
+  const result=await navigator.locks.request('bangbang-assets-install',async()=>{
+    const meta=await caches.open(A.META);
+    let manifest;
+    try {
+      const response=await fetch(manifestPath,{cache:'no-store',signal:AbortSignal.timeout(30000)});
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      manifest=await response.json();
+    } catch(error) {
+      const cached=await meta.match(A.releaseKey(cacheName,location.origin));
+      if(!cached)throw new Error('Không tải được danh sách tài nguyên. Kiểm tra mạng rồi thử lại.');
+      manifest=await cached.json();
     }
-  }));
-  if (failures.length) {
-    update();
-    const quota = failures.find(({ error }) => error?.name === 'QuotaExceededError');
-    if (quota) throw quota.error;
-    const names = failures.slice(0, 3).map(({ url }) => new URL(url).pathname.split('/').pop()).join(', ');
-    throw new Error(`Không lưu được ${failures.length} tài nguyên (${names}). Bấm Thử lại để tải lại phần thiếu.`);
-  }
-  // The manifest response is fetched with a 30s timeout; after a long install
-  // its body can be aborted. Cache the parsed JSON in a fresh Response instead.
-  try { await cache.put(manifestPath, new Response(manifestText, { headers: { 'Content-Type': 'application/json' } })); } catch {}
-  progress(urls.length, urls.length, 'Đã tải đủ tài nguyên.');
-  // ponytail: retain only the current BangBang release once its cache is complete.
-  // A side-by-side rollback would need a per-release disk reservation.
-  await Promise.allSettled((await caches.keys()).filter((key) => {
-    const old = /^bangbang-web-v(\d+)$/.exec(key);
-    return old && Number(old[1]) < version;
-  }).map((key) => caches.delete(key)));
-  return cache;
+    if(manifest.cache!==cacheName)throw new Error('Phiên bản tài nguyên chưa khớp. Hãy tải lại trang.');
+    const installed=await A.install(manifest,{origin:location.origin,nav:navigator,onProgress:stats=>{
+      progress(stats.done,stats.total,`Đã lưu ${stats.done.toLocaleString('vi')}/${stats.total.toLocaleString('vi')} tài nguyên`);
+      byId('bb-loading-note').textContent=`${(stats.bytesPerSecond/1e6).toLocaleString('vi',{minimumFractionDigits:1,maximumFractionDigits:1})} MB/s · đã nhận ${(stats.transferred/1e6).toLocaleString('vi',{maximumFractionDigits:1})} MB · ${stats.workers} luồng · dùng lại ${stats.reused.toLocaleString('vi')} file`;
+    }});
+    return {...installed,manifest};
+  });
+  await new Promise((resolve,reject)=>{
+    const channel=new MessageChannel(),timer=setTimeout(()=>reject(new Error('Không đồng bộ được phiên bản cache. Tải lại trang.')),15000);
+    channel.port1.onmessage=event=>{clearTimeout(timer);channel.port1.close();event.data.ok?resolve():reject(new Error('Cache chưa hoàn tất.'));};
+    navigator.serviceWorker.controller.postMessage({type:'bb-pin-release',release:cacheName},[channel.port2]);
+  });
+  window.__bbAssetRelease = cacheName;
+  progress(result.stats.total,result.stats.total,'Đã tải đủ tài nguyên.');
+  return result.cache;
 }
 
 function renderPlayers() {
@@ -247,8 +193,10 @@ async function boot() {
   retry.hidden = true;
   byId('bb-loading-error').textContent = '';
   try {
-    const cache = await installAssets();
-    const catalog = await (await cache.match(app + 'm8_account_catalog.json')).json();
+    await installAssets();
+    const response = await fetch(app + 'm8_account_catalog.json');
+    if (!response.ok) throw new Error('Không đọc được danh mục nhân vật đã lưu.');
+    const catalog = await response.json();
     for (const values of Object.values(groups)) values.length = 0;
     for (const [key, row] of Object.entries(catalog.assets || {})) {
       const match = /^zh_CN\/char\/(boy|girl|body)(\d+)/i.exec(key);

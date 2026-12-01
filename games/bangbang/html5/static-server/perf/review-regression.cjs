@@ -181,25 +181,9 @@ const { createServer } = require('./serve.cjs');
         stackMerge:true,experience:true,emptyReset:true,profileLock:true};
     }, { source, workerUrl });
     assert.ok(Object.values(report).every(Boolean));
-    const startup = readFileSync(new URL('../../startup.js', `file://${__dirname}/`), 'utf8');
-    const install = startup.slice(startup.indexOf('async function installAssets()'), startup.indexOf('function renderPlayers()'));
-    await page.evaluate(async install => {
-      const name='review-test-cache-v999', app='/games/bangbang/html5/';
-      const manifestPath=app+'review-manifest.json';
-      const asset=app+'review-already-cached.js';
-      const cache=await caches.open(name);
-      await cache.put(asset,new Response('cached'));
-      await cache.put(manifestPath,new Response(JSON.stringify({cache:name,assets:[asset],essential:[manifestPath]}),
-        {headers:{'Content-Type':'application/json'}}));
-      const requests=[];
-      const offline=async url=>{requests.push(String(url));throw new TypeError('offline');};
-      const byId=()=>({textContent:''});
-      const fn=new Function('cacheName','manifestPath','app','byId','progress','fetch',
-        install+'\nreturn installAssets();');
-      await fn(name,manifestPath,app,byId,()=>{},offline);
-      if(requests.some(url=>url.endsWith('review-already-cached.js'))) throw new Error('offline cache hit fetched network');
-      await caches.delete(name);
-    }, install);
+    // Full offline installer now has its own real Cache Storage regression.
+    require('node:child_process').execFileSync(process.execPath,
+      [require('node:path').join(__dirname,'asset-cache.test.cjs')],{stdio:'inherit'});
     console.log('review-regression OK', JSON.stringify({...report,offlineWarmInstall:true}));
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

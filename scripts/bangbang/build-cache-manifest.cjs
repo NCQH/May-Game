@@ -2,7 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '../../games/bangbang');
 const query = 'm81345-inventory-click-fix-9e251171f0314e86641a';
-const cache = 'bangbang-web-v42';
+const cache = 'bangbang-web-v43';
+const crypto = require('node:crypto');
 const assets = new Set();
 const walk = (dir) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -44,8 +45,17 @@ for (const url of assets) {
   if (name.startsWith('/games/bangbang/html5/') && !name.slice('/games/bangbang/html5/'.length).includes('/') && /\.(js|css)$/.test(name) && /\?v=/.test(url)) essential.add(url);
 }
 const keep = (url) => assets.has(url) || url.endsWith('cache-manifest.json');
+const files = {};
+for (const url of [...new Set([...assets].map(url => url.split('?')[0]))].sort()) {
+  const file = path.join(root, url.slice('/games/bangbang/'.length));
+  const hash = crypto.createHash('sha256'), fd = fs.openSync(file, 'r'), buffer = Buffer.allocUnsafe(1024*1024);
+  try { let count; while ((count = fs.readSync(fd, buffer, 0, buffer.length, null))) hash.update(buffer.subarray(0,count)); }
+  finally { fs.closeSync(fd); }
+  files[url] = {sha256:hash.digest('hex'),bytes:fs.statSync(file).size};
+}
 const payload = {
   cache,
+  files,
   version: cache.replace('bangbang-web-', ''),
   essential: [...essential].filter(keep),
   assets: [...assets].sort(),

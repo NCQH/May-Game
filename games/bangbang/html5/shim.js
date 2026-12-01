@@ -79,7 +79,7 @@
     if (starting) return starting;
     profile = player;
     starting = Promise.resolve().then(() => {
-    worker = new Worker(workerUrl, { type: 'module', name: player.id });
+    worker = new Worker(workerUrl + (window.__bbAssetRelease ? '?bbRelease=' + encodeURIComponent(window.__bbAssetRelease) : ''), { type: 'module', name: player.id });
     worker.postMessage({ type: 'init', profile: player });
     try { if (new URLSearchParams(location.search).get('debug') === '1') window.__bbWorker = worker; } catch {}
     worker.onmessage = (event) => {

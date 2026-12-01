@@ -240,7 +240,7 @@ function emptyStats() {
     }
     // Fail one real file once; the installer must retry it automatically.
     let failedOnce = false;
-    const asset = '**/games/bangbang/html5/icon-512.png';
+    const asset = '**/games/bangbang/html5/icon-512.png*';
     await page.route(asset, async (route) => {
       if (failedOnce || !route.request().headers()['x-bangbang-install']) return route.continue();
       failedOnce = true;
@@ -257,14 +257,13 @@ function emptyStats() {
     assert.equal(await page.locator('#bb-loading-error').textContent(), '');
     assert.equal(await page.locator('#bb-loading-bar').getAttribute('aria-valuenow'), '100');
     const expected = new Set([...manifest.assets, ...manifest.essential].map((url) => url.split('?')[0]));
-    const missing = await page.evaluate(async ({ name, urls }) => {
-      const cache = await caches.open(name);
-      const missing = [];
-      for (let i = 0; i < urls.length; i += 32) await Promise.all(urls.slice(i, i + 32).map(async (url) => {
-        if (!(await cache.keys(url)).length) missing.push(url);
-      }));
+    const missing = await page.evaluate(async files => {
+      const A=window.BangBangAssets, cache=await caches.open(A.STORE), missing=[];
+      for (const [path,row] of Object.entries(files)) {
+        if (!(await cache.keys(A.key(row.sha256,location.origin))).length) missing.push(path);
+      }
       return missing;
-    }, { name: manifest.cache, urls: [...expected] });
+    }, manifest.files);
     assert.deepEqual(missing, []);
     report.installComplete = true;
     report.cold.bootMs = Date.now() - navStart;
@@ -600,7 +599,11 @@ function emptyStats() {
       report.pvp.stats = stats.pvp;
     }
   } catch (error) {
-    if (!error.done) report.fatal = error.stack || String(error);
+    if (!error.done) {
+      report.fatal = error.stack || String(error);
+      report.loading = await page.evaluate(()=>({text:document.querySelector('#bb-loading-text')?.textContent,
+        note:document.querySelector('#bb-loading-note')?.textContent,error:document.querySelector('#bb-loading-error')?.textContent})).catch(()=>null);
+    }
     if (bootOnly && error.done) {
       report.cache = await page.evaluate(async () => ('serviceWorker' in navigator)
         ? navigator.serviceWorker.ready.then(async () => ({ caches: await caches.keys() })).catch(() => false)

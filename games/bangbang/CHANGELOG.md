@@ -1,5 +1,13 @@
 # BangBang Web
 
+## v43 — 2026-12-01
+
+- Cập nhật tài nguyên theo SHA-256: dùng lại file không đổi thay vì xoá cache và tải toàn bộ lại.
+- Tự chọn 2/4/8/12 luồng tải theo thiết bị và mạng; giới hạn xử lý hash để giảm áp lực RAM.
+- Hiển thị tốc độ MB/s, dung lượng nhận và số file dùng lại trong màn hình tải.
+- Vẫn yêu cầu tải đủ mọi tài nguyên trước khi chơi; giữ cache cũ khi cập nhật chưa hoàn tất và không xoá save.
+- Cache cũ được kiểm tra hash trước khi tái sử dụng; lần chuyển đổi đầu có thêm thời gian kiểm tra dữ liệu local.
+
 ## v42 — 2026-12-01
 
 - Sửa vật cản phá được, collision và vị trí xuất hiện; đồng bộ dự đoán di chuyển với engine.
