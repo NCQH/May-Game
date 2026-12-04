@@ -1,5 +1,6 @@
 import {element, assetImage, nativeText} from './m8_ui_helpers.js';
 import {M8UIAssets} from './m8_assets.js';
+import {motionPolicy} from './motion_policy.js';
 import {characterProgress} from './m83_chrome.js';
 import {pveResultModel,renderPveResults,renderPveEvaluation,preloadPveResultArt,PVE_RESULT_BITMAPS} from './m81314_result.js';
 
@@ -386,9 +387,15 @@ export class M86Postmatch {
     this.root.dataset.phase=phase;
     if(phase==='idle') {
       document.removeEventListener('visibilitychange',this.onVisibility);
+      this.unsubscribeMotion?.();this.unsubscribeMotion=null;
       this.clearStage();this.root.hidden=true;this.portraits.setEnabled(false);this.sounds.clear();
       this.host.classList.remove('m86-postmatch-active');return;
     }
+    this.unsubscribeMotion ||= motionPolicy.subscribe(()=>{
+      if(!['title','honors'].includes(this.flow.phase))return;
+      if(this.raf)cancelAnimationFrame(this.raf);this.raf=0;
+      this.animate(performance.now());
+    });
     if(this.flow.model.soloPve)document.addEventListener('visibilitychange',this.onVisibility);
     if(this.flow.model.soloPve&&['evaluation','results'].includes(phase)){
       const current=pveResultModel(this.flow.model.result,this.client.state);
@@ -483,12 +490,12 @@ export class M86Postmatch {
     });
   }
   animate(now) {
+    const reduced=motionPolicy.snapshot().effective==='reduced';
     const elapsed=Math.max(0,now-this.flow.phaseAt),native=this.catalog?.honors;
     const position=elapsed*(native?.fps||24)/1000,frame=Math.floor(position);
     let needsFrame=false;
     if(this.flow.phase==='title'&&this.titleFrame) {
       if(this.flow.model.soloPve&&document.hidden){this.raf=0;return;}
-      const reduced=!!this.flow.model.soloPve&&globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       const sequence=this.catalog.titles[this.flow.model.outcome],index=reduced?sequence.frames.length-1:Math.min(frame,sequence.frames.length-1);
       if(index!==this.titleFrameIndex) {
         const sample=sequence.frames[index];
@@ -500,19 +507,19 @@ export class M86Postmatch {
     if(this.flow.phase==='honors'&&native) {
       for(const [index,player] of this.players.entries()) {
         if(player.settled)continue;
-        const local=position-player.start,visible=local>=0;
+        const local=reduced?native.player.length:position-player.start,visible=local>=0;
         if(player.visible!==visible){
           player.base.style.opacity=visible?'1':'0';player.base.style.visibility=visible?'visible':'hidden';player.visible=visible;
         }
         if(!visible){needsFrame=true;continue;}
-        this.sound('sound.podium',`podium-${index}`);
+        if(!reduced)this.sound('sound.podium',`podium-${index}`);
         const sample=sampleNativeMotion(native.player,local+1);
         for(const [key,node] of Object.entries(player.nodes))applyNativeFrame(node,sample[key]);
         player.settled=local+1>=native.player.length-1;needsFrame ||= !player.settled;
       }
       for(const medal of this.medals) {
         if(medal.settled)continue;
-        const local=position-medal.start,visible=local>=0;
+        const local=reduced?native.medal.length:position-medal.start,visible=local>=0;
         if(medal.visible!==visible){
           const holder=medal.picture.parentElement;holder.style.opacity=visible?'1':'0';
           holder.style.visibility=visible?'visible':'hidden';medal.visible=visible;
@@ -520,7 +527,7 @@ export class M86Postmatch {
         if(!visible){needsFrame=true;continue;}
         const sample=sampleNativeMotion(native.medal,local+1);
         applyNativeFrame(medal.picture,sample.mc_xunzhangtupian);applyNativeFrame(medal.word,sample.cvs_xunzhangmingzi);
-        if(local>=7)this.sound('sound.medal',`medal-${medal.index}`);
+        if(!reduced&&local>=7)this.sound('sound.medal',`medal-${medal.index}`);
         medal.settled=local+1>=native.medal.length-1;needsFrame ||= !medal.settled;
       }
     }

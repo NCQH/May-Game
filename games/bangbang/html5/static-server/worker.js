@@ -4,6 +4,9 @@ import { CAPTURED_OFFLINE_ROOM, OFFLINE_PLAYER, PvpRoom, s1017, s1700, s1701, s1
 import { createPvpBattle } from './pvp-battle.js';
 import { NAMES, resolveRequest } from './engine/pve-data.js';
 import { Reader, Writer } from '../protocol.js';
+import { OfflineEconomy } from './economy.js';
+import { shopPlan, selectShop } from './shop.js';
+import { companionAttributes } from '../m81314_companion_math.js';
 import { encodeFrame } from '../sixcube.js';
 import { encodeS1104 } from './engine/protocol.js';
 import { crystalReservedCounts } from '../m8_crystal_state.js';
@@ -25,7 +28,7 @@ const IDB_NAME = /^player-[0-9a-f-]{36}$/.test(self.name) ? `bangbang-offline:${
 const IDB_STORE = 'files';
 // Known M8 requests that are not ported yet. Replying S1501 stops the client's
 // 12/15 s wait; extension callers accept systemError with the matching id.
-const META_REQUESTS = new Set([156, 322, 60002, 60004, 60008]);
+const META_REQUESTS = new Set([156, 322, 60002]);
 function idbOpen() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(IDB_NAME, 1);
@@ -681,7 +684,7 @@ function sendBattle(role, bytes) { self.postMessage({ role, out: Array.from(byte
 let dispatchTail = Promise.resolve();
 let operation = null;
 const MUTATIONS = new Set([75, 78, 79, 88, 153, 155, 157, 158, 159, 166, 200,
-  203, 204, 207, 210, 250, 424, 425, 426, 427, 430, 60000]);
+  203, 204, 207, 210, 250, 424, 425, 426, 427, 430, 60000, 60004, 60008]);
 
 function savedMemory() {
   return structuredClone({ walletState, inventoryState, garageState, garageProgress,
@@ -715,6 +718,9 @@ async function dispatch(role, data) {
     if (operation) {
       restoreMemory(saved);
       operation = null;
+      if(id===60004||id===60008){
+        send(role,await offlineEconomy.failure(id,data.subarray(8),error));return;
+      }
     }
     throw error;
   }
@@ -741,6 +747,80 @@ let settingsState = null;
 let cosmeticState = null;
 let companionState = null;
 let crystalState = null;
+let economyCatalogPromise;
+const offlineEconomy = new OfflineEconomy({
+  guard() { if (pve || pvpBattle || pveRoom || pvp.phase !== 'lobby') throw new Error('Chỉ giao dịch kho ở sảnh.'); },
+  snapshot() { return { inventory: inventoryState, wallet: walletState, companions: companionState, garage: garageState, tanks: garageTanks }; },
+  shopPlan(state,intent,catalog) { return shopPlan(state,intent,catalog,(draft,reward,descriptor)=>{
+    if(reward.kind==='currency') {
+      const index=({cash:0,golden:1,gift:2})[reward.id];
+      if(index===undefined||reward.quantity>0x7fffffff-draft.wallet.currency[index])throw Error('Ví vượt giới hạn.');
+      draft.wallet.currency[index]+=reward.quantity;return;
+    }
+    if(reward.kind==='tank') {
+      if(reward.quantity!==1||draft.tanks.some(t=>t.tankId===reward.id))throw Error('Tank đã sở hữu hoặc số lượng không hợp lệ.');
+      const external=garageCatalog.levels?.[reward.id+':1']?.externalId;
+      if(!external)throw Error('Tank chưa có dữ liệu cấp 1.');
+      const uuid='shop-tank-'+crypto.randomUUID().replace(/-/g,'');
+      const wire=new Writer().string(uuid).u32(reward.id).u8(1).u32(0).u32(0).u8(0).u32(external)
+        .u32(0).u32(0).u8(0).u8(0).u8(0).u32(0).u32(0).u8(0).u32(Math.floor(Date.now()/1000))
+        .u8(0).u32(0).u8(0).string('').u32(0).i32(0).finish();
+      draft.tanks.push(readTankInstance(new R(wire)));return;
+    }
+    const type=descriptor.container,container=draft.inventory.get(type)||{notifyType:3,rows:[]};
+    draft.inventory.set(type,container);
+    let remaining=reward.quantity;const max=Number(descriptor.stack_max)||1;
+    if(!descriptor.unique)for(const row of container.rows) {
+      if(row.templateId!==reward.id||row.level||row.upgradeLevel||row.lifeTime)continue;
+      const take=Math.min(remaining,Math.max(0,max-row.count));row.count+=take;remaining-=take;
+    }
+    const occupied=new Set(container.rows.map(r=>r.slotNo));
+    while(remaining){let slot=0;while(occupied.has(slot))slot++;
+      if(slot>=(type===4?100:type===7?80:135))throw Error('Túi vật phẩm đã đầy.');
+      const take=Math.min(remaining,max),row=itemRow(reward.id,{uuid:'shop-'+crypto.randomUUID().replace(/-/g,''),count:take,slotNo:slot});
+      if(descriptor.level)patchItem(row,{level:descriptor.level});
+      container.rows.push(row);occupied.add(slot);remaining-=take;
+    }
+  }); },
+  selectShop,
+  catalog() { return economyCatalogPromise ||= fetch(new URL('./economy-catalog.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Không tải được danh mục kinh tế.');return r.json();}); },
+  receipt(id,operationId) { return idbGet(`extension-receipt:${id}:${operationId}`); },
+  replay(id) {
+    for(const type of [2,3,5,6])send('GATE',containerFrame(type,inventoryState.get(type)?.rows||[],3));
+    send('GATE',currencyFrame());send('GATE',companionActiveFrame(companionState.active));
+    if(id===60008)send('GATE',buildGarageFrame(garageTanks,1,0));
+  },
+  async commit(id,plan,receipt) {
+    inventoryState=plan.state.inventory;walletState=plan.state.wallet;companionState=plan.state.companions;
+    if(id===60008) {
+      garageTanks.splice(0,garageTanks.length,...plan.state.tanks);
+      primaryTank=garageTanks.find(t=>t.uuid===primaryTank?.uuid)||garageTanks[0];
+      for(const tank of garageTanks)await persistGarageProgress(tank);
+      setPrimary(primaryTank);
+    }
+    for(const container of inventoryState.values()) for(const row of container.rows)
+      patchItem(row,{count:row.count,level:row.level,exp:row.exp});
+    if(id===60004 && receipt.quote.kind==='feed') {
+      const catalog=await this.catalog();
+      const pet=inventoryState.get(5)?.rows.find(row=>row.uuid===companionState.active);
+      if(pet) {
+        const item=catalog.items[pet.templateId],booster=catalog.helpers[item?.iReuseA];
+        if(!booster)throw Error('Trợ thủ chủ chiến thiếu cấu hình score.');
+        const tables={costs:new Map(catalog.costs.map(row=>[`${row.nType}:${row.nLevel}`,row]))};
+        companionState.score=companionAttributes(tables,pet,booster).score;
+      } else companionState.score=0;
+    }
+    await idbSet('inventory',inventoryState);await idbSet('wallet-stamina',walletState);
+    await idbSet('companions',companionState);await idbSet(`extension-receipt:${id}:${receipt.operation_id}`,receipt);
+    for(const type of [2,3,5,6])send('GATE',containerFrame(type,inventoryState.get(type)?.rows||[],3));
+    send('GATE',currencyFrame());send('GATE',companionActiveFrame(companionState.active));
+    if(id===60004 && receipt.quote.kind==='feed') {
+      const q=receipt.quote;
+      send('GATE',companionFrame(31,1,0,q.helper_uuid,q.previous_level,q.current_level));
+    }
+    if(id===60008)send('GATE',buildGarageFrame(garageTanks,1,0));
+  },
+});
 let started = false;
 let handshook = { AUTH: false, GATE: false };
 let initDone;
@@ -817,7 +897,10 @@ async function load() {
   await idbSet('crystals', crystalState);
   syncEnter();
   parseBagItems(frames.gateGarage);
-  parseGarage(frames.gateGarage, await idbGet('primary-tank'), await idbGet('garage-skins'));
+  const savedGarage = await idbGet('garage-state');
+  garageTanks.length = 0;
+  parseGarage(savedGarage?.rows?.length ? buildGarageFrame(savedGarage.rows, 1, 0) : frames.gateGarage,
+    await idbGet('primary-tank'), await idbGet('garage-skins'));
   for (const tank of garageTanks) if (garageProgress[tank.uuid]) patchTank(tank, garageProgress[tank.uuid]);
   setPrimary(primaryTank); // Derive battle state only after saved progression is applied.
   // parseGarage patches skin ids into the captured frame views; persist copies.
@@ -918,6 +1001,7 @@ async function handle(role, data) {
     else if (id === 51) send(role, frames.authLogin);
     return;
   }
+  if (id === 60004 || id === 60008) { send(role,await offlineEconomy.handle(id,data.subarray(8))); return; }
   if (id === 52) send(role, frames.gate903);
   else if (id === 54) send(role, frames.gate1008);
   else if (id === 56) send(role, enter);

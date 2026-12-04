@@ -2,6 +2,7 @@
  * The effect never changes a tank, grants a skin, or infers server success.
  */
 import {nativeTankHalo} from './m83_tank_presentation.js';
+import {motionPolicy} from './motion_policy.js';
 
 const CATALOG_SHA='a63803ad3154fb1b42a3a35b6907e940a31e68818093522817d9ce42f50dc766';
 const ROOT=new URL('./',import.meta.url);
@@ -105,7 +106,13 @@ export class M88TankLevelEffect {
       this.assets.menuAnimations?.refresh?.();
       this.begun=performance.now();this.root.dataset.startedAt=String(this.begun);
       this.onStart();
-      this.reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.reducedMotion=motionPolicy.snapshot().effective==='reduced';
+      this.unsubscribeMotion=motionPolicy.subscribe(()=>{
+        cancelAnimationFrame(this.animation);this.animation=0;
+        this.reducedMotion=motionPolicy.snapshot().effective==='reduced';
+        if(this.reducedMotion)this.raysCanvas.getContext('2d')?.clearRect(0,0,1000,600);
+        this.draw(performance.now());
+      });
       this.draw(this.begun);
       this.timeout=setTimeout(()=>this.finish(),catalog.durationMs);
     }catch(error) {
@@ -146,7 +153,7 @@ export class M88TankLevelEffect {
   }
   dispose() {
     if(this.disposed)return;this.disposed=true;this.controller.abort();clearTimeout(this.timeout);
-    cancelAnimationFrame(this.animation);this.portrait?.dispose?.();this.beam?.close();this.label?.close();
+    cancelAnimationFrame(this.animation);this.unsubscribeMotion?.();this.portrait?.dispose?.();this.beam?.close();this.label?.close();
     this.root.remove();this.onStart=()=>{};this.onFinish=()=>{};
   }
 }

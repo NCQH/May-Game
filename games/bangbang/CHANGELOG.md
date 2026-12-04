@@ -1,5 +1,20 @@
 # BangBang Web
 
+## v45 — 2026-12-04 — Cửa hàng, trợ thủ và chuyển động
+
+- Mua vật phẩm, bán đồ, cho trợ thủ ăn và phân giải trợ thủ bằng số dư đang có; kiểm tra trước khi xác nhận.
+- Mở hộp cố định và hộp ngẫu nhiên; hiển thị thưởng chính 10% / nguyên liệu 90%, giữ nguyên hộp nếu đã sở hữu thưởng chính duy nhất.
+- Giao dịch được lưu cùng túi đồ và số dư, khôi phục kết quả khi thử lại hoặc tải lại trang.
+- Thêm lựa chọn chuyển động Theo hệ thống / Đầy đủ / Giảm chuyển động; giữ dấu hiệu hào quang khi giảm chuyển động.
+- Tiếp tục tải đủ tài nguyên trước khi chơi và dùng lại các file không đổi; không xoá hồ sơ cũ.
+
+### Ảnh kiểm thử giao diện
+
+Ảnh Edge headless, hồ sơ test riêng. Ảnh nhận Chim Lửa dùng đầu vào RNG cố định để kiểm tra nhánh thưởng chính, không phải bằng chứng đo tỉ lệ rơi.
+
+![Xem trước hộp ngẫu nhiên](html5/assets/releases/v45/random-preview.png)
+![Nhận phần thưởng chính Chim Lửa](html5/assets/releases/v45/random-committed.png)
+
 ## v44 — 2026-12-02
 
 - Sửa collision của cổng/script gate khi hạ hoặc mở; cập nhật client và engine để đi xuyên được.

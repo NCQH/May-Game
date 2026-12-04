@@ -57,6 +57,10 @@ jobs:
         run: node games/bangbang/html5/static-server/engine/pve-objectives.test.js
       - name: PvE script argument regressions
         run: node games/bangbang/html5/static-server/engine/pve-script.test.js
+      - name: Economy transaction rules
+        run: node games/bangbang/html5/static-server/engine/economy.test.js
+      - name: Shop and box transaction rules
+        run: node games/bangbang/html5/static-server/engine/shop.test.js
       - name: Login state self-check
         run: node games/bangbang/html5/static-server/local-state.test.js
       - name: Transaction and protocol regressions

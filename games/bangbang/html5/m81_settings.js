@@ -1,6 +1,7 @@
 import {element, actionButton, field, selectInput, note} from './m8_ui_helpers.js';
 import {createNativePanel} from './m81_native_panel.js';
 import {rendererPreference, saveRendererPreference} from './sprite_surface.js';
+import {motionPolicy} from './motion_policy.js';
 import {nativeEventKey,quickcastSlots,DEFAULT_QUICKCAST_SLOTS} from './m81_input_options.js';
 import {M85_SETTINGS_ASSETS} from './m85_settings_assets.js';
 import {nativeMenuFilters} from './m83_chrome.js';
@@ -396,6 +397,15 @@ export class M81Settings {
       if(this.snapshot?.play?.phase==='scene')body.append(this.button(this.leaving?'Đang rời trận…':'Rời trận & về sảnh',()=>this.leaveBattle(),{
         disabled:!this.mutable||typeof this.client.leaveRoom!=='function',testId:'m85-settings-leave'}));
     }else if(this.tab==='graphics'){
+      const motion=selectInput([{value:'system',label:'Theo hệ thống'},{value:'full',label:'Đầy đủ'},{value:'reduced',label:'Giảm chuyển động'}],motionPolicy.snapshot().mode,'Chuyển động giao diện');
+      motion.dataset.testid='m8-motion-mode';
+      motion.addEventListener('change',()=>{
+        const {persisted}=motionPolicy.setMode(motion.value);
+        this.notice=persisted?'Đã lưu chuyển động trên trình duyệt này.':'Đã áp dụng trong phiên; không lưu được cài đặt.';
+        this.render();
+      });
+      const effective=motionPolicy.snapshot().effective==='reduced'?'Giảm chuyển động':'Đầy đủ';
+      body.append(field('Chuyển động giao diện',motion),note(`Áp dụng ngay, không cần tải lại. Hiện tại: ${effective}. Không thay đổi kỹ năng hay tốc độ trận đấu.`));
       const heading=this.artwork('pictureHeading',20,9);if(heading)body.append(heading);
       const renderer=selectInput([{value:'auto',label:'Tự động · ưu tiên GPU'},{value:'canvas',label:'Tương thích · Canvas 2D'}],rendererPreference());renderer.dataset.testid='m8-renderer';
       body.append(field('Đồ họa trong trận',renderer),note('Lưu tại trình duyệt này. Tải lại trang để áp dụng chế độ đồ họa.'));

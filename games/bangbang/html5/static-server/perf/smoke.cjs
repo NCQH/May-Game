@@ -294,6 +294,79 @@ function emptyStats() {
             setProgressProfile({clears:1,last_run:'',pending:0,best_grade:0,pending_v3:0,second_pet_earned:false,second_pet_pending:false,maps,hard_maps:{},receipts:{}});`));
       }
     }
+    if(process.argv.includes('--motion-garage')) {
+      await page.emulateMedia({reducedMotion:'reduce'});
+      const {readFileSync}=require('node:fs'),path=require('node:path');
+      const source=readFileSync(path.join(__dirname,'../worker.js'),'utf8');
+      const seeded=source.replace('  setPrimary(primaryTank); // Derive battle state only after saved progression is applied.',
+        `  for(const tank of garageTanks) patchTank(tank,{level:6,haloId:0});
+          if(${process.argv.includes('--motion-levelup')}) {
+            const tank=garageTanks.find(t=>t.tankId===10000056);
+            const ranks=Object.values(garageCatalog.strengthening).filter(r=>r.tankId===tank.tankId&&r.tankLevel===5);
+            patchTank(tank,{level:5,strength:Math.max(...ranks.map(r=>r.strengthenLevel)),haloId:0});
+            for(const cost of garageCatalog.levels[tank.tankId+':5'].advanceCosts) addInventoryItem(2,cost.itemId,cost.count);
+          }
+          setPrimary(primaryTank);`);
+      assert.notEqual(seeded,source,'level fixture hook');
+      overrides.set('/games/bangbang/html5/static-server/motion-worker.js',seeded.replace('self.onmessage = (event) => {',`self.onmessage = (event) => {
+        if(event.data?.type==='testPvpFinish'&&pvpBattle){
+          const engine=pvpBattle.engine;engine.pk.scores[1]=25;
+          const packets=engine._finish(true,engine.now);
+          sendBattle('GATE',joinFrames(packets.map(([id,body])=>encodeFrame(id,body))));return;
+        }`));
+      const sw=readFileSync(path.join(__dirname,'../../../../../sw.js'),'utf8');
+      const marker="  const request=event.request,u=new URL(request.url),path=A.canonical(request.url,ORIGIN);";
+      overrides.set('/sw.js',sw.replace(marker,marker+`\n  if(u.pathname.endsWith('/static-server/motion-worker.js')) {
+        event.respondWith((async()=>{const c=await caches.open('bb-motion-fixture');
+          const name=u.searchParams.get('bbRelease');
+          if(event.resultingClientId&&await release(name))await(await caches.open(A.META)).put(ORIGIN+'/__bangbang_client__/'+event.resultingClientId,new Response(name));
+          try{const r=await fetch(request);await c.put(request,r.clone());return r;}catch(e){return await c.match(request)||Response.error();}})());return;
+      }`));
+      await page.addInitScript(()=>{
+        const Original=window.Worker;
+        window.Worker=class extends Original{constructor(input,options){const u=new URL(input,location.href);
+          if(u.pathname.endsWith('/static-server/worker.js'))u.pathname=u.pathname.replace(/worker\.js$/,'motion-worker.js');super(u.href,options);}};
+      });
+    }
+    if(process.argv.includes('--economy-flows')) {
+      const {readFileSync}=require('node:fs'),path=require('node:path');
+      const source=readFileSync(path.join(__dirname,'../worker.js'),'utf8');
+      const seeded=source.replace('  await seedInventory(seeded);',`  await seedInventory(seeded);
+        if(!seeded['economy-e2e']) {
+          seeded['economy-e2e']=true;
+          addInventoryItem(3,3000148,10);addInventoryItem(3,3700002,100);
+          addInventoryItem(5,4100000,1);addInventoryItem(5,4100100,1);
+          for(const row of inventoryState.get(5).rows)if([4100000,4100100].includes(row.templateId))patchItem(row,{level:1,exp:0});
+          addInventoryItem(2,2003017,1);addInventoryItem(2,2009302,1);
+          // Seed an eligible random egg, not its outcome; production RNG remains unchanged.
+          for(const container of inventoryState.values())container.rows=container.rows.filter(row=>row.templateId!==4440001);
+          addInventoryItem(2,2005001,1);
+          await idbSet('inventory',inventoryState);
+        }`);
+      assert.notEqual(source,seeded,'economy seed hook');
+      let fixture=seeded;
+      if(process.argv.includes('--random-main')) {
+        const hook='  selectShop,';
+        assert.ok(fixture.includes(hook),'production shop RNG adapter hook');
+        fixture=fixture.replace(hook,`  selectShop(plan) {
+          // Test-only RNG boundary: zero selects the 10% main pool and its first reward.
+          const original=crypto.getRandomValues;
+          crypto.getRandomValues=values=>{values.fill(0);return values;};
+          try { return selectShop(plan); } finally { crypto.getRandomValues=original; }
+        },`);
+      }
+      overrides.set('/games/bangbang/html5/static-server/economy-worker.js',fixture);
+      const sw=readFileSync(path.join(__dirname,'../../../../../sw.js'),'utf8');
+      const marker="  const request=event.request,u=new URL(request.url),path=A.canonical(request.url,ORIGIN);";
+      overrides.set('/sw.js',sw.replace(marker,marker+`\n  if(u.pathname.endsWith('/static-server/economy-worker.js')) {
+        event.respondWith((async()=>{const c=await caches.open('bb-economy-fixture');const name=u.searchParams.get('bbRelease');
+          if(event.resultingClientId&&await release(name))await(await caches.open(A.META)).put(ORIGIN+'/__bangbang_client__/'+event.resultingClientId,new Response(name));
+          try{const r=await fetch(request);await c.put(request,r.clone());return r;}catch(e){return await c.match(request)||Response.error();}})());return;
+      }`));
+      await page.addInitScript(()=>{const Original=window.Worker;window.Worker=class extends Original{
+        constructor(input,options){const u=new URL(input,location.href);if(u.pathname.endsWith('/static-server/worker.js'))u.pathname=u.pathname.replace(/worker\.js$/,'economy-worker.js');super(u.href,options);}
+      };});
+    }
     // Fail one real file once; the installer must retry it automatically.
     let failedOnce = false;
     const asset = '**/games/bangbang/html5/icon-512.png*';
@@ -337,6 +410,123 @@ function emptyStats() {
     report.cold.lobbyMs = Date.now() - createStart;
     report.cold.createStats = stats.create;
 
+    if(process.argv.includes('--economy-shop')) {
+      await page.setViewportSize({width:1600,height:900});
+      const catalog=require('../economy-catalog.json');
+      const balances=await page.evaluate(()=>{const c=window.bbM8.snapshot().meta.character.currency;return [c.cash,c.golden,c.silver];});
+      const offer=catalog.shop.offers.find(o=>o.tab===1&&o.grantKind==='item'&&!o.autoUse&&!catalog.shop.boxes[o.itemId]
+        &&o.payments.some(p=>p.price>0&&p.price<=Number(balances[p.coinType-1])));
+      assert.ok(offer,'recommended item affordable with actual test wallet');
+      const payment=offer.payments.find(p=>p.price>0&&p.price<=Number(balances[p.coinType-1]));
+      const before=balances[payment.coinType-1];
+      await page.getByTestId('m8-nav-shop').click({force:true});
+      await page.getByTestId('shop-type-normal:1').click({force:true,timeout:10000});
+      const buy=page.getByTestId('normal-shop-buy-'+offer.goodsId);
+      await buy.waitFor({state:'visible',timeout:30000});await buy.click({force:true});
+      if(await page.getByTestId('normal-shop-payment').count())await page.getByTestId('normal-shop-payment').selectOption(payment.key);
+      await page.getByTestId('normal-shop-preview').click({timeout:10000});
+      await page.getByTestId('normal-shop-confirm').waitFor({state:'visible',timeout:15000});
+      await page.screenshot({path:join(tmpdir(),'bangbang-shop-preview.png')});
+      await page.getByTestId('normal-shop-confirm').click({timeout:10000});
+      await page.waitForFunction(()=>window.bbM8.snapshot().normalShop?.last?.operation_id,null,{timeout:15000});
+      await page.screenshot({path:join(tmpdir(),'bangbang-shop-committed.png')});
+      const after=await page.evaluate(coin=>{const c=window.bbM8.snapshot().meta.character.currency;return [c.cash,c.golden,c.silver][coin-1];},payment.coinType);
+      assert.equal(after,before-payment.price,'purchase debits selected native currency exactly once');
+      report.shopPurchase={goodsId:offer.goodsId,coinType:payment.coinType,before,after,committed:true};
+      await page.getByTestId('normal-shop-cancel').click({timeout:10000});
+      await page.getByRole('button',{name:'Đóng',exact:true}).click({timeout:10000});await waitLobby();
+    }
+    if(process.argv.includes('--economy-flows')) {
+      await page.setViewportSize({width:1600,height:900});
+      const money=()=>page.evaluate(()=>window.bbM8.snapshot().meta.character.currency);
+      const inventory=type=>page.evaluate(type=>window.bbM8.snapshot().meta.containers[String(type)]?.items||[],type);
+      await page.getByTestId('m8-nav-inventory').click({force:true});
+      await page.getByTestId('bag-type-3').click({force:true});
+      await page.getByTestId('bag-item-3000148').first().click({force:true});
+      const cash=(await money()).cash;
+      await page.getByTestId('inventory-sell').click({timeout:10000});
+      await page.getByTestId('economy-quantity').fill('2');
+      await page.getByTestId('economy-preview').click({timeout:10000});
+      await page.getByTestId('economy-confirm').click({timeout:15000});
+      await page.waitForFunction(before=>window.bbM8.snapshot().meta.character.currency.cash===before+2,cash,{timeout:15000});
+      await page.getByTestId('economy-cancel').click();
+      report.economySale={before:cash,after:(await money()).cash};
+      await page.getByTestId('bag-type-2').click({force:true});
+      const golden=(await money()).golden;
+      await page.getByTestId('bag-item-2003017').first().click({force:true});
+      await page.getByTestId('inventory-open-box').click({timeout:15000});
+      await page.getByTestId('normal-shop-preview').click({timeout:10000});
+      await page.getByTestId('normal-shop-confirm').click({timeout:15000});
+      await page.waitForFunction(before=>window.bbM8.snapshot().meta.character.currency.golden===before+10000,golden,{timeout:15000});
+      await page.getByTestId('normal-shop-cancel').click();
+      report.economyFixedBox={before:golden,after:(await money()).golden};
+      // Close the previous item's detail popover before selecting another slot.
+      await page.getByTestId('inventory-detail-close').click({timeout:10000});
+      // Permanent main prize already owned: random box must be retained, never rerolled.
+      await page.getByTestId('bag-item-2009302').first().click({timeout:10000});
+      await page.getByTestId('inventory-open-box').click({timeout:10000}).catch(async error=>{
+        console.error('RANDOM BOX UI',JSON.stringify(await page.evaluate(()=>({
+          text:document.querySelector('.m8-account-detail')?.textContent,
+          notices:[...document.querySelectorAll('[role="status"]')].map(n=>n.textContent),
+          boxes:window.bbM8.snapshot().meta.containers['2']?.items.map(r=>({id:r.templateId,count:r.count,uuid:r.uuid}))
+        }))));throw error;
+      });
+      await page.getByTestId('normal-shop-preview').click({timeout:10000});
+      await page.waitForFunction(()=>document.querySelector('[data-testid="normal-shop-dialog"]')?.textContent.includes('sở hữu'),null,{timeout:15000});
+      assert.equal(await page.getByTestId('normal-shop-confirm').count(),0,'owned prize blocks confirm');
+      await page.getByTestId('normal-shop-cancel').click();
+      assert.ok((await inventory(2)).some(r=>r.templateId===2009302&&r.count>0),'rejected random box preserved');
+      report.economyRandomBox={ownedRejected:true,preserved:true};
+      await page.getByTestId('inventory-detail-close').click({timeout:10000});
+      const beforeRandom=await page.evaluate(()=>structuredClone(window.bbM8.snapshot().meta.containers));
+      const previousOperation=await page.evaluate(()=>window.bbM8.snapshot().normalShop?.last?.operation_id);
+      await page.getByTestId('bag-item-2005001').first().click({timeout:10000});
+      await page.getByTestId('inventory-open-box').click({timeout:10000});
+      await page.getByTestId('normal-shop-preview').click({timeout:10000});
+      await page.getByTestId('normal-shop-confirm').waitFor({state:'visible',timeout:15000});
+      assert.deepEqual(await page.evaluate(()=>window.bbM8.snapshot().meta.containers),beforeRandom,'preview is read-only');
+      await page.screenshot({path:join(tmpdir(),'bangbang-random-preview.png')});
+      await page.getByTestId('normal-shop-confirm').click({timeout:10000});
+      await page.waitForFunction(previous=>{
+        const receipt=window.bbM8.snapshot().normalShop?.last;
+        return receipt?.operation_id&&receipt.operation_id!==previous&&receipt.quote?.item_id===2005001;
+      },previousOperation,{timeout:15000});
+      const receipt=await page.evaluate(()=>window.bbM8.snapshot().normalShop.last);
+      assert.ok(['main','material'].includes(receipt.outcome),'production selector returns a catalog outcome');
+      if(process.argv.includes('--random-main'))assert.equal(receipt.outcome,'main','injected RNG selects the 10% main reward branch');
+      const box=require('../economy-catalog.json').shop.boxes[2005001];
+      const rewards=receipt.outcome==='main'?box.main_rewards:box.material_rewards;
+      assert.equal(receipt.rewards.length,1);
+      const reward=receipt.rewards[0];
+      assert.ok(rewards.some(r=>r.kind===reward.kind&&r.id===reward.id&&r.quantity===reward.quantity),'receipt reward belongs to selected pool');
+      const afterRandom=await page.evaluate(()=>window.bbM8.snapshot().meta.containers);
+      const count=(containers,id)=>Object.values(containers).flatMap(c=>c.items||[]).filter(r=>r.templateId===id).reduce((n,r)=>n+r.count,0);
+      assert.equal(count(afterRandom,2005001),count(beforeRandom,2005001)-1,'consume exactly one random box');
+      assert.equal(count(afterRandom,reward.id),count(beforeRandom,reward.id)+reward.quantity,'grant exactly the receipt reward');
+      await page.screenshot({path:join(tmpdir(),'bangbang-random-committed.png')});
+      report.economyRandomSuccess={outcome:receipt.outcome,rewards:receipt.rewards,operationId:receipt.operation_id};
+      await page.getByTestId('normal-shop-cancel').click({timeout:10000});
+      await page.getByRole('button',{name:'Đóng',exact:true}).click({timeout:10000});await waitLobby();
+      await page.getByTestId('m81314-nav-companions').click({force:true});
+      const helper=(await inventory(5)).find(r=>r.templateId===4100000);
+      assert.ok(helper,'seeded feed helper exists');
+      await page.getByTestId('companion-item-'+helper.uuid).click({force:true,timeout:15000});
+      await page.getByTestId('companion-tab-feed').click({force:true});
+      await page.getByTestId('companion-feed').click({timeout:10000});
+      if(await page.getByTestId('companion-feed-confirm').count())await page.getByTestId('companion-feed-confirm').click();
+      await page.waitForFunction(uuid=>window.bbM8.snapshot().meta.containers['5'].items.some(r=>r.uuid===uuid&&r.level===2),helper.uuid,{timeout:15000});
+      report.economyFeed={uuid:helper.uuid,previous:1,current:2};
+      await page.getByTestId('companion-tab-strength').click({force:true,timeout:10000});
+      const cashBeforeSplit=(await money()).cash;
+      await page.getByTestId('companion-split').click({timeout:10000});
+      await page.getByTestId('economy-preview').click({timeout:10000});
+      await page.getByTestId('economy-confirm').click({timeout:15000});
+      await page.waitForFunction(before=>window.bbM8.snapshot().meta.character.currency.cash===before+10,cashBeforeSplit,{timeout:15000});
+      await page.getByTestId('economy-cancel').click();
+      assert.ok(!(await inventory(5)).some(r=>r.uuid===helper.uuid),'dismantled helper removed');
+      report.economyDismantle={before:cashBeforeSplit,after:(await money()).cash};
+      await page.getByRole('button',{name:/^Đóng trợ thủ$|^Đóng$/}).click({timeout:10000});await waitLobby();
+    }
     const selectedTank = () => page.evaluate(() => window.bbM8.snapshot().meta.tanks.find(tank => tank.selected)?.tankId);
     const waitRoom = (mapId) => page.waitForFunction(id => {
       const { play } = window.bbM8.snapshot();
@@ -349,6 +539,113 @@ function emptyStats() {
     const newTank = (await choice.evaluateAll(nodes => nodes.map(node => Number(node.dataset.testid.split('-').pop())))).find(id => id !== initialTank);
     assert.ok(newTank);
     await page.getByTestId(`garage-tank-${newTank}`).click({ force: true });
+    if(process.argv.includes('--motion-garage')) {
+      await page.setViewportSize({width:1600,height:900});
+      const haloSelector='.m8-portrait[data-native-halo-id="7003002"]';
+      const sample=()=>page.evaluate(selector=>{
+        const host=[...document.querySelectorAll(selector)].filter(e=>e.getClientRects().length)
+          .sort((a,b)=>b.getBoundingClientRect().width-a.getBoundingClientRect().width)[0];
+        return host?[...host.querySelectorAll('.m83-halo-bottom .m8-portrait-layer,.m83-halo-surface .m8-portrait-layer')]
+          .map(e=>e.dataset.nativeFrame).join(','):'';
+      },haloSelector);
+      const waitHalo=async()=>{
+        await page.locator(haloSelector).first().waitFor({state:'visible',timeout:10000});
+        await page.waitForFunction(selector=>[...document.querySelectorAll(selector)].some(host=>host.getClientRects().length
+          &&host.querySelectorAll('.m83-halo-bottom .m8-portrait-layer,.m83-halo-surface .m8-portrait-layer').length>=2),haloSelector,{timeout:10000});
+        await page.waitForTimeout(300);
+      };
+      await page.locator('.m8-portrait[data-native-halo-id="7003002"]').first().waitFor({state:'visible'});
+      const frozen=[];for(let n=0;n<5;n++){frozen.push(await sample());await page.waitForTimeout(250);}
+      assert.equal(new Set(frozen).size,1,'System+reduce freezes garage halo');
+      await page.screenshot({path:join(tmpdir(),'bangbang-garage-system-reduced.png')});
+      await page.getByTestId('m83-garage-close').click({force:true});await waitLobby();
+      await page.getByTestId('m8-settings').click({force:true});
+      await page.getByRole('button',{name:'Đồ họa',exact:true}).click();
+      await page.getByTestId('m8-motion-mode').selectOption('full');
+      assert.equal(await page.evaluate(()=>localStorage.getItem('bb-motion-mode-v1')),'full');
+      await page.screenshot({path:join(tmpdir(),'bangbang-motion-settings.png')});
+      await page.getByTestId('m81-settings-close').click({force:true});
+      await page.getByTestId('m8-switch-tank').click({force:true});
+      await waitHalo();
+      const moving=[];for(let n=0;n<8;n++){moving.push(await sample());await page.waitForTimeout(150);}
+      assert.ok(new Set(moving).size>1,'Full+OSreduce advances garage halo');
+      await page.screenshot({path:join(tmpdir(),'bangbang-garage-full.png')});
+      await page.getByTestId('m83-garage-close').click({force:true});await waitLobby();
+      await page.getByTestId('m8-settings').click({force:true});
+      await page.getByRole('button',{name:'Đồ họa',exact:true}).click();
+      await page.getByTestId('m8-motion-mode').selectOption('reduced');
+      await page.getByTestId('m81-settings-close').click({force:true});
+      await page.getByTestId('m8-switch-tank').click({force:true});
+      await waitHalo();
+      const reduced=[];for(let n=0;n<5;n++){reduced.push(await sample());await page.waitForTimeout(250);}
+      assert.ok(reduced.every(Boolean),'reduced halo samples must be present');
+      assert.equal(new Set(reduced).size,1,'explicit Reduced freezes garage halo: '+JSON.stringify(reduced));
+      report.motionGarage={systemReducedStable:true,fullOverridesOS:true,fullPersisted:true,reducedStable:true};
+      if(process.argv.includes('--motion-levelup')) {
+        const target=page.getByTestId('garage-tank-10000056');
+        for(let attempt=0;attempt<12&&!await target.count();attempt++) {
+          const next=page.getByTestId('garage-page-next');
+          if(!await next.isVisible())break;
+          await next.click({timeout:5000});
+        }
+        assert.equal(await target.count(),1,'upgrade tank must be found through garage pages');
+        await target.click({force:true,timeout:10000});
+        await page.getByTestId('garage-upgrade-open').click({force:true});
+        if(process.argv.includes('--motion-full-cycle')) await page.evaluate(async()=>{
+          const {motionPolicy}=await import('./motion_policy.js');motionPolicy.setMode('full');
+        });
+        if(process.argv.includes('--motion-full-cycle')) await page.evaluate(async()=>{
+          const {motionPolicy}=await import('./motion_policy.js');
+          window.__levelMotionResult=new Promise((resolve,reject)=>{
+            const timer=setTimeout(()=>{observer.disconnect();reject(Error('Level-up sampling timeout'));},15000);
+            let sampling=false;
+            const observer=new MutationObserver(()=>{
+              const root=document.querySelector('[data-testid="garage-level-effect"]');
+              if(sampling||root?.dataset.state!=='playing')return;sampling=true;observer.disconnect();
+              (async()=>{
+                const read=()=>{if(!root.isConnected)throw Error('Level effect ended while sampling');return root.dataset.sourceFrame;};
+                const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+                const frames=[];for(let i=0;i<3;i++){frames.push(read());await sleep(55);}
+                motionPolicy.setMode('reduced');const staticFrames=[];
+                for(let i=0;i<3;i++){staticFrames.push(read());await sleep(35);}
+                motionPolicy.setMode('full');return {frames,staticFrames};
+              })().then(value=>{clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);reject(error);});
+            });observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-state']});
+          });
+          window.__levelMotionResult.catch(()=>{});
+        });
+        await page.getByTestId('garage-upgrade-confirm').click({timeout:15000});
+        const effect=page.getByTestId('garage-level-effect');
+        if(!process.argv.includes('--motion-full-cycle')) {
+          await effect.waitFor({state:'visible',timeout:15000});
+          await page.waitForFunction(()=>document.querySelector('[data-testid="garage-level-effect"]')?.dataset.state==='playing',null,{timeout:15000});
+        }
+        const measured=process.argv.includes('--motion-full-cycle')?await page.evaluate(()=>window.__levelMotionResult):await page.evaluate(async full=>{
+          const {motionPolicy}=await import('./motion_policy.js');
+          const root=document.querySelector('[data-testid="garage-level-effect"]');
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          const read=()=>{if(!root?.isConnected)throw Error('Level effect ended before sampling');return root.dataset.sourceFrame;};
+          const frames=[];for(let i=0;i<3;i++){frames.push(read());await sleep(55);}
+          const staticFrames=[];
+          if(full){motionPolicy.setMode('reduced');for(let i=0;i<3;i++){staticFrames.push(read());await sleep(35);}motionPolicy.setMode('full');}
+          return {frames,staticFrames};
+        },process.argv.includes('--motion-full-cycle'));
+        const {frames,staticFrames}=measured;
+        if(process.argv.includes('--motion-full-cycle')) {
+          assert.ok(new Set(frames).size>1,'Full level-up advances under OS reduce');
+          assert.equal(new Set(staticFrames).size,1,'mode change freezes active level-up');
+          report.motionGarage.levelUpModeSwitch=true;
+        } else assert.equal(new Set(frames).size,1,'Reduced level-up is static');
+        await page.screenshot({path:join(tmpdir(),'bangbang-levelup-reduced.png')});
+        await effect.waitFor({state:'detached',timeout:15000});
+        assert.equal(await page.evaluate(()=>window.bbM8.snapshot().meta.tanks.find(t=>t.tankId===10000056).level),6);
+        report.motionGarage[process.argv.includes('--motion-full-cycle')?'levelUpFull':'levelUpReduced']={frames,acknowledgedLevel:6};
+        await page.evaluate(async()=>{(await import('./motion_policy.js')).motionPolicy.setMode('reduced');});
+        if(await page.getByTestId('garage-upgrade-close').count()) await page.getByTestId('garage-upgrade-close').click({timeout:5000});
+      }
+      if(process.argv.includes('--motion-levelup')) await page.getByTestId('garage-page-0').click({timeout:5000});
+      await page.getByTestId(`garage-tank-${newTank}`).click({force:true,timeout:10000});
+    }
     await page.getByTestId('garage-primary').click({ force: true });
     await page.waitForFunction(id => window.bbM8.snapshot().meta.tanks.filter(tank => tank.selected).map(tank => tank.tankId).join() === String(id), newTank, { timeout: 10000 });
     await page.getByTestId('m83-garage-close').click({ force: true });
@@ -439,6 +736,12 @@ function emptyStats() {
     assert.equal(await page.evaluate(() => window.__bbOffline.profile.id), 'legacy');
     assert.equal(await selectedTank(), newTank);
     await checkFirstSave();
+    if(process.argv.includes('--motion-garage')) {
+      await page.getByTestId('m8-settings').click({force:true});
+      await page.getByRole('button',{name:'Đồ họa',exact:true}).click();
+      assert.equal(await page.getByTestId('m8-motion-mode').inputValue(),'reduced','motion mode survives offline reload');
+      await page.getByTestId('m81-settings-close').click({force:true});report.motionGarage.reloadPersisted=true;
+    }
     report.warm.bootMs = Date.now() - warmStart;
     report.warm.stats = stats.warm;
 
@@ -665,17 +968,38 @@ function emptyStats() {
         null, { timeout: 10000 });
       await page.locator('[data-testid="m8-start"]').click({ force: true });
       await page.locator('[data-testid="m8-confirm"]').waitFor({ state: 'visible', timeout: 30000 });
-      await page.locator('[data-testid="m8-select-10000044"]').click({ force: true });
-      await page.waitForFunction(()=>!window.bbM8.snapshot().play.busy,null,{timeout:10000});
-      await page.locator('[data-testid="m8-confirm"]').click();
+      const visibleTank=page.getByTestId(/^m8-select-\d+$/).first();
+      await visibleTank.waitFor({state:'visible',timeout:10000});
+      const pvpTank=Number((await visibleTank.getAttribute('data-testid')).split('-').pop());
+      await visibleTank.click({force:true,timeout:10000});
+      await page.waitForFunction(tank=>{
+        const play=window.bbM8.snapshot().play;
+        return !play.busy&&play.selection?.selectedTankId===tank;
+      },pvpTank,{timeout:10000});
+      await page.locator('[data-testid="m8-confirm"]').click({timeout:10000});
       await page.waitForFunction(
-        () => window.bbM8?.snapshot?.().play?.phase === 'scene', null, { timeout });
+        () => window.bbM8?.snapshot?.().play?.phase === 'scene', null, { timeout:60000 });
       await page.waitForTimeout(1500);
       report.pvp.supported = await page.evaluate(
         () => Boolean(window.bbM8?.snapshot?.().play?.render?.supported));
       if (!report.pvp.supported) throw new Error('PvP scene assets are unsupported');
       await page.screenshot({ path: join(tmpdir(), 'bangbang-local-pvp.png') });
       report.pvp.screenshot = join(tmpdir(), 'bangbang-local-pvp.png');
+      if(process.argv.includes('--motion-full-cycle')) {
+        await page.evaluate(async()=>{(await import('./motion_policy.js')).motionPolicy.setMode('full');});
+        await page.evaluate(()=>window.__bbWorker.postMessage({type:'testPvpFinish'}));
+        const result=page.getByTestId('postmatch');
+        await result.waitFor({state:'visible',timeout:15000});
+        await page.waitForFunction(()=>['title','honors'].includes(document.querySelector('[data-testid="postmatch"]')?.dataset.phase),null,{timeout:10000});
+        await page.screenshot({path:join(tmpdir(),'bangbang-postmatch-pvp-full.png')});
+        await page.evaluate(async()=>{(await import('./motion_policy.js')).motionPolicy.setMode('reduced');});
+        await page.waitForFunction(()=>document.querySelector('[data-testid="postmatch"]')?.dataset.phase==='honors',null,{timeout:15000});
+        await page.waitForTimeout(150);
+        await page.screenshot({path:join(tmpdir(),'bangbang-postmatch-pvp-reduced.png')});
+        await page.getByTestId('postmatch-return-lobby').waitFor({state:'visible',timeout:20000});
+        report.motionPostmatch={fullTitle:true,reducedHonors:true,resultsCTA:true};
+        await page.getByTestId('postmatch-return-lobby').click({force:true});await waitLobby();
+      }
       report.pvp.ok = true;
       report.pvp.stats = stats.pvp;
     } catch (error) {
@@ -706,7 +1030,11 @@ function emptyStats() {
     };
     report.failed = Object.entries(report.checks).filter(([, ok]) => !ok).map(([name]) => name);
     if (report.failed.length) process.exitCode = 1;
-    console.log(JSON.stringify(report, null, 2));
+    const printable=process.argv.includes('--compact')
+      ?Object.fromEntries(Object.entries(report).map(([key,value])=>[key,
+        value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).filter(([field])=>field!=='stats'&&field!=='createStats')):value]))
+      :report;
+    console.log(JSON.stringify(printable, null, 2));
     await context.close();
     server.close();
     rmSync(dataDir, { recursive: true, force: true });

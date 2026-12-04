@@ -4,7 +4,7 @@ const {chromium}=require('@playwright/test');
 const {createServer}=require('./serve.cjs');
 (async()=>{
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
  try {
   const page=await browser.newPage();const origin=`http://127.0.0.1:${server.address().port}`;
   await page.route('**/cache-test.html',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Cache test</title>'}));

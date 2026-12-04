@@ -1,5 +1,6 @@
 import {assetImage,element} from './m8_ui_helpers.js';
 import {M82OriginalMenuMovie} from './m82_swf_player.js';
+import {motionPolicy} from './motion_policy.js';
 
 /** Movie roots without animated children use lossless browser image playback.
  * Nested timelines use the exact decoded SWF in a pinned, offline asset player.
@@ -12,12 +13,12 @@ export function menuMovieSource(asset,{animate=true,enabled=true,reducedMotion=f
 }
 
 export class M82MenuAnimations {
-  constructor({maxNativeMovies=12}={}) {
+  constructor({maxNativeMovies=12,policy=motionPolicy}={}) {
     this.enabled=true;this.items=new Map();this.cleanupFrame=0;this.maxNativeMovies=maxNativeMovies;
-    this.motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')||null;
-    this.onVisibility=()=>this.refresh();this.onMotion=()=>this.refresh();
+    this.policy=policy;
+    this.onVisibility=()=>this.refresh();
     globalThis.document?.addEventListener?.('visibilitychange',this.onVisibility);
-    this.motion?.addEventListener?.('change',this.onMotion);
+    this.unsubscribeMotion=policy.subscribe(()=>this.refresh());
     if(globalThis.IntersectionObserver)this.observer=new IntersectionObserver(entries=>{
       for(const entry of entries){const item=this.items.get(entry.target);if(item)item.visible=entry.isIntersecting;}
       this.refresh();
@@ -50,7 +51,7 @@ export class M82MenuAnimations {
     this.items.set(host,item);this.observer?.observe(host);this.scheduleCleanup();return host;
   }
   allowed(item) {
-    return this.enabled&&item.animate&&item.visible&&!globalThis.document?.hidden&&!this.motion?.matches&&item.host.isConnected;
+    return this.enabled&&item.animate&&item.visible&&!globalThis.document?.hidden&&this.policy.snapshot().effective!=='reduced'&&item.host.isConnected;
   }
   showImage(item,animate=false) {
     const source=menuMovieSource(item.asset,{animate});const url=source?.url||'';
@@ -111,7 +112,7 @@ export class M82MenuAnimations {
   dispose() {
     if(this.cleanupFrame)cancelAnimationFrame(this.cleanupFrame);this.cleanupFrame=0;
     globalThis.document?.removeEventListener?.('visibilitychange',this.onVisibility);
-    this.motion?.removeEventListener?.('change',this.onMotion);
+    this.unsubscribeMotion();
     this.observer?.disconnect();this.removals?.disconnect();
     for(const item of this.items.values()){item.movie?.dispose();this.showImage(item,false);}this.items.clear();
   }

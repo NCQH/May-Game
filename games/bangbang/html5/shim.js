@@ -219,6 +219,13 @@
       await tokenReady;
       return json({ success: true, username: 'offline', loginToken: token });
     }
+    if (path.endsWith('/capi/normalshopquery.php')) {
+      const response=await realFetch('/games/bangbang/html5/static-server/economy-catalog.json');
+      if(!response.ok)throw new Error('Không tải được danh mục cửa hàng.');
+      const catalog=await response.json();
+      const {publicShop}=await import('./static-server/shop.js');
+      return json(publicShop(catalog));
+    }
     if (path.endsWith('/api/logout')) return json({ success: true });
     if (path.endsWith('/api/bots/get')) {
       return json({ success: true, setup: { mode: 'pk_robo', allies: [5, 5], enemies: [5, 5, 5], bot_ai: 'legacy', bot_ai_allies: 'legacy', bot_ai_enemies: 'legacy' }, tanks: [] });

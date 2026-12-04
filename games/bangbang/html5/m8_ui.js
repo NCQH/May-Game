@@ -534,6 +534,6 @@ export class M8UI {
       surface.stage.querySelector('button:not(:disabled),input:not(:disabled)')?.focus({preventScroll:true});
     }catch(error){close(false);throw error;}
   }
-  snapshot(){return {screen:this.screen,loaded:!!this.loaded,portraitAnimations:this.assets.animations.size,audio:this.menuAudio.snapshot()};}
+  snapshot(){return {screen:this.screen,loaded:!!this.loaded,portraitAnimations:this.assets.animations.size,motion:this.assets.motionSnapshot(),audio:this.menuAudio.snapshot()};}
   dispose(){this.closeSettings?.(false);this.menuAudio.dispose();this.selectionExtras?.dispose();this.selectionInfo?.dispose();clearInterval(this.clock);this.resizeObserver.disconnect();this.controller?.dispose();this.pvePageController?.dispose();this.pveRoomController?.dispose();this.loadingView?.dispose();this.assets.dispose();}
 }

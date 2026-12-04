@@ -2,6 +2,7 @@ import {M7Assets} from './m7_assets.js';
 import {nativeHudFrames,nativeHudFrameGeometry} from './m7_robo_hud.js';
 import {element,assetImage} from './m8_ui_helpers.js';
 import {M82MenuAnimations} from './m82_menu_animation.js';
+import {motionPolicy} from './motion_policy.js';
 import {nativeTankHalo,nativePortraitViewport} from './m83_tank_presentation.js';
 import {prepareM83BattleHalo} from './m83_battle_halo.js';
 import {fitSelectionPreview,selectionHeadIsSheet} from './m8132_selection_preview.js';
@@ -58,16 +59,21 @@ export class M8BattleAssets extends M7Assets {
 }
 
 export class M8UIAssets {
-  constructor(){
-    this.animations=new Set();this.raf=0;this.resources=new Map();this.preloadedImages=new Map();this.enabled=true;this.menuAnimations=new M82MenuAnimations();
+  constructor({policy=motionPolicy}={}){
+    this.motionPolicy=policy;
+    this.animations=new Set();this.raf=0;this.resources=new Map();this.preloadedImages=new Map();this.enabled=true;this.menuAnimations=new M82MenuAnimations({policy});
     this.onPortraitMotion=()=>{
-      if(document.hidden||this.menuAnimations.motion?.matches){
+      if(document.hidden||(this.motionPolicy.snapshot().effective==='reduced')){
         if(this.raf)cancelAnimationFrame(this.raf);this.raf=0;
-        if(this.menuAnimations.motion?.matches)for(const entry of this.animations)this.drawPortrait(entry,0);
+        if((this.motionPolicy.snapshot().effective==='reduced'))for(const entry of this.animations)this.drawPortrait(entry,0);
       }else this.schedule();
     };
     document.addEventListener('visibilitychange',this.onPortraitMotion);
-    this.menuAnimations.motion?.addEventListener?.('change',this.onPortraitMotion);
+    this.unsubscribeMotion=policy.subscribe(()=>{
+      const now=performance.now();
+      for(const entry of this.animations){entry.begun=now;entry.lastTick=-1;}
+      this.onPortraitMotion();
+    });
   }
   async load() {
     const names=['m8_ui_catalog','m8_garage_catalog','m8_crystal_catalog','m8_account_catalog',
@@ -305,7 +311,7 @@ export class M8UIAssets {
     });
   }
   schedule() {
-    if(this.raf||!this.enabled||!this.animations.size||document.hidden||this.menuAnimations.motion?.matches)return;
+    if(this.raf||!this.enabled||!this.animations.size||document.hidden||(this.motionPolicy.snapshot().effective==='reduced'))return;
     this.raf=requestAnimationFrame(now=>{
       this.raf=0;
       for(const entry of this.animations) {
@@ -318,6 +324,16 @@ export class M8UIAssets {
       this.schedule();
     });
   }
+  motionSnapshot() {
+    const policy=this.motionPolicy.snapshot();
+    const samples=[...this.animations].slice(0,4).map(entry=>({
+      haloId:entry.host.dataset.nativeHaloId||null,
+      frames:entry.layers.map(layer=>layer.dataset.nativeFrame),
+      reason:!this.enabled?'disabled':document.hidden?'hidden':!entry.host.isConnected?'disconnected'
+        :!entry.host.getClientRects().length?'not-visible':policy.effective==='reduced'?'reduced':'running',
+    }));
+    return {...policy,registered:this.animations.size,rafActive:Boolean(this.raf),nativePlayers:this.menuAnimations.nativeCount(),samples};
+  }
   setEnabled(enabled) {
     this.enabled=enabled;
     this.menuAnimations.setEnabled(enabled);
@@ -327,6 +343,6 @@ export class M8UIAssets {
   dispose(){
     if(this.raf)cancelAnimationFrame(this.raf);this.raf=0;this.animations.clear();
     document.removeEventListener('visibilitychange',this.onPortraitMotion);
-    this.menuAnimations.motion?.removeEventListener?.('change',this.onPortraitMotion);this.menuAnimations.dispose();
+    this.unsubscribeMotion();this.menuAnimations.dispose();
   }
 }
