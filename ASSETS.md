@@ -38,7 +38,9 @@
 - **Dùng tại:** `games/bangbang/` — client HTML5, tài nguyên game và engine JavaScript.
 - **Catalog:** ba catalog lớn (`m5`, `m6`, `m81314`) được chia thành các file `.partN` <25 MiB; `html5/shim.js` ghép lại nguyên bytes trước khi client đọc. Hash/version trong catalog giữ nguyên.
 - **Không server:** trang web tĩnh; `/html5/*` và `/rez/*` được map từ `games/bangbang/` qua `_redirects` (Pages) hoặc `scripts/bangbang/serve.cjs` (local). Service worker `sw.js` lưu tài nguyên để chơi lại không cần mạng.
-- **Đã vô hiệu hoá logic:** bạn bè, cộng đồng, chat, nạp tiền/recharge/VIP ad. UI vẫn giữ nguyên (disabled/“chưa mở”). Giữ PvE/lobby/garage/shop/postmatch và toàn bộ map/tank; PvP/guild/economy chưa test offline.
+- **Đã vô hiệu hoá logic:** bạn bè, cộng đồng, chat, nạp tiền/recharge/VIP ad. UI vẫn giữ nguyên (disabled/“chưa mở”). Giữ PvE/lobby/garage/shop/postmatch và toàn bộ map/tank. PvP bot và economy/shop offline đã có regression/UI test ở v45; Guild/online/world boss chưa hoàn thiện, không phải dịch vụ multiplayer.
+- **Economy v45:** `html5/static-server/economy-catalog.json` là dữ liệu giá/reward/giới hạn export từ nguồn native bằng `scripts/bangbang/export-economy.py`; không thêm Python runtime cho game. Receipt và save nằm cục bộ theo hồ sơ, không có authority online.
+- **Ảnh release:** `html5/assets/releases/v45/` là ảnh Edge headless từ game thực trên hồ sơ test. Ảnh nhận Chim Lửa dùng đầu vào RNG cố định trong fixture để kiểm tra nhánh thưởng chính, không phải bằng chứng xác suất rơi. Xem [README BangBang](games/bangbang/README.md) và [changelog có ảnh](games/bangbang/html5/changelog.html).
 - **Boot:** splash art `splash.png` từ client Godot của game, dùng làm nền màn hình boot; thanh tiến trình/hexagon lấy từ `html5/assets_m8/loading_*`.
 - **Tank/màn hình:** asset tank, battle scene, PvE/PvP map, HUD, SWF skill/portrait, icon, NPC/map effect được lấy từ gói gốc.
 - **Tạo nhân vật:** dùng 57 body sprite `rez/zh_CN/char/*` từ `m8_account_catalog`; lưu hồ sơ cục bộ; mỗi người có tiến độ và túi đồ riêng trong IndexedDB.
