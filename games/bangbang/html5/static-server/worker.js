@@ -1441,6 +1441,15 @@ self.onmessage = (event) => {
     profile = { name: String(data.profile?.name || ''), body: String(data.profile?.body || '') };
     if (initDone) { initDone(); initDone = null; }
     if (started) syncEnter();
+  } else if (data.type === 'botSetup') {
+    try {
+      if (pveRoom || pve || pvpBattle && !pvpBattle.finished) throw new Error('Hãy về sảnh trước khi đổi thiết lập bot.');
+      if (!garageCatalog) throw new Error('Danh mục tank chưa sẵn sàng.');
+      pvp.tanks = Object.values(garageCatalog.tanks || {}).filter(tank => tankVisuals[tank.tankId]?.base)
+        .map(tank => ({...tank, externalId: visualFor(tank.tankId, 0)}));
+      const setup = pvp.configure(data.setup);
+      event.ports[0]?.postMessage({ success: true, setup, tanks: [] });
+    } catch (error) { event.ports[0]?.postMessage({ success: false, message: error.message }); }
   } else if (data.type === 'create') {
     profile = { name: String(data.name || '').slice(0, 32), body: String(data.body || '').slice(0, 80) };
     syncEnter();

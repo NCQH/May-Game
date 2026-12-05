@@ -354,7 +354,10 @@ export const PHASE = Object.freeze({
 });
 
 export class PvpRoom {
-  constructor({ player = {}, room = {}, bots = null } = {}) {
+  constructor({ player = {}, room = {}, bots = null, tanks = [], random = Math.random } = {}) {
+    this.random = random;
+    this.tanks = tanks;
+    this.setup = null;
     this.player = { ...OFFLINE_PLAYER, ...player };
     this.roomId = room.roomId ?? BOT_ROOM.roomId;
     this.mapId = MAP_BY_ID.has(Number(room.mapId)) ? Number(room.mapId) : BOT_ROOM.mapId;
@@ -373,6 +376,17 @@ export class PvpRoom {
     this.tankLevel = this.player.tankLevel;
     this.sceneId = null;
     this.selection = null;
+  }
+
+  configure(setup) {
+    if (this.phase !== PHASE.LOBBY) throw new Error('Hãy rời phòng trước khi đổi thiết lập bot.');
+    if (!setup || (setup.mode !== 'pk_random' && !MAP_BY_MODE.has(setup.mode))) throw new Error('Chế độ PvP không hợp lệ.');
+    for (const [key, max] of [['allies', 4], ['enemies', 5]]) {
+      if (!Array.isArray(setup[key]) || setup[key].length > max
+          || setup[key].some(level => !Number.isInteger(level) || level < 1 || level > 6)) throw new Error('Số lượng hoặc cấp bot không hợp lệ.');
+    }
+    this.setup = structuredClone(setup);
+    return this.setup;
   }
 
   snapshot() {
@@ -472,7 +486,37 @@ export class PvpRoom {
     // itemId and any tail are not used by the native room flow.
     // roomType 4 / map >= 200 is the solo PvE path; let the worker keep it.
     if (roomType === 4 || mapId >= 200) return [];
-    const row = MAP_BY_ID.get(mapId);
+    let row = MAP_BY_ID.get(mapId);
+    if (this.setup?.mode === 'pk_random') {
+      if (this.phase !== PHASE.LOBBY) throw new Error('Hãy rời phòng trước khi tạo phòng mới.');
+      row = PK_MAPS[Math.floor(this.random() * PK_MAPS.length)];
+      const pool = this.tanks.filter(t => NATIVE_TANKS.has(t.tankId) && t.tankId !== this.player.tankId
+        && !t.deferred && (t.nativeName || t.name));
+      if (!pool.length) throw new Error('Không có tank bot phù hợp.');
+      // Pick without replacement; room updates never draw again.
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(this.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const levels = [...this.setup.allies, ...this.setup.enemies];
+      if (pool.length < levels.length) throw new Error('Không đủ tank bot khác nhau.');
+      this.bots = defaultBots({ allies: this.setup.allies.length, enemies: this.setup.enemies.length,
+        humanTankId: this.player.tankId, tanks: pool.map(t => t.tankId) });
+      this.bots.forEach((bot, i) => {
+        bot.name = pool[i].nativeName || pool[i].name;
+        bot.tankLevel = levels[i];
+        bot.externalId = pool[i].externalId || 0;
+      });
+      name = botRoomName(row.mode, row.mapId);
+    } else if (this.setup) {
+      this.bots = defaultBots({ allies: this.setup.allies.length, enemies: this.setup.enemies.length,
+        humanTankId: this.player.tankId });
+      const levels = [...this.setup.allies, ...this.setup.enemies];
+      this.bots.forEach((bot, i) => {
+        bot.tankLevel = levels[i];
+        bot.externalId = this.tanks.find(tank => tank.tankId === bot.tankId)?.externalId || 0;
+      });
+    }
     return [this._open({
       mapId: row ? row.mapId : BOT_ROOM.mapId,
       modeName: row?.mode,

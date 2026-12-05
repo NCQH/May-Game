@@ -233,7 +233,14 @@
     if (path.endsWith('/api/bots/save')) {
       let body = {};
       try { body = JSON.parse(init && init.body || '{}'); } catch {}
-      return json({ success: true, setup: body, tanks: [] });
+      if (!worker) return json({ success: false, message: 'Hồ sơ chưa sẵn sàng.' });
+      const reply = await Promise.race([workerFailure, new Promise((resolve, reject) => {
+        const channel = new MessageChannel();
+        const timer = setTimeout(() => { channel.port1.close(); reject(new Error('Không nhận được thiết lập bot.')); }, 10000);
+        channel.port1.onmessage = event => { clearTimeout(timer); channel.port1.close(); resolve(event.data); };
+        worker.postMessage({ type: 'botSetup', setup: body }, [channel.port2]);
+      })]);
+      return json(reply);
     }
     return realFetch(input, init);
   };

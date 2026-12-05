@@ -33,6 +33,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: PvE all-map asset check
         run: node games/bangbang/html5/static-server/engine/pve-all-maps.test.js
+      - name: PvP room and randomized roster regression
+        run: node games/bangbang/html5/static-server/pvp-room/pvp-room.test.js
       - name: PvP all-tank snapshot check
         run: node games/bangbang/html5/static-server/engine/pvp-snapshot-all-tanks.test.js
       - name: PvP engine self-check
@@ -67,8 +69,8 @@ jobs:
         run: node games/bangbang/html5/static-server/perf/review-regression.cjs
       - name: Core geometry self-check
         run: node games/bangbang/html5/static-server/engine/selftest.js
-      - name: Browser smoke
-        run: node games/bangbang/html5/static-server/perf/smoke.cjs
+      - name: Browser smoke including randomized PvP
+        run: node games/bangbang/html5/static-server/perf/smoke.cjs --random-pvp
       - name: Legacy save migration E2E
         run: node games/bangbang/html5/static-server/perf/migrate-e2e.cjs
       - name: Deploy production

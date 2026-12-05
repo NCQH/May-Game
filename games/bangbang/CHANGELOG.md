@@ -1,5 +1,18 @@
 # BangBang Web
 
+## v46 — 2026-12-04 — PvP ngẫu nhiên
+
+- Trong Tạo phòng, chọn PvP ngẫu nhiên để bốc một trong 10 map PK cùng tank bot khác nhau.
+- Tên bot lấy theo tên gốc của tank; số bot mỗi phe và cấp bot vẫn theo thiết lập.
+- Map và đội hình được giữ từ phòng chờ vào trận. PvP chọn map thủ công vẫn hoạt động.
+- Đây là trận với bot cục bộ, không phải multiplayer online.
+
+Ảnh kiểm thử Edge headless, hồ sơ riêng:
+
+![Thiết lập map và tank bot ngẫu nhiên](html5/assets/releases/v46/setup.png)
+![Phòng với tên bot lấy từ tank](html5/assets/releases/v46/room.png)
+![Trận PvP với đội hình đã chọn](html5/assets/releases/v46/battle.png)
+
 ## v45 — 2026-12-04 — Cửa hàng, trợ thủ và chuyển động
 
 - Mua vật phẩm, bán đồ, cho trợ thủ ăn và phân giải trợ thủ bằng số dư đang có; kiểm tra trước khi xác nhận.
@@ -10,7 +23,7 @@
 
 ### Ảnh kiểm thử giao diện
 
-Ảnh Edge headless, hồ sơ test riêng. Ảnh nhận Chim Lửa dùng đầu vào RNG cố định để kiểm tra nhánh thưởng chính, không phải bằng chứng đo tỉ lệ rơi.
+Edge headless, hồ sơ test riêng. Ảnh nhận Chim Lửa dùng đầu vào RNG cố định để kiểm tra nhánh thưởng chính, không phải bằng chứng đo tỉ lệ rơi.
 
 ![Xem trước hộp ngẫu nhiên](html5/assets/releases/v45/random-preview.png)
 ![Nhận phần thưởng chính Chim Lửa](html5/assets/releases/v45/random-committed.png)

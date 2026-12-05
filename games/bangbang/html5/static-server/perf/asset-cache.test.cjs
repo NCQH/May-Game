@@ -27,7 +27,7 @@ const {createServer}=require('./serve.cjs');
    calls=[];const b={cache:'bangbang-web-v44',files:{...a.files,[path]:await row('ccc')}};
    await A.install(b,{origin,fetchImpl});assert(calls.length===1&&calls[0].includes('test-a'),'one changed file');
    await A.install(b,{origin,fetchImpl:()=>{throw Error('offline');}});
-   const bad={cache:'bangbang-web-v45',files:{[path]:await row('ddd')}};
+   const bad={cache:'bangbang-web-v46',files:{[path]:await row('ddd')}};
    let failed=false;try{await A.install(bad,{origin,fetchImpl});}catch{failed=true;}
    assert(failed,'hash mismatch rejected');
    assert(!await(await caches.open(A.META)).match(A.releaseKey(bad.cache,origin)),'partial never complete');

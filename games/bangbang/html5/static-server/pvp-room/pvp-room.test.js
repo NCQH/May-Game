@@ -48,6 +48,44 @@ assert.equal(defaultBots().length, 9);
 assert.deepEqual(defaultBots().map((bot) => bot.camp),
   [1, 1, 1, 1, 2, 2, 2, 2, 2]);
 
+// Random rooms use native names and stable, unique rosters; only new rooms draw.
+const visuals = JSON.parse(readFileSync(new URL('../engine/tank-visuals.json', import.meta.url)));
+const nativeTanks = Object.values(JSON.parse(readFileSync(new URL('../../m8_garage_catalog.json', import.meta.url))).tanks)
+  .filter(tank=>visuals[tank.tankId]?.base).map(tank=>({...tank,externalId:visuals[tank.tankId].base}));
+let draws = 0;
+const randomRoom = new PvpRoom({ tanks: nativeTanks, random: () => { draws++; return 0.42; } });
+assert.throws(() => randomRoom.configure({mode:'invalid',allies:[],enemies:[]}));
+assert.throws(() => randomRoom.configure({mode:'pk_random',allies:[7],enemies:[]}));
+assert.throws(() => randomRoom.configure({mode:'pk_random',allies:[],enemies:Array(6).fill(1)}));
+randomRoom.configure({mode:'pk_random',allies:[2,3,4,5],enemies:[1,2,3,4,6]});
+const randomEntered = roomPacket(only(randomRoom.handle(encodeCreateRoom({mapId:19})),1700));
+assert.ok(PVP_MAP_IDS.includes(randomEntered.config.mapId));
+assert.equal(new Set(randomRoom.bots.map(b=>b.tankId)).size,9);
+assert.equal(new Set(randomRoom.bots.map(b=>b.accountId)).size,9);
+for(const bot of randomRoom.bots) {
+  const tank=nativeTanks.find(t=>t.tankId===bot.tankId);
+  assert.equal(bot.name,tank.nativeName||tank.name);
+  assert.equal(bot.externalId,visuals[bot.tankId].base,'random bot uses supported base appearance');
+  assert.notEqual(bot.tankId,randomRoom.player.tankId);
+}
+assert.deepEqual(randomRoom.bots.map(b=>b.tankLevel),[2,3,4,5,1,2,3,4,6]);
+const stableRoster=structuredClone(randomRoom.bots),previousDraws=draws;
+randomRoom.handle(encodeHallRequest());
+assert.deepEqual(randomRoom.bots,stableRoster);
+assert.equal(draws,previousDraws);
+assert.throws(()=>randomRoom.configure({mode:'pk_random',allies:[],enemies:[]}));
+randomRoom._reset();
+randomRoom.configure({mode:'pk_robo',allies:[],enemies:[3]});
+roomPacket(only(randomRoom.handle(encodeCreateRoom({mapId:19})),1700));
+assert.equal(draws,previousDraws,'manual rooms do not draw');
+assert.equal(randomRoom.mapId,19);
+assert.equal(randomRoom.bots.length,1);
+randomRoom._reset();
+randomRoom.configure({mode:'pk_random',allies:[],enemies:[]});
+randomRoom.handle(encodeCreateRoom({mapId:19}));
+assert.equal(randomRoom.bots.length,0);
+assert.ok(draws>previousDraws,'new random room draws again');
+
 // --- hall (C607 -> S1724) -----------------------------------------------------
 const game = new PvpRoom();
 const hall = roomPacket(only(game.handle(encodeHallRequest()), 1724));

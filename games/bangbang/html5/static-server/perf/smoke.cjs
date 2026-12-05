@@ -308,12 +308,16 @@ function emptyStats() {
           }
           setPrimary(primaryTank);`);
       assert.notEqual(seeded,source,'level fixture hook');
-      overrides.set('/games/bangbang/html5/static-server/motion-worker.js',seeded.replace('self.onmessage = (event) => {',`self.onmessage = (event) => {
-        if(event.data?.type==='testPvpFinish'&&pvpBattle){
-          const engine=pvpBattle.engine;engine.pk.scores[1]=25;
-          const packets=engine._finish(true,engine.now);
-          sendBattle('GATE',joinFrames(packets.map(([id,body])=>encodeFrame(id,body))));return;
-        }`));
+      let fixture=seeded;
+      if(process.argv.includes('--motion-full-cycle')) {
+        fixture=fixture.replace('self.onmessage = (event) => {',`self.onmessage = (event) => {
+          if(event.data?.type==='testPvpFinish'&&pvpBattle){
+            const engine=pvpBattle.engine;engine.pk.scores[1]=25;
+            const packets=engine._finish(true,engine.now);
+            sendBattle('GATE',joinFrames(packets.map(([id,body])=>encodeFrame(id,body))));return;
+          }`);
+      }
+      overrides.set('/games/bangbang/html5/static-server/motion-worker.js',fixture);
       const sw=readFileSync(path.join(__dirname,'../../../../../sw.js'),'utf8');
       const marker="  const request=event.request,u=new URL(request.url),path=A.canonical(request.url,ORIGIN);";
       overrides.set('/sw.js',sw.replace(marker,marker+`\n  if(u.pathname.endsWith('/static-server/motion-worker.js')) {
@@ -331,7 +335,7 @@ function emptyStats() {
     if(process.argv.includes('--economy-flows')) {
       const {readFileSync}=require('node:fs'),path=require('node:path');
       const source=readFileSync(path.join(__dirname,'../worker.js'),'utf8');
-      const seeded=source.replace('  await seedInventory(seeded);',`  await seedInventory(seeded);
+      let seeded=source.replace('  await seedInventory(seeded);',`  await seedInventory(seeded);
         if(!seeded['economy-e2e']) {
           seeded['economy-e2e']=true;
           addInventoryItem(3,3000148,10);addInventoryItem(3,3700002,100);
@@ -343,6 +347,14 @@ function emptyStats() {
           addInventoryItem(2,2005001,1);
           await idbSet('inventory',inventoryState);
         }`);
+      if(process.argv.includes('--motion-full-cycle')) {
+        seeded=seeded.replace('self.onmessage = (event) => {',`self.onmessage = (event) => {
+          if(event.data?.type==='testPvpFinish'&&pvpBattle){
+            const engine=pvpBattle.engine;engine.pk.scores[1]=25;
+            const packets=engine._finish(true,engine.now);
+            sendBattle('GATE',joinFrames(packets.map(([id,body])=>encodeFrame(id,body))));return;
+          }`);
+      }
       assert.notEqual(source,seeded,'economy seed hook');
       let fixture=seeded;
       if(process.argv.includes('--random-main')) {
@@ -950,14 +962,41 @@ function emptyStats() {
       step('open PvP hall offline');
       await page.locator('[data-testid="m8-pvp"]').click({ force: true, timeout: 30000 });
       await page.locator('[data-testid="m81-open-create-room"]').waitFor({ state: 'visible', timeout: 30000 });
-      step('quick-join PvP room');
-      await page.getByTestId('m82-quick-join').click({ force: true, timeout: 10000 });
+      step('join PvP room');
+      if(process.argv.includes('--random-pvp')) {
+        await page.setViewportSize({width:1600,height:900});
+        await page.getByTestId('m81-open-create-room').click({timeout:10000});
+        await page.getByTestId('m89-pk-map').selectOption('pk_random');
+        await page.getByTestId('m8-allies').selectOption('2');
+        await page.getByTestId('m8-enemies').selectOption('3');
+        await page.getByTestId('m8-bot-level').selectOption('4');
+        await page.screenshot({path:join(tmpdir(),'bangbang-random-pvp-setup.png')});
+        await page.getByTestId('m8-create-room').click({timeout:10000});
+      } else await page.getByTestId('m82-quick-join').click({ force: true, timeout: 10000 });
       await page.waitForFunction(
         () => window.bbM8?.snapshot?.().play?.phase === 'room'
           && window.bbM8.snapshot().play.room?.roomType !== 4, null, { timeout: 30000 });
       await page.locator('[data-testid="m81-room-close"]').waitFor({ state: 'visible', timeout: 30000 });
       step('PvP room ready');
       report.pvp.roomMs = Date.now() - pvpStart;
+      if(process.argv.includes('--random-pvp')) {
+        const room=await page.evaluate(()=>window.bbM8.snapshot().play.room);
+        assert.ok([19,1,4,17,18,20,21,34,35,36].includes(room.mapId));
+        const bots=room.characters.filter(c=>c.accountId!==30000797);
+        assert.equal(bots.length,5);
+        assert.equal(bots.filter(b=>b.camp===1).length,2);
+        assert.equal(bots.filter(b=>b.camp===2).length,3);
+        assert.equal(new Set(bots.map(b=>b.tankId)).size,5);
+        const catalog=require('../../m8_garage_catalog.json');
+        for(const bot of bots) {
+          const tank=Object.values(catalog.tanks).find(t=>t.tankId===bot.tankId);
+          assert.equal(bot.name,tank.nativeName||tank.name);
+          assert.equal(bot.tankLevel,4);
+          assert.ok(await page.getByText(bot.name,{exact:true}).count(),'native name rendered in room');
+        }
+        report.randomPvp={mapId:room.mapId,bots};
+        await page.screenshot({path:join(tmpdir(),'bangbang-random-pvp-room.png')});
+      }
 
       step('PvP: start match');
       if (await page.locator('[data-testid="m8-ready"]').isVisible().catch(() => false)) {
@@ -980,9 +1019,18 @@ function emptyStats() {
       await page.waitForFunction(
         () => window.bbM8?.snapshot?.().play?.phase === 'scene', null, { timeout:60000 });
       await page.waitForTimeout(1500);
+      if(report.randomPvp) {
+        const characters=await page.evaluate(()=>window.bbM8.snapshot().play.scene.characters);
+        for(const bot of report.randomPvp.bots) {
+          const actual=characters.find(c=>c.accountId===bot.accountId);
+          assert.equal(actual?.tankId,bot.tankId);
+          assert.equal(actual?.name,bot.name);
+        }
+        report.randomPvp.sceneRosterMatched=true;
+      }
       report.pvp.supported = await page.evaluate(
         () => Boolean(window.bbM8?.snapshot?.().play?.render?.supported));
-      if (!report.pvp.supported) throw new Error('PvP scene assets are unsupported');
+      if (!report.pvp.supported) throw new Error('PvP scene assets are unsupported: '+await page.evaluate(()=>JSON.stringify(window.bbM8.snapshot().play.render)));
       await page.screenshot({ path: join(tmpdir(), 'bangbang-local-pvp.png') });
       report.pvp.screenshot = join(tmpdir(), 'bangbang-local-pvp.png');
       if(process.argv.includes('--motion-full-cycle')) {

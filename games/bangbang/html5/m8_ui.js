@@ -342,7 +342,7 @@ export class M8UI {
     place(panel.root,273,40,472,538);shade.append(panel.root);shade.setAttribute('role','dialog');shade.setAttribute('aria-modal','true');shade.setAttribute('aria-label','Tạo đội');
     const title=this.assets.get('hall.title_createroom_t');panel.content.append(place(assetImage(title,''),(472-title.width)/2,19));
     const setup=this.state.play.setup;
-    this.pkMapSelect=selectInput(PK_MAPS.map(map=>({value:map.mode,label:`${map.group} · ${map.name}`})),isPKMode(setup?.mode)?setup.mode:'pk_robo');
+    this.pkMapSelect=selectInput([{value:'pk_random',label:'PvP ngẫu nhiên · map và tank bot'},...PK_MAPS.map(map=>({value:map.mode,label:`${map.group} · ${map.name}`}))],setup?.mode==='pk_random'||isPKMode(setup?.mode)?setup.mode:'pk_robo');
     this.pkMapSelect.dataset.testid='m89-pk-map';
     this.allies=selectInput(Array.from({length:5},(_,i)=>({value:i,label:String(i)})),setup?.allies?.length??4);
     this.enemies=selectInput(Array.from({length:6},(_,i)=>({value:i,label:String(i)})),setup?.enemies?.length??5);
@@ -370,6 +370,7 @@ export class M8UI {
       training=next;
       for(const select of [this.allies,this.enemies,this.botLevel,this.botAI,this.botAIEnemies])select.disabled=training;
       setText(modeNote,training?'5 tank Lv6 đứng yên, hồi sinh sau 5 giây. Không giới hạn giờ. Quân hàm, Guild và ngọc chọn riêng.'
+        :this.pkMapSelect.value==='pk_random'?'Mỗi phòng mới chọn ngẫu nhiên 1 trong 10 map PK và tank bot. Tên bot là tên gốc của tank.'
         :'Chọn bot riêng cho mỗi phe. Để 0 bot cả hai bên nếu chơi toàn người; mời bạn hoặc nhập mã phòng sau khi tạo.');
     };
     this.pkMapSelect.addEventListener('change',syncMode);syncMode();

@@ -2,9 +2,9 @@
 
 Bản PvE/PvP chạy trực tiếp trên web: client HTML5 gốc + JS engine tĩnh + fake socket, không cần Python server. Dùng trên Cloudflare Pages hoặc localhost. Service worker lưu đủ tài nguyên trước khi mở màn hình chọn người chơi.
 
-## Bản live v45 — 2026-12-04
+## Trạng thái — v45 live, v46 chờ phát hành
 
-- Commit game: `328b636dbebdcf43898e2e0ea5a6289ea19c6031`; [CI/deploy thành công](https://github.com/NCQH/May-Game/actions/runs/47365022316).
+- v45 (economy/shop và motion/halo) đã live. v46 bổ sung phòng PvP ngẫu nhiên với map và tank bot được bốc khi tạo phòng, tên bot theo tank; chưa push/deploy.
 - [Chơi live](https://may-game-bangbang.pages.dev/games/bangbang/html5/) · [Có gì mới và ảnh kiểm thử](https://may-game-bangbang.pages.dev/games/bangbang/html5/changelog.html) · [Lịch sử phiên bản](CHANGELOG.md).
 - Economy/shop offline: mua, bán, mở hộp cố định/ngẫu nhiên, feed và dismantle trợ thủ. Preview không đổi dữ liệu; xác nhận lưu receipt cùng số dư/túi đồ, thử lại dùng kết quả đã lưu.
 - Hộp ngẫu nhiên: 10% thưởng chính / 90% nguyên liệu; nếu đã sở hữu thưởng chính duy nhất thì giữ nguyên hộp, không reroll.
@@ -43,7 +43,7 @@ http://127.0.0.1:18086/games/bangbang/html5/
 
 ## Giới hạn / lưu ý
 
-- Artifact v45: **18.773 file / 2.661,59 MiB** theo CI; manifest có **18.765 file hash**. Các file tài nguyên dưới 25 MiB; artifact dưới giới hạn 20.000 file của Pages Free. Số file artifact, file hash và URL alias trong manifest là các đại lượng khác nhau.
+- Manifest v46 có **18.768 file hash**, không hash chính manifest. Chỉ số build 18.773 file trước đó thuộc artifact v45 vì builder lấy từ `HEAD`, không lấy diff chưa commit; cần đo lại artifact v46 sau commit. Các file tài nguyên dưới 25 MiB. Số file artifact, file hash và URL alias trong manifest là các đại lượng khác nhau.
 - Đã thêm asset **tank + màn hình game**, sound, char, xml/module, avatar/icon/map/npc/swf đầy đủ, gồm PvP (`assets_m5`, `gui_summer`).
 - **Chỉ cắt logic** của bạn bè, cộng đồng, chat, nạp tiền/recharge/VIP ad; **UI vẫn giữ nguyên** (nút disabled/“chưa mở”, panel chat trang trí). Giữ PvE/lobby/garage/shop/postmatch và toàn bộ map/tank.
 - `m5_asset_catalog` bị bỏ vì không có JS reference; `m4_asset_catalog` được giữ lại.
