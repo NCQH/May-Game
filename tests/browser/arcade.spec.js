@@ -1,4 +1,6 @@
 const { test, expect } = require("@playwright/test");
+
+test.use({ serviceWorkers: "block" });
 const newGames = ["snake", "2048", "do-min", "pha-gach", "co-caro", "o-an-quan", "co-tuong"];
 const newGameRoutes = newGames.map(id => `/games/${id}/`);
 const catalogCount = require('../../games.json').length;

@@ -10,11 +10,10 @@
 <link rel="icon" href="./assets/favicon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=1">
 <link rel="stylesheet" href="./assets/css/typography.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/fonts.css">
     <link rel="stylesheet" href="./assets/css/arcade.css?v=8" />
     <script type="module" src="./src/app.js?v=8"></script>
+    <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("./site-sw.js", { scope: "./", updateViaCache: "none" }).catch(() => {}));</script>
   <link rel="stylesheet" href="./assets/css/viewport.css?v=6">
 </head>
   <body class="arcade-home">
@@ -32,6 +31,7 @@
             <span><i aria-hidden="true"></i> Chọn game</span>
             <div class="screen-tools">
               <span id="game-position">00 / 00</span>
+              <button class="screen-library" id="library-toggle" type="button" aria-pressed="false" aria-label="Mở thư viện game">Thư viện</button>
               <form class="screen-search" id="search-form" role="search" aria-label="Tìm game">
                 <input id="game-search" type="search" aria-label="Tìm game" placeholder="Tên game..." autocomplete="off" tabindex="-1" />
                 <button class="screen-search-toggle" id="search-toggle" type="button" aria-label="Mở tìm game" aria-expanded="false" aria-controls="game-search">
@@ -61,6 +61,10 @@
           <nav class="deck-links deck-links-quiet" aria-label="Đóng góp game">
             <a class="deck-link" href="./contributors.html">Người đóng góp</a>
             <a class="deck-link deck-link-primary" href="./contribute.html">Góp game</a>
+            <button class="deck-link deck-save" id="save-backup" type="button">Sao lưu save</button>
+            <button class="deck-link deck-save" id="home-settings" type="button">Cài đặt</button>
+            <label class="deck-link deck-save" for="save-restore">Khôi phục</label>
+            <input id="save-restore" type="file" accept="application/json,.json" hidden>
           </nav>
           <button class="home-sound" id="home-sound" type="button" aria-label="Tắt âm thanh trang chủ" title="Tắt âm thanh trang chủ" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-waves" d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/></svg>
@@ -68,6 +72,21 @@
         </div>
       </section>
 
+      <dialog id="settings-dialog" aria-labelledby="settings-title">
+        <form method="dialog">
+          <h2 id="settings-title">Cài đặt chung</h2>
+          <label>Chuyển động
+            <select id="settings-motion">
+              <option value="system">Theo hệ thống</option>
+              <option value="full">Đầy đủ</option>
+              <option value="reduced">Giảm chuyển động</option>
+            </select>
+          </label>
+          <label><input id="settings-muted" type="checkbox"> Tắt âm thanh trong game</label>
+          <p class="settings-note">Áp dụng ngay trên trình duyệt này. Game có cài đặt riêng vẫn giữ lựa chọn của game.</p>
+          <button value="close">Đóng</button>
+        </form>
+      </dialog>
       <p class="sr-only" id="selection-status" aria-live="polite">Tiến trình game được lưu trên thiết bị này.</p>
     </main>
   </body>

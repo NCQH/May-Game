@@ -148,3 +148,13 @@ for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1366, 768], 
     expect(info.undo[0]).toBeLessThanOrEqual(info.h); expect(info.undo[1]).toBeGreaterThanOrEqual(44);
   });
 }
+
+test("new game asks before discarding a scored run", async ({ page }) => {
+  await seed(page, { grid: [2, 4, 0, 0, ...z(12)], score: 20, phase: 'playing', continued: false, undo: null });
+  await page.goto(URL);
+  await page.locator('#game-menu-toggle').click();
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await page.locator('#new-game').click();
+  await expect(page.locator('#game-menu')).toBeVisible();
+  await expect.poll(async () => (await saved(page)).current?.score).toBe(20);
+});

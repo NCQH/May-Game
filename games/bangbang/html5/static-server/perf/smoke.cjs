@@ -78,6 +78,14 @@ function emptyStats() {
   const mark = (name) => { phase = name; step('phase ' + name); };
   const overlay = page.locator('#bb-create');
   const waitOverlay = () => overlay.waitFor({ state: 'visible' });
+  const passInstallConsent = async () => {
+    const start = page.locator('#bb-install-start');
+    await Promise.race([
+      start.waitFor({ state: 'visible', timeout: 60000 }).catch(() => {}),
+      overlay.waitFor({ state: 'visible', timeout: 60000 }).catch(() => {}),
+    ]);
+    if (await start.isVisible().catch(() => false)) await start.click();
+  };
   const createPlayer = async (name) => {
     await page.locator('#bb-player-new').click();
     await page.locator('#bb-create-name').fill(name);
@@ -391,6 +399,7 @@ function emptyStats() {
     const navStart = Date.now();
     step('goto');
     await page.goto(base, { waitUntil: 'domcontentloaded' });
+    await passInstallConsent();
     step('wait for complete asset install');
     await waitOverlay();
     assert.equal(failedOnce, true);

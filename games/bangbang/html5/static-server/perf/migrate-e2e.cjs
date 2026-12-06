@@ -81,6 +81,11 @@ const readProfile = async () => {
     assert.equal(seeded, bytes.byteLength, 'legacy DB seeded into IndexedDB');
 
     await page.goto(origin + '/games/bangbang/html5/index.html', { waitUntil: 'domcontentloaded' });
+    const installStart = page.locator('#bb-install-start');
+    await Promise.race([
+      installStart.waitFor({ state: 'visible', timeout: 180000 }).then(() => installStart.click()).catch(() => {}),
+      page.getByRole('button', { name: 'Legacy Player', exact: true }).waitFor({ timeout: 180000 }),
+    ]);
     await page.getByRole('button', { name: 'Legacy Player', exact: true }).click({ timeout: 180000 });
     const profile = await page.evaluate(() => window.__bbOffline.ready);
     const migrated = await page.evaluate(readProfile);

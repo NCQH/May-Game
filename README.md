@@ -12,7 +12,7 @@ Thư viện game cổ điển tiếng Việt, chơi trực tiếp trên trình d
 - **Plants vs. Zombies GOTY** — trồng cây phòng thủ trước zombie.
 - **Ô ăn quan** — trò dân gian rải quân, ăn dân và ăn quan; đấu máy hoặc hai người.
 - **Cờ caro** — xếp năm quân liền hàng; đấu máy hoặc hai người.
-- **Cờ tướng** — đủ luật cờ tướng; đấu máy hoặc hai người.
+- **Cờ tướng** — luật cờ tướng cơ bản (hòa khi lặp thế hoặc 60 nước không ăn quân); đấu máy hoặc hai người.
 - **Rắn săn mồi** — ăn mồi để dài ra, tránh cắn vào thân.
 - **2048** — trượt và gộp các ô cùng số.
 - **Dò mìn** — mở hết ô an toàn nhờ các con số gợi ý.

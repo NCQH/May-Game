@@ -6,8 +6,8 @@
       "bytes": 19512
     },
     "/games/bangbang/html5/asset-cache.js": {
-      "sha256": "7561ba239382bc40514aff101a3c6ca8d3c69cb42d15d1f2fc824f55330afa15",
-      "bytes": 6237
+      "sha256": "cb87ec273c1cd79561dba644c08d987a347f4d7a7edf37ebb6bde5021d268e65",
+      "bytes": 7072
     },
     "/games/bangbang/html5/assets/boot/splash.png": {
       "sha256": "ccf86902b969ce589289bf6c0f0afeedf01a925f2f42446f0e064f666bff295a",
@@ -26710,8 +26710,8 @@
       "bytes": 326861
     },
     "/games/bangbang/html5/index.html": {
-      "sha256": "8f8d647b7af81d6ebcc841c6c97ef90fa4c7c1f03da98e5aaece7607ead1d713",
-      "bytes": 39445
+      "sha256": "a0ee3f6cfb4f3ae35be8b4f4c2a5f4ce3908f0dfddef57246203b54a8694c305",
+      "bytes": 40579
     },
     "/games/bangbang/html5/m3.js": {
       "sha256": "cd427ff7b795cf5c7cbb81a9e59571050ca454625905ad3bebb498c55bff5eb2",
@@ -27742,8 +27742,8 @@
       "bytes": 16092
     },
     "/games/bangbang/html5/startup.js": {
-      "sha256": "b60f965f32169e0dade0a39388d6b0eade0b9dbf40fa8cf0dca1c5f46cab327a",
-      "bytes": 11017
+      "sha256": "6c53ef0a96261740c61a3112972b96d3c216d04fd471ca7dad7ad1dc145e3dc8",
+      "bytes": 12264
     },
     "/games/bangbang/html5/static-server/economy-catalog.json": {
       "sha256": "caeeb7bcb0880d2f4dc101b03c5805f0b43e8950e39aebaa5fc57a28bf0d8f91",
@@ -28422,8 +28422,8 @@
       "bytes": 688280
     },
     "/games/bangbang/html5/static-server/perf/asset-cache.test.cjs": {
-      "sha256": "69cc56a1c26a42232344a89b1b309e7ea2313fe0ddfb6ba578685f05e2758895",
-      "bytes": 2860
+      "sha256": "89dfa72cfce74157c039b807b51b2ef48412ff744a5d5992d973269919ce3e12",
+      "bytes": 3928
     },
     "/games/bangbang/html5/static-server/perf/halo-fallback.test.cjs": {
       "sha256": "10e92d6943a626e81f5fcc9d856f2cfbd3f46649ff40f32bcf40d5187bdcd7f3",
@@ -28434,8 +28434,8 @@
       "bytes": 3466
     },
     "/games/bangbang/html5/static-server/perf/migrate-e2e.cjs": {
-      "sha256": "f59644f7103ff98bb55d5910025d138231f8ce0054cfb42228613ed399017459",
-      "bytes": 6894
+      "sha256": "38d99b17da94b33f52d6c3e3bac9fd568f5c8361885a75dd07f32468a3ce7b0e",
+      "bytes": 7204
     },
     "/games/bangbang/html5/static-server/perf/motion-regression.cjs": {
       "sha256": "d7518f330b7b7ae977425385883d75e68bfd2f57ba3d4b3bf9689b7dd46600e6",
@@ -28450,8 +28450,8 @@
       "bytes": 3390
     },
     "/games/bangbang/html5/static-server/perf/smoke.cjs": {
-      "sha256": "2733d81daa283b87d86ff6e4ca3684b737dadc9c63ba3a885e9a2b47682a1b1a",
-      "bytes": 70746
+      "sha256": "091ef6bd64433691c8382b2b236f25339c4f7cf383604eac8481097bde182426",
+      "bytes": 71137
     },
     "/games/bangbang/html5/static-server/pve-battle.js": {
       "sha256": "0367463f0e817df1a5693730457662111c76ffc0125ac9e34175e890b2cb8dff",
@@ -94381,5 +94381,5 @@
     "/games/bangbang/rez/zh_CN/xml/ff4ec03ed676ac6b48d6d93c6ee5e0fc.xml",
     "/games/bangbang/rez/zh_CN/xml/ff4f9a5e01b37df3c29486b7125198e9.xml"
   ],
-  "bytes": 2796074259
+  "bytes": 2796079244
 }

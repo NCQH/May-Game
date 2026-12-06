@@ -13,6 +13,7 @@ const submit = byId('bb-create-submit');
 const back = byId('bb-create-back');
 const playerKey = 'bb-local-players';
 const cacheName = 'bangbang-web-v46';
+const consentKey = 'bb-install-consent-v1';
 const app = '/games/bangbang/html5/';
 const manifestPath = app + 'cache-manifest.json';
 const groups = { boy: [], girl: [], body: [] };
@@ -24,6 +25,35 @@ function progress(done, total, text) {
   byId('bb-loading-fill').style.width = `${pct}%`;
   byId('bb-loading-percent').textContent = `${pct}%`;
   byId('bb-loading-bar').setAttribute('aria-valuenow', pct);
+}
+
+function megabytes(bytes) {
+  return (bytes / 1e6).toLocaleString('vi', {maximumFractionDigits: 1});
+}
+
+function installConsented() {
+  try { return localStorage.getItem(consentKey) === '1'; } catch { return false; }
+}
+
+function askInstallConsent(plan) {
+  if (installConsented()) return Promise.resolve();
+  const panel = byId('bb-install-consent'), start = byId('bb-install-start'), cancel = byId('bb-install-cancel');
+  byId('bb-install-bytes').textContent = `Cần tải ${megabytes(plan.totalBytes)} MB; còn thiếu ${megabytes(plan.missingBytes)} MB (${plan.missing.toLocaleString('vi')} file).`;
+  panel.hidden = false;
+  start.focus();
+  return new Promise((resolve, reject) => {
+    const finish = (ok) => {
+      panel.hidden = true;
+      start.onclick = cancel.onclick = null;
+      if (ok) resolve();
+      else reject(new Error('Đã để sau. Bấm Thử lại khi muốn tải tài nguyên.'));
+    };
+    start.onclick = () => {
+      try { localStorage.setItem(consentKey, '1'); } catch {}
+      finish(true);
+    };
+    cancel.onclick = () => finish(false);
+  });
 }
 
 async function installAssets() {
@@ -54,6 +84,8 @@ async function installAssets() {
       manifest=await cached.json();
     }
     if(manifest.cache!==cacheName)throw new Error('Phiên bản tài nguyên chưa khớp. Hãy tải lại trang.');
+    const plan=await A.plan(manifest,{origin:location.origin});
+    if(plan.missing)await askInstallConsent(plan);
     const installed=await A.install(manifest,{origin:location.origin,nav:navigator,onProgress:stats=>{
       progress(stats.done,stats.total,`Đã lưu ${stats.done.toLocaleString('vi')}/${stats.total.toLocaleString('vi')} tài nguyên`);
       byId('bb-loading-note').textContent=`${(stats.bytesPerSecond/1e6).toLocaleString('vi',{minimumFractionDigits:1,maximumFractionDigits:1})} MB/s · đã nhận ${(stats.transferred/1e6).toLocaleString('vi',{maximumFractionDigits:1})} MB · ${stats.workers} luồng · dùng lại ${stats.reused.toLocaleString('vi')} file`;

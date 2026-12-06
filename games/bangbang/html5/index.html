@@ -407,6 +407,9 @@
 /* Native 1x1 offline placeholders carry no buff art; hide their empty HUD slots. */
 .m7-buff:has(> img[src*="offline_empty_buff"]){display:none}
 .bb-create-actions{display:flex;flex-wrap:wrap;gap:10px}
+#bb-install-consent{position:fixed;inset:0;z-index:10002;display:grid;place-items:center;padding:18px;background:rgba(3,8,10,.86)}
+#bb-install-consent[hidden]{display:none!important}
+#bb-install-consent .bb-install-card{max-width:520px}
 #bb-loading-retry{margin-top:12px}
 @media(max-width:460px){.bb-create-main{grid-template-columns:1fr}.bb-create-preview{min-height:120px}.bb-create-preview img{width:88px;height:120px}.bb-create-tab{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.bb-boot-fill{transition:none}}
@@ -432,6 +435,18 @@
     <p class="bb-boot-note" id="bb-loading-error" role="alert"></p>
     <button type="button" class="bb-create-submit" id="bb-loading-retry" hidden>Thử lại</button>
   </div>
+</div>
+<div id="bb-install-consent" role="dialog" aria-modal="true" aria-labelledby="bb-install-title" hidden>
+  <section class="bb-create-card bb-install-card">
+    <p class="bb-create-kicker">Máy Game · Bang Bang Offline</p>
+    <h1 id="bb-install-title" tabindex="-1">Tải tài nguyên để chơi offline</h1>
+    <p class="bb-create-lead" id="bb-install-bytes">Đang kiểm tra dung lượng…</p>
+    <p class="bb-create-lead">Game cần tải đủ tài nguyên trước khi vào sảnh. Tải một lần, sau đó chơi được khi mất mạng trong phạm vi trình duyệt cho phép. Không tải nền khi đang chơi.</p>
+    <div class="bb-create-actions">
+      <button type="button" class="bb-create-submit" id="bb-install-start">Bắt đầu tải</button>
+      <button type="button" class="bb-create-back" id="bb-install-cancel">Để sau</button>
+    </div>
+  </section>
 </div>
 <div id="bb-create" role="dialog" aria-modal="true" aria-labelledby="bb-player-title" hidden>
   <section class="bb-create-card bb-player-card" id="bb-players">

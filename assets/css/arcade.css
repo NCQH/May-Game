@@ -234,3 +234,28 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .loader-pixel { animation: none; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Library mode keeps the arcade cabinet; it only changes the selection pane. */
+.screen-library { min-height: 44px; padding: 0 12px; border: 1px solid #53683e; background: #203023; color: #d4e5a1; font: 700 13px/1 "Be Vietnam Pro", sans-serif; cursor: pointer; }
+.screen-library:hover, .screen-library.is-active { border-color: var(--arcade-lime); background: #2b3b2d; color: #eff8c1; }
+.library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); align-content: start; gap: 10px; width: 100%; height: 100%; padding: 8px; overflow: auto; }
+.library-card { display: grid; gap: 6px; padding: 8px; border: 1px solid #405a45; background: #14251d; color: #eef4ce; text-decoration: none; }
+.library-card:hover, .library-card:focus-visible { border-color: var(--arcade-lime); background: #1d3328; }
+.library-card.is-unavailable { opacity: .6; }
+.library-art { display: grid; place-items: center; min-height: 92px; overflow: hidden; background: #0d1b16; }
+.library-art img { width: 100%; height: 92px; object-fit: contain; }
+.library-title { font: 700 14px/1.25 "Chakra Petch", sans-serif; }
+.library-meta { color: #a9b89c; font-size: 12px; }
+@media (max-width: 620px) { .library-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } }
+
+button.deck-link, label.deck-link { cursor: pointer; font-family: inherit; }
+@media (max-width: 760px) { .deck-save { display: none; } }
+
+#settings-dialog { width: min(420px, 92vw); padding: 18px; border: 2px solid #687b45; background: #14251d; color: #eef4ce; }
+#settings-dialog::backdrop { background: rgba(3, 8, 10, .7); }
+#settings-dialog form { display: grid; gap: 12px; }
+#settings-dialog h2 { margin: 0; font: 700 20px/1.2 var(--font-display); }
+#settings-dialog label { display: grid; gap: 6px; }
+#settings-dialog label:has(input[type="checkbox"]) { grid-template-columns: auto 1fr; align-items: center; }
+#settings-dialog select, #settings-dialog button { min-height: 44px; padding: 0 10px; border: 1px solid #53683e; background: #203023; color: #eef4ce; font: inherit; }
+.settings-note { margin: 0; color: #a9b89c; font-size: 12px; }

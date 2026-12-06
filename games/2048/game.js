@@ -236,12 +236,15 @@ if (typeof document !== "undefined") {
       if (top >= 256 || now - lastAnnounce > 1500) { lastAnnounce = now; announce(`Gộp được ${result.merges} ô, điểm ${state.score}.`); }
     } else tone.play([[220, 0, .03, "triangle"]], .04);
   }
-  function newGame() {
+  function newGame(force = false) {
+    if (!force && state.phase === "playing" && state.score > 0
+      && !confirm("Bắt đầu ván mới và bỏ tiến trình hiện tại?")) return false;
     finishAnimation();
     state = freshState();
     persist(); render();
     announce("Ván mới.");
     board.focus({ preventScroll: true });
+    return true;
   }
   function undo() {
     if (menu.open) return;
@@ -257,9 +260,9 @@ if (typeof document !== "undefined") {
     if (state.phase === "won") { continueGame(state); persist(); render(); announce("Chơi tiếp."); board.focus({ preventScroll: true }); }
     else newGame();
   });
-  secondary.addEventListener("click", newGame);
+  secondary.addEventListener("click", () => newGame(true));
   undoButton.addEventListener("click", undo);
-  document.querySelector("#new-game").addEventListener("click", () => { menu.close(); newGame(); });
+  document.querySelector("#new-game").addEventListener("click", () => { if (newGame()) menu.close(); });
   muteToggle.addEventListener("click", () => { record.muted = !record.muted; persist(); syncLabels(); });
   const keys = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" };
   document.addEventListener("keydown", (event) => {

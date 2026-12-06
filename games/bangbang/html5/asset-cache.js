@@ -29,11 +29,40 @@
       return {path,...row};
     });
   }
+  async function plan(manifest, {origin}) {
+    const files = entries(manifest, origin), cache = await caches.open(STORE);
+    const present = new Set((await cache.keys()).map(request => request.url));
+    const seen = new Set();
+    let totalBytes = 0, missingBytes = 0, missing = 0, reused = 0;
+    for (const row of files) {
+      totalBytes += row.bytes;
+      if (seen.has(row.sha256)) continue;
+      seen.add(row.sha256);
+      if (present.has(key(row.sha256, origin))) reused += 1;
+      else { missing += 1; missingBytes += row.bytes; }
+    }
+    return { totalBytes, missingBytes, missing, reused, files: files.length, uniqueFiles: seen.size };
+  }
+  // Report-only GC plan: deletion stays an explicit maintenance action.
+  async function prunableAssets(manifest, {origin, keep = []}) {
+    const references = new Set();
+    for (const source of [manifest, ...keep]) {
+      if (!source) continue;
+      for (const row of entries(source, origin)) references.add(row.sha256);
+    }
+    const cache = await caches.open(STORE), prefix = origin + '/__bangbang_asset__/';
+    let prunable = 0;
+    for (const request of await cache.keys()) {
+      if (!request.url.startsWith(prefix)) continue;
+      if (!references.has(request.url.slice(prefix.length))) prunable += 1;
+    }
+    return { prunable, kept: references.size };
+  }
   async function install(manifest, {origin, nav = {}, fetchImpl = fetch, onProgress = () => {}}) {
     const files = entries(manifest, origin), cache = await caches.open(STORE), meta = await caches.open(META);
     const oldNames = (await caches.keys()).filter(name => /^bangbang-web-v\d+$/.test(name));
     const oldCaches = await Promise.all(oldNames.map(name => caches.open(name)));
-    const stats = {done:0,total:files.length,reused:0,downloaded:0,bytes:0,workers:concurrency(nav)};
+    const stats = {phase:'download',done:0,total:files.length,reused:0,downloaded:0,verified:0,failed:0,bytes:0,workers:concurrency(nav)};
     // Hold at most one body per worker; CPU hashing is serialized separately.
     let hashTail = Promise.resolve();
     let transferred=0, previousBytes=0, previousTime=performance.now(), speed=0;
@@ -69,18 +98,19 @@
     };
     let next=0;
     const failures=[];
+    let fatal=null;
     try { await Promise.all(Array.from({length:stats.workers},async () => {
-      while(next<files.length) {
+      while(next<files.length&&!fatal) {
         const row=files[next++], url=origin+row.path;
         try {
-          if ((await cache.keys(key(row.sha256,origin))).length) stats.reused++;
+          if ((await cache.keys(key(row.sha256,origin))).length) {stats.reused++;stats.verified++;}
           else {
             let migrated=false;
             // Legacy bytes are untrusted until hashed; only one body is read at a time.
             for(const old of oldCaches) {
               const response=await old.match(url);
               if(!response) continue;
-              try {await verify(response,row);migrated=true;stats.reused++;break;} catch(error) {
+              try {await verify(response,row);migrated=true;stats.reused++;stats.verified++;break;} catch(error) {
                 if(error.name==='QuotaExceededError') throw error;
               }
             }
@@ -90,21 +120,28 @@
                 try {
                   const response=await fetchImpl(url+'?bbhash='+row.sha256,{cache:'default',headers:{'X-BangBang-Install':'1'},signal:AbortSignal.timeout(120000)});
                   if(!response.ok||response.status===206) throw new Error('HTTP '+response.status+': '+row.path);
-                  await verify(response,row,true);error=null;stats.downloaded++;stats.bytes+=row.bytes;break;
+                  await verify(response,row,true);error=null;stats.downloaded++;stats.verified++;stats.bytes+=row.bytes;break;
                 } catch(e) {error=e;if(e.name==='QuotaExceededError') break;if(attempt<2)await new Promise(r=>setTimeout(r,300*(attempt+1)));}
               }
               if(error) throw error;
             }
           }
-        } catch(error) {failures.push(error);}
+        } catch(error) {
+          failures.push(error);stats.failed++;
+          // Quota is fatal: stop scheduling new files instead of walking the rest.
+          if(error.name==='QuotaExceededError') fatal=error;
+        }
         stats.done++;if(stats.done%25===0||stats.done===stats.total)onProgress({...stats});
       }
     })); } finally { clearInterval(timer);publish(); }
-    if(failures.length) throw failures.find(e=>e.name==='QuotaExceededError')||failures[0];
+    if(fatal) throw fatal;
+    if(failures.length) throw failures[0];
     // Complete metadata is the publication point; never publish a partial manifest.
+    stats.phase='publish';publish();
     await meta.put(releaseKey(manifest.cache,origin),new Response(JSON.stringify(manifest)));
     await meta.put(origin+'/__bangbang_latest__',new Response(manifest.cache));
+    stats.phase='done';publish();
     return {cache,stats};
   }
-  globalThis.BangBangAssets={STORE,META,canonical,key,releaseKey,concurrency,digest,entries,install};
+  globalThis.BangBangAssets={STORE,META,canonical,key,releaseKey,concurrency,digest,entries,plan,prunableAssets,install};
 })();

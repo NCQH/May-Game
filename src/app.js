@@ -1,3 +1,6 @@
+import { matchesGame, normalizeSearch, isResumable } from "../assets/js/catalog.js";
+import { getSettings, setSettings } from "../assets/js/settings.js";
+
 const selection = document.querySelector("#selected-game");
 const searchToggle = document.querySelector("#search-toggle");
 const searchForm = document.querySelector("#search-form");
@@ -9,6 +12,15 @@ const previousButton = document.querySelector("#previous-game");
 const nextButton = document.querySelector("#next-game");
 const STORAGE_PREFIX = "may-game:v1:";
 const soundToggle = document.querySelector("#home-sound");
+const libraryToggle = document.querySelector("#library-toggle");
+const backupButton = document.querySelector("#save-backup");
+const restoreInput = document.querySelector("#save-restore");
+const SAVE_PREFIX = "may-game:v1:";
+const settingsButton = document.querySelector("#home-settings");
+const settingsDialog = document.querySelector("#settings-dialog");
+const settingsMotion = document.querySelector("#settings-motion");
+const settingsMuted = document.querySelector("#settings-muted");
+let libraryMode = false;
 let homeMuted = false;
 let bootRequested = false;
 let soundVersion = 0;
@@ -171,10 +183,25 @@ function gameArt(game) {
 
 function updateVisibleGames() {
   if (!catalogReady) return;
-  const query = searchInput.value.trim().toLocaleLowerCase("vi");
-  visibleGames = games.filter((game) => `${game.title} ${game.category ?? ""} ${game.description ?? ""}`.toLocaleLowerCase("vi").includes(query));
+  const query = normalizeSearch(searchInput.value);
+  visibleGames = games.filter((game) => matchesGame(game, query));
   if (!visibleGames.some((game) => game.id === selectedGameId)) selectedGameId = visibleGames[0]?.id || null;
   renderSelection();
+}
+
+function renderLibrary() {
+  previousButton.disabled = nextButton.disabled = true;
+  positionLabel.textContent = `${String(visibleGames.length).padStart(2, "0")} game`;
+  statusLabel.textContent = "Thư viện game. Chọn một game để vào chơi.";
+  selection.innerHTML = `<div class="library-grid">${visibleGames.map((game) => {
+    const href = safeGamePath(game.path);
+    const art = `<div class="library-art">${gameArt(game)}</div>`;
+    const label = `<span class="library-title">${escapeHTML(game.title)}</span>
+      <span class="library-meta">${escapeHTML(game.category || "Game")}</span>`;
+    return href
+      ? `<a class="library-card" data-game-id="${escapeHTML(game.id)}" href="${href}">${art}${label}</a>`
+      : `<span class="library-card is-unavailable" aria-disabled="true">${art}${label}</span>`;
+  }).join("")}</div>`;
 }
 
 function renderSelection() {
@@ -189,11 +216,13 @@ function renderSelection() {
     return;
   }
 
+  if (libraryMode) { renderLibrary(); return; }
+
   const index = visibleGames.findIndex((game) => game.id === selectedGameId);
   const game = visibleGames[Math.max(0, index)];
   const progress = readProgress(game.id);
   const bestScore = Number(progress?.bestScore || 0);
-  const hasSavedGame = Boolean(progress?.current && !["over", "won"].includes(progress.current.phase));
+  const hasSavedGame = isResumable(game, progress);
   const href = safeGamePath(game.path);
   positionLabel.textContent = `${String(index + 1).padStart(2, "0")} / ${String(visibleGames.length).padStart(2, "0")}`;
   statusLabel.textContent = hasSavedGame
@@ -245,6 +274,64 @@ function setSearchOpen(open) {
 previousButton.addEventListener("click", () => moveSelection(-1));
 nextButton.addEventListener("click", () => moveSelection(1));
 searchToggle.addEventListener("click", () => setSearchOpen(!searchOpen));
+function exportSaves() {
+  const games = {};
+  try {
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (key?.startsWith(SAVE_PREFIX)) games[key] = localStorage.getItem(key);
+    }
+  } catch { statusLabel.textContent = "Không đọc được dữ liệu lưu trên trình duyệt."; return; }
+  const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), games }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob), link = document.createElement("a");
+  link.href = url;
+  link.download = `may-game-save-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  statusLabel.textContent = `Đã sao lưu ${Object.keys(games).length} mục save.`;
+}
+
+async function importSaves(file) {
+  if (!file) return;
+  if (file.size > 1024 * 1024) { statusLabel.textContent = "Tệp sao lưu quá lớn (tối đa 1 MB)."; return; }
+  let data;
+  try { data = JSON.parse(await file.text()); } catch { statusLabel.textContent = "Tệp không phải JSON hợp lệ."; return; }
+  const entries = data && data.version === 1 && data.games && typeof data.games === "object" && !Array.isArray(data.games)
+    ? Object.entries(data.games) : null;
+  if (!entries?.length || entries.length > 100 || entries.some(([key, value]) =>
+    !key.startsWith(SAVE_PREFIX) || key.length > 100 || typeof value !== "string" || value.length > 200000)) {
+    statusLabel.textContent = "Tệp sao lưu không đúng định dạng hoặc chứa mục không hợp lệ.";
+    return;
+  }
+  if (!confirm(`Khôi phục ${entries.length} mục save? Dữ liệu cùng tên sẽ bị ghi đè.`)) return;
+  try {
+    for (const [key, value] of entries) localStorage.setItem(key, value);
+    statusLabel.textContent = `Đã khôi phục ${entries.length} mục. Tải lại trang để áp dụng.`;
+  } catch { statusLabel.textContent = "Không ghi được dữ liệu khôi phục vào trình duyệt."; }
+}
+
+settingsButton?.addEventListener("click", () => {
+  const settings = getSettings();
+  settingsMotion.value = settings.motion;
+  settingsMuted.checked = settings.muted;
+  settingsDialog.showModal();
+});
+settingsMotion?.addEventListener("change", () => setSettings({ motion: settingsMotion.value }));
+settingsMuted?.addEventListener("change", () => setSettings({ muted: settingsMuted.checked }));
+
+backupButton?.addEventListener("click", exportSaves);
+restoreInput?.addEventListener("change", async () => {
+  await importSaves(restoreInput.files?.[0]);
+  restoreInput.value = "";
+});
+
+libraryToggle?.addEventListener("click", () => {
+  libraryMode = !libraryMode;
+  libraryToggle.setAttribute("aria-pressed", String(libraryMode));
+  libraryToggle.classList.toggle("is-active", libraryMode);
+  libraryToggle.setAttribute("aria-label", libraryMode ? "Đóng thư viện game" : "Mở thư viện game");
+  renderSelection();
+});
 searchForm.addEventListener("submit", (event) => event.preventDefault());
 searchInput.addEventListener("input", updateVisibleGames);
 
