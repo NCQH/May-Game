@@ -1,5 +1,17 @@
 # BangBang Web
 
+## v47 — 2026-12-07 — Renderer Pixi production
+
+- Thay lớp vẽ trận bằng PixiJS 7.4.3 vendored: thế giới, hiệu ứng và lớp chữ/minimap đều qua Pixi; HUD/nút giữ nguyên.
+- Mặc định dùng Pixi WebGL; vẫn chọn được WebGL cũ hoặc Canvas 2D trong Cài đặt → Đồ họa để tương thích/rollback.
+- Thêm parity test pixel legacy↔Pixi và benchmark throughput; full-install smoke xác nhận backend `Pixi WebGL`.
+- Không đổi luật chơi, input, save, kinh tế hay dữ liệu tài nguyên.
+
+Ảnh Edge headless, hồ sơ test riêng:
+
+![Phòng PvP trước trận](html5/assets/releases/v47/room.png)
+![Trận PvP render bằng Pixi](html5/assets/releases/v47/battle.png)
+
 ## v46 — 2026-12-04 — PvP ngẫu nhiên
 
 - Trong Tạo phòng, chọn PvP ngẫu nhiên để bốc một trong 10 map PK cùng tank bot khác nhau.
