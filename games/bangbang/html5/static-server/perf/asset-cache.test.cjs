@@ -31,7 +31,7 @@ const {createServer}=require('./serve.cjs');
    assert((await A.plan(b,{origin})).missing===0,'complete plan has no missing bytes');
    assert((await A.prunableAssets(b,{origin})).prunable===1,'gc plan keeps only referenced hashes');
    await A.install(b,{origin,fetchImpl:()=>{throw Error('offline');}});
-   const bad={cache:'bangbang-web-v47',files:{[path]:await row('ddd')}};
+   const bad={cache:'bangbang-web-v48',files:{[path]:await row('ddd')}};
    let failed=false;try{await A.install(bad,{origin,fetchImpl});}catch{failed=true;}
    assert(failed,'hash mismatch rejected');
    assert(!await(await caches.open(A.META)).match(A.releaseKey(bad.cache,origin)),'partial never complete');
@@ -42,11 +42,11 @@ const {createServer}=require('./serve.cjs');
    const quotaFiles={};for(const qp of quotaPaths)quotaFiles[qp]=await row('q'+qp);
    let quotaCalls=0;const quotaFetch=async()=>{quotaCalls++;const error=Error('quota');error.name='QuotaExceededError';throw error;};
    let quotaFailed=false;
-   try{await A.install({cache:'bangbang-web-v47',files:quotaFiles},{origin,fetchImpl:quotaFetch,nav:{deviceMemory:2,hardwareConcurrency:2}});}
+   try{await A.install({cache:'bangbang-web-v48',files:quotaFiles},{origin,fetchImpl:quotaFetch,nav:{deviceMemory:2,hardwareConcurrency:2}});}
    catch(error){quotaFailed=error.name==='QuotaExceededError';}
    assert(quotaFailed,'quota rejected');
    assert(quotaCalls<quotaPaths.length,'quota stops remaining files');
-   assert(!await(await caches.open(A.META)).match(A.releaseKey('bangbang-web-v47',origin)),'quota does not publish');
+   assert(!await(await caches.open(A.META)).match(A.releaseKey('bangbang-web-v48',origin)),'quota does not publish');
    return {legacyReuse:true,changedOnly:true,offline:true,hashReject:true,fullGate:true,concurrency:true,quotaFailFast:true};
   });
   console.log('asset-cache regression OK',result);

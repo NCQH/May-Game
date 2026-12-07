@@ -1,5 +1,11 @@
 # BangBang Web
 
+## v48 — 2026-12-07 — Rollback renderer mặc định
+
+- A/B trong trận thật (cùng map 19, cùng phòng bot): Pixi ~66 ms/frame (~15 FPS) so với WebGL cũ ~16,7 ms (~60 FPS); p99 Pixi tới 100 ms.
+- Chuyển mặc định về **WebGL cũ**; Pixi chỉ còn là lựa chọn thử nghiệm trong Cài đặt → Đồ họa.
+- Không đổi luật chơi, save, kinh tế hay dữ liệu; Canvas 2D vẫn là fallback tương thích.
+
 ## v47 — 2026-12-07 — Renderer Pixi production
 
 - Thay lớp vẽ trận bằng PixiJS 7.4.3 vendored: thế giới, hiệu ứng và lớp chữ/minimap đều qua Pixi; HUD/nút giữ nguyên.

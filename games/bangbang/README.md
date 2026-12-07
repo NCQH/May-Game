@@ -2,9 +2,9 @@
 
 Bản PvE/PvP chạy trực tiếp trên web: client HTML5 gốc + JS engine tĩnh + fake socket, không cần Python server. Dùng trên Cloudflare Pages hoặc localhost. Service worker lưu đủ tài nguyên trước khi mở màn hình chọn người chơi.
 
-## Trạng thái — v46 live, v47 chờ phát hành
+## Trạng thái — v47 live, v48 rollback renderer chờ phát hành
 
-- v46 (PvP ngẫu nhiên) đã live. v47 chuyển renderer trận sang PixiJS production; chưa push/deploy.
+- v47 (Pixi default) đã live nhưng A/B thật cho thấy 15 FPS so với 60 FPS của WebGL cũ. v48 rollback default về WebGL; Pixi chỉ còn là lựa chọn thử nghiệm.
 - [Chơi live](https://may-game-bangbang.pages.dev/games/bangbang/html5/) · [Có gì mới và ảnh kiểm thử](https://may-game-bangbang.pages.dev/games/bangbang/html5/changelog.html) · [Lịch sử phiên bản](CHANGELOG.md).
 - Economy/shop offline: mua, bán, mở hộp cố định/ngẫu nhiên, feed và dismantle trợ thủ. Preview không đổi dữ liệu; xác nhận lưu receipt cùng số dư/túi đồ, thử lại dùng kết quả đã lưu.
 - Hộp ngẫu nhiên: 10% thưởng chính / 90% nguyên liệu; nếu đã sở hữu thưởng chính duy nhất thì giữ nguyên hộp, không reroll.
@@ -15,9 +15,9 @@ Bản PvE/PvP chạy trực tiếp trên web: client HTML5 gốc + JS engine tĩ
 
 - `vendor/pixi/pixi.mjs` pin **PixiJS 7.4.3** (MIT, LICENSE kèm theo), không CDN.
 - `pixi_surface.js` thay backend textured-quad: world + overlay Canvas2D-style được vẽ bằng Pixi Sprite/Graphics/Text; `BattleView`, input, asset store và DOM HUD giữ nguyên.
-- Mặc định `auto` dùng Pixi WebGL; `canvas` fallback Canvas2D, `legacy` WebGL cũ để rollback trong Cài đặt → Đồ họa.
+- Mặc định `auto` dùng **WebGL cũ**; `pixi` là lựa chọn thử nghiệm (A/B thật cho thấy chậm hơn), `canvas` fallback Canvas2D.
 - Gate: `npm run test:renderer-parity` (pixel legacy vs Pixi) và `npm run bench:renderer` (throughput). Full-install smoke kiểm backend `Pixi WebGL`.
-- Cache/version hiện là `bangbang-web-v47`; bump cùng lúc với release renderer.
+- Cache/version hiện là `bangbang-web-v48` cho bản rollback.
 
 ## Chạy local
 

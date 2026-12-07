@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '../../games/bangbang');
 const query = 'm81345-inventory-click-fix-9e251171f0314e86641a';
-const cache = 'bangbang-web-v47';
+const cache = 'bangbang-web-v48';
 const crypto = require('node:crypto');
 const assets = new Set();
 const walk = (dir) => {

@@ -1,5 +1,5 @@
 {
-  "cache": "bangbang-web-v47",
+  "cache": "bangbang-web-v48",
   "files": {
     "/games/bangbang/html5/app.js": {
       "sha256": "ebd46940f6092b935d0273df0c6f6fa84af0a315b5897619b6f9888c934dc585",
@@ -26682,8 +26682,8 @@
       "bytes": 80431
     },
     "/games/bangbang/html5/changelog.html": {
-      "sha256": "f20c17053a28d00e0ee9a1dac83e41154fb6970a37bbfb9f569fb8602bbae4bc",
-      "bytes": 4237
+      "sha256": "5b24787f5cb58076b329f6c67032053f4956e4a74146e37d67328c942d410980",
+      "bytes": 4590
     },
     "/games/bangbang/html5/combat_protocol.js": {
       "sha256": "28a288a416b4f564ddd55cd3376142260c10f5db37cfb6d21160f1565af474c7",
@@ -26718,8 +26718,8 @@
       "bytes": 326861
     },
     "/games/bangbang/html5/index.html": {
-      "sha256": "9e75cd758651a1c79066148544c1315bf418d3c7ef2e2b2d7ff9400fc1869381",
-      "bytes": 41185
+      "sha256": "4c360c6659c8f3f385c2b66c829d5e7644f1c4b65d1a0aa62df141d12ec97d18",
+      "bytes": 41387
     },
     "/games/bangbang/html5/m3.js": {
       "sha256": "cd427ff7b795cf5c7cbb81a9e59571050ca454625905ad3bebb498c55bff5eb2",
@@ -27374,8 +27374,8 @@
       "bytes": 6688
     },
     "/games/bangbang/html5/m81_settings.js": {
-      "sha256": "2c5477bdb1265bdeb27cbdb8b5251aa301db1211202ada189b8f5cdd09b90216",
-      "bytes": 32889
+      "sha256": "9d21c62b09a32271698b843193e144dba53e4bb97363bd98b1bab37a2132fd79",
+      "bytes": 32815
     },
     "/games/bangbang/html5/m81_shop_confirmation.css": {
       "sha256": "57e657a809a9db335881a7a3a8d401853b0b693876bd52ad7c101f2f8ca79de7",
@@ -27701,10 +27701,6 @@
       "sha256": "5d2eede55e80c949cb1f194e1102ec5f37616b2fb1ff670679e2737c532fd5bc",
       "bytes": 15804
     },
-    "/games/bangbang/html5/pixi_surface.js": {
-      "sha256": "e43164d9a1d246c2db09f2fbd547df02ed13ec2d6ba1871ba87c3eb3a9bbd104",
-      "bytes": 16956
-    },
     "/games/bangbang/html5/protocol.js": {
       "sha256": "f2e57eac0f4e045a44278c8743107a60659051396a3f1b180f2d6a3f81b0e66d",
       "bytes": 12185
@@ -27750,11 +27746,11 @@
       "bytes": 3088
     },
     "/games/bangbang/html5/sprite_surface.js": {
-      "sha256": "f7bf9ed6bfa3d99b31c831cc8eec4880b4386ebdda62e17b193c19235ad36ebd",
-      "bytes": 16940
+      "sha256": "dacbfa8e30cc4903e7b1be13ff9060300166eb98b315fefc760d42fe7af4b67a",
+      "bytes": 16263
     },
     "/games/bangbang/html5/startup.js": {
-      "sha256": "2ddad08e125bf2ed6d2294d797ce31d83c0c7b00f7031f32417380581cb7ebc1",
+      "sha256": "66dffe98d9626d5afd73d4ad958d5527bf759ba050758824511e87b7033d8f10",
       "bytes": 12264
     },
     "/games/bangbang/html5/static-server/economy-catalog.json": {
@@ -28434,7 +28430,7 @@
       "bytes": 688280
     },
     "/games/bangbang/html5/static-server/perf/asset-cache.test.cjs": {
-      "sha256": "9af71432dc080fcb6d06c858195800b1b69109069dc680931105611c140eeabc",
+      "sha256": "9d5e8b5a051114465f2ab064fa2ebeb59ef5d7590c8a46cf991c20afee62e669",
       "bytes": 4164
     },
     "/games/bangbang/html5/static-server/perf/halo-fallback.test.cjs": {
@@ -28453,14 +28449,6 @@
       "sha256": "d7518f330b7b7ae977425385883d75e68bfd2f57ba3d4b3bf9689b7dd46600e6",
       "bytes": 8678
     },
-    "/games/bangbang/html5/static-server/perf/renderer-bench.cjs": {
-      "sha256": "7c5eef8e45fb78e7c1ac02cf3566df7bd983df14b725be47721e2b38a31eea4d",
-      "bytes": 2806
-    },
-    "/games/bangbang/html5/static-server/perf/renderer-parity.cjs": {
-      "sha256": "ce5020fb7c2e1d1bf20f6fa9fbc2fb0e4bd8fa6ebcab51267dd9ace0546c8421",
-      "bytes": 5261
-    },
     "/games/bangbang/html5/static-server/perf/review-regression.cjs": {
       "sha256": "b9feec0c02f8c5df9f66bb470d0d7c158425c3c7965107b56bf4b46a511568d9",
       "bytes": 28147
@@ -28470,8 +28458,8 @@
       "bytes": 3390
     },
     "/games/bangbang/html5/static-server/perf/smoke.cjs": {
-      "sha256": "aa7dd5e8d443941cf79689dcac2ab6d90a6d9565f1e111fc2645ffc4adf74e56",
-      "bytes": 71320
+      "sha256": "fb8bb43231e806359e07e5218675944cfa7ae64949a996f9a5c82b50fb1c12ba",
+      "bytes": 71323
     },
     "/games/bangbang/html5/static-server/pve-battle.js": {
       "sha256": "0367463f0e817df1a5693730457662111c76ffc0125ac9e34175e890b2cb8dff",
@@ -28516,14 +28504,6 @@
     "/games/bangbang/html5/team_hud_state.js": {
       "sha256": "dfa861f06796bde56d1adb9d13462e558ac65c178e652383c3dc5531ad30b060",
       "bytes": 2855
-    },
-    "/games/bangbang/html5/vendor/pixi/LICENSE": {
-      "sha256": "5ce7447bc57f7349ffc48338782fbcabe613696e00712b20d66bc58e780f9473",
-      "bytes": 1092
-    },
-    "/games/bangbang/html5/vendor/pixi/pixi.mjs": {
-      "sha256": "3650b8dd4e7fb99f8af1ddc5a973b50efd4b0e22a24e2f64ea4e95cb38c41df7",
-      "bytes": 1046445
     },
     "/games/bangbang/html5/vendor_m82/ruffle-0.7.1/172de42e6619eac8f371.wasm": {
       "sha256": "1ed33b9b71a6b01b9aafafed660be343ffeb2d246c5d79e6425a32bf93e38207",
@@ -28700,6 +28680,10 @@
     "/games/bangbang/rez/zh_CN/II/common/6672e87709fab8219e13625ccad4c59d.png": {
       "sha256": "77da7ba8bf9527f3f8ed815213ee799aced0104632f30045ae5b44eecfce2384",
       "bytes": 493
+    },
+    "/games/bangbang/rez/zh_CN/II/common/8670a379216af02290738dfada8e0121.png": {
+      "sha256": "83adb6792905b9f14284296c22c9c4607464f324f179ba95e0f808d362a0848f",
+      "bytes": 1651
     },
     "/games/bangbang/rez/zh_CN/II/common/8884feb066217d785ad570856c5f9fb8.png": {
       "sha256": "32ea2d6139f25bec45be26bfe090fad37d373740f917705301a498c75b135d32",
@@ -30460,6 +30444,10 @@
     "/games/bangbang/rez/zh_CN/avatar/11b1dad4fb46617affce6a6946351aa4.png": {
       "sha256": "eb43cc777808fd42cf4fdb57d51367c097745e5b984e2cea2988f5bf0ec974ee",
       "bytes": 33958
+    },
+    "/games/bangbang/rez/zh_CN/avatar/12ba98513fc20c7ed89d2314522cd649.png": {
+      "sha256": "36f180a8b0424617cb32b58353458cd44dfe406a954a67a9fb00d17c0264c76f",
+      "bytes": 60430
     },
     "/games/bangbang/rez/zh_CN/avatar/12e902a62f226ad5c4063ad618bddfee.png": {
       "sha256": "519f32bb06033fd6dfe02dfd18c208e36811d609b22233eb183b2752cfa83daf",
@@ -35301,6 +35289,10 @@
       "sha256": "645d762cbf0dc5265cf642cf8e6a2e1d236d6c6e856795729abbe1a5f89a1149",
       "bytes": 16190
     },
+    "/games/bangbang/rez/zh_CN/avatar/head/ba2dcf6b51c2cd4f8d1c31b5ee266bdd.png": {
+      "sha256": "40008949d26d78def795539541cc4f17f98499e5291f4fd95c7f35b9d5e049e9",
+      "bytes": 8775
+    },
     "/games/bangbang/rez/zh_CN/avatar/head/bcf34613ce983fb131fa86a40af0c2f8.png": {
       "sha256": "321009915c30a2916c4577232bb0ef2270e66654830c0f7cc7a40c135822ddc4",
       "bytes": 13577
@@ -35733,6 +35725,34 @@
       "sha256": "063a0c0c8095193e1e18ed261f31bb9a7a85d907b1c11821e45b2b67aa34ebd1",
       "bytes": 13900
     },
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/25c3205f33124f47de69111ef9b464e2.png": {
+      "sha256": "b2bfe0c0cc35dbd98394cdef10cd0a25da0c537250665bd92dccc7930942b677",
+      "bytes": 15126
+    },
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/408f6bf97ba390b1b6061c442e1ed31c.png": {
+      "sha256": "f7f16215b64946d533e04145fa063633ce72ee58bcb2e253d2c3e77eaa67e7b5",
+      "bytes": 12180
+    },
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/4c673bdef26ad4dc2d89a128b3f981b8.png": {
+      "sha256": "ee3d524f3d8a26568ec5b123c1d6f90910370bbcee2f5105164918a93701e5e8",
+      "bytes": 12079
+    },
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/631ece1998b2e6402e2236d1ae2b6579.png": {
+      "sha256": "2c6701f715940228f88ae4cdeb176a3ba57e291772f8b24b1b710c80e8fdbd55",
+      "bytes": 18778
+    },
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/75d95faa7eac23dfa5bd931fc49e8428.png": {
+      "sha256": "9bdf9bedebcbe8ee007a3919409fa686b8e93f8f2500d001d477f55c83ec29c6",
+      "bytes": 21342
+    },
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/7bdbda152e2112cee34e7d42085349a6.png": {
+      "sha256": "a91e31b659d796e4be6240318e38a12c5cf17ffda04d49a88c59fbfa1f5575c4",
+      "bytes": 15225
+    },
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/c6fc94a6043d8a385b84cede0e4dadc2.png": {
+      "sha256": "6a06bd993cae21a3c5d460486637b5adc07a35a5a0b1356c2db34df80ec1d4b0",
+      "bytes": 17772
+    },
     "/games/bangbang/rez/zh_CN/avatar/micro/009945e0c90f14468eb0d4757278d5a3.png": {
       "sha256": "042f75ac6453b5a2205bdfb6471dd5c554fdc4685f4fc0509452b4e7edd19f1a",
       "bytes": 1441
@@ -35924,6 +35944,14 @@
     "/games/bangbang/rez/zh_CN/avatar/micro/8ec33a5a296153a123f395acfcf50024.png": {
       "sha256": "fb29b0a187efad143d8630a958afbe306e34d28e9c209372f3b091967b02953f",
       "bytes": 1484
+    },
+    "/games/bangbang/rez/zh_CN/avatar/micro/8fc5c464c385b921bf90923abe682677.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/rez/zh_CN/avatar/micro/8fd0dcedb6893e94d843a7b8bc4a7000.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
     },
     "/games/bangbang/rez/zh_CN/avatar/micro/93a8e68e0ae3c8be266c282105845907.png": {
       "sha256": "ef8b10b37aaad3156556c076147a887ec7b3bf5702e898c34396bb740bd036cb",
@@ -54289,6 +54317,10 @@
       "sha256": "1029246534e562d5df5f02a0402c15972e73348c0db7b23b7e75ef7c12df9369",
       "bytes": 3934
     },
+    "/games/bangbang/rez/zh_CN/icon/item/0b51c7d0de2c789e8e4001bfe1cc99f0.png": {
+      "sha256": "2f9f9666354a1f223f630a74e35a8920d86f2794b31d56009591b9e225a17e9c",
+      "bytes": 4186
+    },
     "/games/bangbang/rez/zh_CN/icon/item/0b620ab875b087a6e3e00f9feb4119f3.png": {
       "sha256": "6d6759448c96deec19acb90a7a2ab9439ceca91e16d515086a5221e4a4881e2d",
       "bytes": 5957
@@ -54333,6 +54365,10 @@
       "sha256": "45b64e9475c0bccdd0c4682c5ac0ec81a4596d43d959b99c092fb2712175f1f8",
       "bytes": 2928
     },
+    "/games/bangbang/rez/zh_CN/icon/item/0f4a358efef6dc128364e9387d18e5e6.png": {
+      "sha256": "1008163f2792f6dff24635ab3ef53ba46df4c713614b1f2fb15cc5b968c09fb8",
+      "bytes": 6023
+    },
     "/games/bangbang/rez/zh_CN/icon/item/10de7cbe5ad30de240ccddeb81512e67.png": {
       "sha256": "ce89bce26c9a7104fd0a63991b9d5ab42de2115eb73a6afe204e1475d3302789",
       "bytes": 4692
@@ -54368,6 +54404,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/1263789e63078875738511f34b612aaa.png": {
       "sha256": "31d2ae51aebf7c8217b6882698bf67d4a38320a5356dbdcb5597cb727f7eef16",
       "bytes": 5352
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/12e72e89266bcd0c83ce81d80c44a978.png": {
+      "sha256": "a8edfbb1d29f48a4ace2d3a7ac85785eead74dfb161a1b3d8d5dd96cf4e90a89",
+      "bytes": 14121
     },
     "/games/bangbang/rez/zh_CN/icon/item/131e792ac6a2dd3cb8fe78600a48f171.png": {
       "sha256": "0d4f985882db79d316f366cdc6f6faa7213b232bbcce24c6ee4297cf38324def",
@@ -54457,6 +54497,10 @@
       "sha256": "8b31a4e77c36b9d9344178fc6eea9570345ffae72c7e59d04dcfaa746e2eacfe",
       "bytes": 17062
     },
+    "/games/bangbang/rez/zh_CN/icon/item/17d3719cfc2d18333fbe96f5849d962b.png": {
+      "sha256": "ae42eadce1b8991d31b34b21055eeee01287665c3e65006e26b1245d8e69251a",
+      "bytes": 5869
+    },
     "/games/bangbang/rez/zh_CN/icon/item/183c230e626b8169ea82a9d5ad3a2cf5.png": {
       "sha256": "32e84eec5be35b0e4f59c4f8d6d777edde612a6b077f8e9c09aa8cd520d70442",
       "bytes": 5598
@@ -54484,6 +54528,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/19430d4b029a3ed9329b70ddc20aef72.png": {
       "sha256": "3828b8a25cf3b849d12ab08032ffc2e8d941a8bb2a92ca005f23581cb15bc61a",
       "bytes": 5618
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/19757a18126ec790c07d373d8244b06b.png": {
+      "sha256": "e99c990de1fbeab5eeeccdd74bbd17f4cbbf8ed1ad7657431666a92c5d86cd14",
+      "bytes": 19697
     },
     "/games/bangbang/rez/zh_CN/icon/item/19a8d08121fd84da48cbc54559b645ad.png": {
       "sha256": "eb2e4262dbf09d1dc9bda16b2dc513b05a3058d7ff9896128a21be11cdb68038",
@@ -54537,6 +54585,10 @@
       "sha256": "8077f4fd122671c40d0f9dfe11308cabb2483bd47ae3c1e10635c0e5969bebb4",
       "bytes": 3005
     },
+    "/games/bangbang/rez/zh_CN/icon/item/1c3f7721b02ef7b41c18e28197507140.png": {
+      "sha256": "bfa4bf1ae53414ffc5fa0154ebb312eef0f312c57df2751b4824b6a5c708b922",
+      "bytes": 5394
+    },
     "/games/bangbang/rez/zh_CN/icon/item/1c5b75f77468e47d6800225e8b61ae24.png": {
       "sha256": "9e76a2b9cc9ec404229eab7c9d4eac87c999d5085294e39b07ea8c60690450b6",
       "bytes": 5748
@@ -54568,6 +54620,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/1e7bbee33e83e925286d2b2e7a475ec7.png": {
       "sha256": "40d2fc562f75069a0f19fbd8233ee4d9c6e2120f124350a74050b2412b2ceeec",
       "bytes": 6390
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/1e8fb995dd5226bf848c1f534477fa9b.png": {
+      "sha256": "fb5aad4ff6ac4b302dd1af36c387647b87ca784b0a3b1a755b98c8ff4ca36c9c",
+      "bytes": 14550
     },
     "/games/bangbang/rez/zh_CN/icon/item/1e8fd302352f46873275abc3f50fd3b5.png": {
       "sha256": "19c3b00a52580b3c560e1a40652ef12427dc147fff5778f7dcf96eade7f97ef8",
@@ -54640,6 +54696,14 @@
     "/games/bangbang/rez/zh_CN/icon/item/22979c9a3af294dc20bb7d2d84fe86ba.png": {
       "sha256": "79e3dc41530182295fa9c4532050e780d83b54a43ae85bb3dac77436b28a8b55",
       "bytes": 5061
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/22b513843f0caba2a82ced73123c0f48.png": {
+      "sha256": "4cce20c9fa06eba4334de47e1fed037cc470d009809c7c8afd6dbaef7e08b98c",
+      "bytes": 5986
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/23184177751dffa6895da17c6cecd01d.png": {
+      "sha256": "88613c71a18688ec8b84422bc29e6d404c15f1953da672c8e4800e45d5cf249a",
+      "bytes": 78585
     },
     "/games/bangbang/rez/zh_CN/icon/item/2334075372eaa49081b24cd6ca868348.png": {
       "sha256": "a42a38666e51c6db85cd2997c3655cd3231f3a3f16e463e1c15e1ffe308fbcbe",
@@ -54885,6 +54949,10 @@
       "sha256": "1ebc5d3bfade8cfef1858476738f4fa6a496e4b49274d7f1fe15ba34abe53a75",
       "bytes": 5263
     },
+    "/games/bangbang/rez/zh_CN/icon/item/31ed527956bc33e159a5315d94ef6695.png": {
+      "sha256": "fd75d29bbb37a7b3d3cd94d196121f0fb6fccab1c64028c020ebe1b3c3a07bb2",
+      "bytes": 5133
+    },
     "/games/bangbang/rez/zh_CN/icon/item/3268f4568262a69853196afde2831269.png": {
       "sha256": "26ef21dff7ec76631f08a92be7a1de93ea7811a2a09fb433b4e96408aff8a603",
       "bytes": 6656
@@ -54928,6 +54996,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/348243c6eeeef89d14f3f2f9e774e6e8.png": {
       "sha256": "0f95ab2e9b79ca1d9e4b918a8ca755e11edd93b6b64e2cb65e990c405fb5bd5c",
       "bytes": 7733
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/34bd09b94e2df82ec25d22a51e4ea98e.png": {
+      "sha256": "dfc13659ada009adf5109c88aad9918fb478377143467957a5eda2424ae66ba9",
+      "bytes": 6032
     },
     "/games/bangbang/rez/zh_CN/icon/item/34d91c31ab07c9b55f6af1ba87811c84.png": {
       "sha256": "fc63bf17de5e2bfcdd8ea9202ff5c6786425c448881c63db15aa5890db31e801",
@@ -55020,6 +55092,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/3ce76be4e5f335e76d56af474b354d5c.png": {
       "sha256": "dee26186261fe7697a9879047ad99f036c8544856b29b9758c34dc3cce26441f",
       "bytes": 3902
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/3d6ac01aa0f0f3c745af1ae87e41070f.png": {
+      "sha256": "0db47315c6a7227d6e6823f3cde3aa8ad75136d98c7a347554bf34d5150564f4",
+      "bytes": 5431
     },
     "/games/bangbang/rez/zh_CN/icon/item/3da3ef61302df7dd07ba8a58260c1592.png": {
       "sha256": "5ce7a1b76cd5abdd15ce36a3ffd92fac1bff7e2b63f6743afc86f6f84fcf46ab",
@@ -55421,6 +55497,10 @@
       "sha256": "76131b7b01ce142db2b771cb1fb01c890e7f01fbc3b0709b5d708988f8d913bd",
       "bytes": 3013
     },
+    "/games/bangbang/rez/zh_CN/icon/item/55df8fcb92bf3b130f5b0ede32bd6ac5.png": {
+      "sha256": "6618112a73a30e672b947dac50d422a951e74c9124d2cc2a226dec89997e3f9d",
+      "bytes": 5146
+    },
     "/games/bangbang/rez/zh_CN/icon/item/564f206a763f7a030121dd96398b0f3e.png": {
       "sha256": "42dda08bf05c365de7012d91f3b6a48d7aeb9eb4e751d8877070a330deb69aa2",
       "bytes": 3505
@@ -55485,6 +55565,10 @@
       "sha256": "e960f31bb294672fd9841530c4ef063d2c0373daaea56ccf1d07d5b17e3670d7",
       "bytes": 4675
     },
+    "/games/bangbang/rez/zh_CN/icon/item/59f05325c882aa727226f9489cd3ea67.png": {
+      "sha256": "5d523a6c05eb4db44827633563d9fcfb52878168da7c86b6cf9de776aedf3613",
+      "bytes": 5164
+    },
     "/games/bangbang/rez/zh_CN/icon/item/5a187401aebccfc85eb7bb85aa9d4549.png": {
       "sha256": "931872b6c36b1704daa8f7cac96baae81251fa83ece7f4f3d535ca3e635fea4c",
       "bytes": 3987
@@ -55493,9 +55577,17 @@
       "sha256": "1d2f0a9e7ec44b2c3fa9f7459e62dbd2d4b4be2f77898b787e5729296c7ca225",
       "bytes": 4070
     },
+    "/games/bangbang/rez/zh_CN/icon/item/5a6daae6dd778fc324b21f0e52c579f5.png": {
+      "sha256": "08aea33f6c0e3c23e16d695ceb42dcc81fbdca6d96eb29f1414d7f88a6a32f89",
+      "bytes": 5935
+    },
     "/games/bangbang/rez/zh_CN/icon/item/5a7ab0ec12b62b6d2af776c984c78c0f.png": {
       "sha256": "4c22e6b9e641baaa61dc4f53298a3e58d536a1af0204a32c2ecdf6b042dd249f",
       "bytes": 5561
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/5ae4e05f4636300cc5319f970998c0e0.png": {
+      "sha256": "ff53ecf7a498d05b05eb9d44ef6184feabb9b1b967fc1140bec5745dffe7dec4",
+      "bytes": 15689
     },
     "/games/bangbang/rez/zh_CN/icon/item/5aec8e95ac44d8777e6ed52a186a8f8d.png": {
       "sha256": "f98ccca69c4ed5f23b476cd5a8c57d3a3e2a0a4018212ea7a67a353cb33812b8",
@@ -55737,6 +55829,10 @@
       "sha256": "79af360ad27b63e43ac99273e0c08966190e1e73a7e91b583d9ece6400840029",
       "bytes": 5694
     },
+    "/games/bangbang/rez/zh_CN/icon/item/69e87484e19461ebb8f99d62bb1f204f.png": {
+      "sha256": "98d3956e66a2eb7ff4cfead66f2a41b86b8667b732bd7c66c432f12c4c5848ca",
+      "bytes": 5262
+    },
     "/games/bangbang/rez/zh_CN/icon/item/6a2e6adab631b19c68dba70cd4febb21.png": {
       "sha256": "98d3956e66a2eb7ff4cfead66f2a41b86b8667b732bd7c66c432f12c4c5848ca",
       "bytes": 5262
@@ -55768,6 +55864,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/6b6b24ed1d5387072cc18fcd95cdbb43.png": {
       "sha256": "ceed5f4ae3e7066030bea027261fc27ccce5644de6e9943e6d9ce7df83bb9a3d",
       "bytes": 3649
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/6b6dcf0980ae7c3679568f5f10dfe10a.png": {
+      "sha256": "1008163f2792f6dff24635ab3ef53ba46df4c713614b1f2fb15cc5b968c09fb8",
+      "bytes": 6023
     },
     "/games/bangbang/rez/zh_CN/icon/item/6c0f9d9955ca8022ce1f0754447f32b3.png": {
       "sha256": "e623fc7bb8e364aba3d2c7e29681cc69c27040982ed53a7748691d3fa7ee378d",
@@ -55844,6 +55944,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/7096ce16b2cc826daa7cab5f6e0b0917.png": {
       "sha256": "888f57a705ee8f8dc9eddb9374d992b9a3b9c6b473a0b9ef55156a859d91f7a3",
       "bytes": 6360
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/7098dd8d1296a18c81e34a104a3c6b09.png": {
+      "sha256": "e766d0511c8aca5fc8908cb29e33a676e91a22ee14a8b6dde88a22d46c1aeb8c",
+      "bytes": 7614
     },
     "/games/bangbang/rez/zh_CN/icon/item/717d599820d3cbfb811c8ea91787f357.png": {
       "sha256": "340b96c77d0545c823184275403a85f539f4357f83808bab0c872db79767fcaf",
@@ -55977,6 +56081,10 @@
       "sha256": "d9dfd7918ccb64f33b8edd45b0a2ce6bdeb2729b1d409386a590c0905dd698bb",
       "bytes": 5493
     },
+    "/games/bangbang/rez/zh_CN/icon/item/776f605e8fefb5175c2b97d4cb6af345.png": {
+      "sha256": "9efc6d40178ca2a1a7dffaf4d65faf759b42b5d49fa5ed6b9c23ad83fae20942",
+      "bytes": 4493
+    },
     "/games/bangbang/rez/zh_CN/icon/item/77b8489834dddf78268fca58fe5b17e9.png": {
       "sha256": "8dc8f0e48a2ef70ede49fd4e2773a95f06040766157b5c5694426d5c53f4d20d",
       "bytes": 4761
@@ -56029,6 +56137,10 @@
       "sha256": "9891fdc4ae3f4c4ee9e89a41c92bf5666e297c74022bd40d1094425e40704e1b",
       "bytes": 2870
     },
+    "/games/bangbang/rez/zh_CN/icon/item/798633463a9c8eb9c210045750c7cbac.png": {
+      "sha256": "32b42f7b3a2a224f2cd15ef2422c95f639f7b51fdb8d66967a9a538e6ca5a3b5",
+      "bytes": 19597
+    },
     "/games/bangbang/rez/zh_CN/icon/item/79e5be9731d175ad74fcfcaad5359c7c.png": {
       "sha256": "43126be2626eb937894dc950ee2fa4afe87c209bedfb83d67308497b6c759503",
       "bytes": 6442
@@ -56072,6 +56184,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/7e8cb7915fbc88c03cf7c8258a4a1c3b.png": {
       "sha256": "51f886d81d60e8f3b1da9790e5a51f5ebc0f7dde4b78217ae9d13fbfd70ddc70",
       "bytes": 7990
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/7eaa83c36c60b7097660c5210f5077fc.png": {
+      "sha256": "0db47315c6a7227d6e6823f3cde3aa8ad75136d98c7a347554bf34d5150564f4",
+      "bytes": 5431
     },
     "/games/bangbang/rez/zh_CN/icon/item/7f5e6aa6e55c36b4baf73c94eb27893b.png": {
       "sha256": "fcfb31de6ac88345d8676f014290d14e27bb22e041693eb2d220ba827271daee",
@@ -56201,6 +56317,10 @@
       "sha256": "017edef93b464d77ad6b5663e2949d1d570ee6eada05e64bbcf8b4608eca1ae2",
       "bytes": 6271
     },
+    "/games/bangbang/rez/zh_CN/icon/item/8586d4519f0771948b75a6522f39cb4f.png": {
+      "sha256": "14057ca64a69349566abc7c0513728c1fb298dd79182e8d2521d0b02016384a8",
+      "bytes": 5336
+    },
     "/games/bangbang/rez/zh_CN/icon/item/858a76a4ac60985ba6c49ea07d9181cb.png": {
       "sha256": "5177d28971618127e9f6a0c156d8704f2cf282e5f39961fac087af63d8a49d35",
       "bytes": 3807
@@ -56297,6 +56417,10 @@
       "sha256": "31741fa9354d04d17ddf9cff214bba16686cc4d3ed99775b72ed98c57c704230",
       "bytes": 5477
     },
+    "/games/bangbang/rez/zh_CN/icon/item/8adc296deea8bfbdfe7068a357654a10.png": {
+      "sha256": "93170542fce7b9619792a2348ac30cacd6903369e8897d7036009a3f84808794",
+      "bytes": 5849
+    },
     "/games/bangbang/rez/zh_CN/icon/item/8b6c9952b89999089fd053a00f5c7614.png": {
       "sha256": "4c8055b86c5eb27c8e625010893b8761a354ecc38c58fd84b317b0046b5fce78",
       "bytes": 5082
@@ -56381,9 +56505,17 @@
       "sha256": "a70043857a0d948d0b33240fb234c23f2a63439f484dc12bc97ba75e29ecc6e3",
       "bytes": 7524
     },
+    "/games/bangbang/rez/zh_CN/icon/item/90d49189a9ad24802cfe6a429e98d625.png": {
+      "sha256": "ff53ecf7a498d05b05eb9d44ef6184feabb9b1b967fc1140bec5745dffe7dec4",
+      "bytes": 15689
+    },
     "/games/bangbang/rez/zh_CN/icon/item/90d843c808626ce030feca30e334cca7.png": {
       "sha256": "4b40ebd3956c43f950864d363c87894f84a01bdaf3e9451f1cd86892d9730ee5",
       "bytes": 4666
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/90e68b4f61e4ae98a472995f83389d6b.png": {
+      "sha256": "9044abe0213bcf6dff83af722b7337915db324e4031747cb2f6b65fddfc0cee2",
+      "bytes": 6576
     },
     "/games/bangbang/rez/zh_CN/icon/item/911ff147d11856bb2c1063384ef161b1.png": {
       "sha256": "30328acc9fe33876d832f7f74435e41364d1cc5b5e29005c0eb8b8501a365dee",
@@ -56404,6 +56536,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/92b8e53145c9c025e4964b0ee1d57fc4.png": {
       "sha256": "aaadedf840239296617d06cade4502083db360f7d9bd14a33e8b91d8935d7980",
       "bytes": 5079
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/92f80891b25ece5a3b328aec78120f07.png": {
+      "sha256": "db1fb629ef0c41b0b2f77871b7df65244838538ace18a499a75c1d147bb736c4",
+      "bytes": 6663
     },
     "/games/bangbang/rez/zh_CN/icon/item/934b0c1e8767f74245191e5b3ded4010.png": {
       "sha256": "7b449dc91c8a318635d762e87859a80625315cab4ec87a3254fec42bc1dad813",
@@ -56428,6 +56564,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/9410dc1c365d1aa2f68fd5fc0c2510c5.png": {
       "sha256": "daf09d317181a0fc6b7379c487a2f0f680ad40a4665f83d4d2bb704fa5de7338",
       "bytes": 4581
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/94a6db403b9d51639a632a0ec56f3470.png": {
+      "sha256": "abd30b93ab3b91a2190fa10f46f91c62e37c4f88e2d54c6000e0523dcb074a8c",
+      "bytes": 14245
     },
     "/games/bangbang/rez/zh_CN/icon/item/94f3bf078d45e181c49ad880f607e3e4.png": {
       "sha256": "36e7814b90c81cdbb13e5c4684316ead404696146678512a6d046510ef673eb9",
@@ -56476,6 +56616,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/99385fc6c9301eb271d66fc6e0f8f7a4.png": {
       "sha256": "e5116dea1b96c5f0065c1e03e82b32834b0303c0e3c3015c6598d13c170fb2f4",
       "bytes": 5755
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/995022b1fe3a019237b56bb253bdfe62.png": {
+      "sha256": "5e5e4a4ef4e79ec2da76a4d4d2520b855bd80ac02573619e707b57c2556028d0",
+      "bytes": 5075
     },
     "/games/bangbang/rez/zh_CN/icon/item/99ad5c13b026e811884ae4e5087a048a.png": {
       "sha256": "bc645aae52b5b110c24abca9dbfe6362aad68790f574688559c50b69c794acd3",
@@ -56573,6 +56717,10 @@
       "sha256": "03b79d06779d5a2dbc95906a77fa9cc8f0f693b57509a79fef5b0d61b99233ca",
       "bytes": 6687
     },
+    "/games/bangbang/rez/zh_CN/icon/item/9f7e84606d2fd8ea4c9bfb5303db8f17.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
     "/games/bangbang/rez/zh_CN/icon/item/a0019fb022f036a162b7339aef776b0f.png": {
       "sha256": "26c52789137f9589d42fda6dcbad34d84c60568fba8c2fd0225e317ea22547d0",
       "bytes": 5452
@@ -56665,6 +56813,10 @@
       "sha256": "995d61e74740f328ed58d32a1fa4aef9d2d8029b09115a397389b60a53caa982",
       "bytes": 4655
     },
+    "/games/bangbang/rez/zh_CN/icon/item/a50d4862a22cc769853e2e82d8e11798.png": {
+      "sha256": "9d99937c8425319270f30a7f782c42d78a9e36e47fe86a12d0db40f9fc1b1b01",
+      "bytes": 18618
+    },
     "/games/bangbang/rez/zh_CN/icon/item/a5755983266e209f87750ddec359f35d.png": {
       "sha256": "1acb05739e8d12158846cdabc21eb19130c4edc114543b0e466a2c4cf3981cc4",
       "bytes": 3961
@@ -56712,6 +56864,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/a839a92fd08941ae0a97cded41329420.png": {
       "sha256": "ea8cac0b42f5a25dd468643f6e5deb3b8c4389d4dc207e2d531c304da578f9d0",
       "bytes": 5802
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/a840b93f4622d4f520ad5e2dcccb219f.png": {
+      "sha256": "b8044292e81a12b6d2acb316482947520ce8ab3edd166e70638f8c7f59e121b0",
+      "bytes": 5172
     },
     "/games/bangbang/rez/zh_CN/icon/item/a85b314ee49b11200b2e36ecfb6d1244.png": {
       "sha256": "80e96c0a99935c8e9a07752ea2be87d5687956846d18aac12507f56330aa0005",
@@ -56769,6 +56925,10 @@
       "sha256": "2e0c6314040c978d65a3cb16f1cc57297197231c3ef164e54d48607c6d736932",
       "bytes": 4276
     },
+    "/games/bangbang/rez/zh_CN/icon/item/ab3901c6e3427b4b0bae57732c02a514.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
     "/games/bangbang/rez/zh_CN/icon/item/ab6c37f3db5ff3a203bf2a8c7f46a912.png": {
       "sha256": "79abd6a79acdf2fe39ebcd001521831189c8199c80e146be0424bc7aec695f26",
       "bytes": 7194
@@ -56780,6 +56940,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/abc64e6755721a91dc362112b664a735.png": {
       "sha256": "cfc7741d35ab496f70b19903c929077ff770f8068d058d8e2fe852bd4804a501",
       "bytes": 6248
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/abd5f215fff1f66fa0747a5cf532763a.png": {
+      "sha256": "40e67992b365fee16927bb78a1bb837c24d282ddb3bdeea299a62a7611763271",
+      "bytes": 5128
     },
     "/games/bangbang/rez/zh_CN/icon/item/abdb1359583ffa85e66a232fcd7f197a.png": {
       "sha256": "5e47c4a7cf31f394b878cffff1037414a18f65b147dd5be6d2b5460e3ab36a28",
@@ -56901,6 +57065,10 @@
       "sha256": "b5bf6f5d36012f6221f6398b06f879f076798b7d47bae374823ed2b6c6ef571a",
       "bytes": 4118
     },
+    "/games/bangbang/rez/zh_CN/icon/item/b37aaf22797ed801df9265081bfe992d.png": {
+      "sha256": "98d3956e66a2eb7ff4cfead66f2a41b86b8667b732bd7c66c432f12c4c5848ca",
+      "bytes": 5262
+    },
     "/games/bangbang/rez/zh_CN/icon/item/b3a56aec77964692aa3078b870da2276.png": {
       "sha256": "1008163f2792f6dff24635ab3ef53ba46df4c713614b1f2fb15cc5b968c09fb8",
       "bytes": 6023
@@ -56945,6 +57113,10 @@
       "sha256": "8ca0deeced05cd231e231d4abd7576a93edb0dfb73e75ee95d1d7f1e9d27011d",
       "bytes": 5988
     },
+    "/games/bangbang/rez/zh_CN/icon/item/b63da9ccd99ebae90ab1fa72981efa11.png": {
+      "sha256": "59bd02c310777a641c4f264c82627f7ab2e43841d150360daca744c1358e98f3",
+      "bytes": 7143
+    },
     "/games/bangbang/rez/zh_CN/icon/item/b64dfcc14f579eecf8cf0e72372d9594.png": {
       "sha256": "aafbd2e9d9bdd168b0e51bcb0999109e2aae2c7772eed88143c7657c11cadb9c",
       "bytes": 5990
@@ -56972,6 +57144,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/b7d8a85d5efb7c5ecb104b31ea64f6ad.png": {
       "sha256": "0be8bba6aaffa642349008758cdb4bcc6ac59be06c6608167160a570b48f6126",
       "bytes": 5822
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/b7dbfc97c7d7624311b50996ee137c03.png": {
+      "sha256": "9ac12c31bf241d093182de7e0706e7052a03a51ec450574ccbab8e966b6abd83",
+      "bytes": 5315
     },
     "/games/bangbang/rez/zh_CN/icon/item/b7f94f5c71799a1602ad94fddea4b003.png": {
       "sha256": "86ad36eb5b129553213656242ac806439a96ee28eedaaa059fe0d64946f9c75d",
@@ -57060,6 +57236,14 @@
     "/games/bangbang/rez/zh_CN/icon/item/bb54c06452e495d6c5058823349692c7.png": {
       "sha256": "3c9084a09149574197d4d954ded608a6ff06d21ccf92f32b56084425a4dee5a6",
       "bytes": 4003
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/bb654428116ccd8e5c8edfac1d360ab2.png": {
+      "sha256": "d10fa5f808ca46548e9d2bd8c2b72cd283fbab7b7d79dc93dba0b07f86dce248",
+      "bytes": 18126
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/bbafc191aeebf4a8dbdab0266b987f73.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
     },
     "/games/bangbang/rez/zh_CN/icon/item/bbf99846cf6cf55eb2e077e3eacb0d85.png": {
       "sha256": "73632f3a55c528f47597268a47202e20968796a7ed393879af14ae1c471100eb",
@@ -57229,6 +57413,10 @@
       "sha256": "a2ae8e4f38e42aafec914a1bdaf49d47256a1f4a949cf097a6118350f61f4c6f",
       "bytes": 15182
     },
+    "/games/bangbang/rez/zh_CN/icon/item/c824d9ee027ab8f6c8bcfd84f9234e8c.png": {
+      "sha256": "ae42eadce1b8991d31b34b21055eeee01287665c3e65006e26b1245d8e69251a",
+      "bytes": 5869
+    },
     "/games/bangbang/rez/zh_CN/icon/item/c83f3824f1219e23b61901355ba0f63c.png": {
       "sha256": "ef5a2ca45dcc9f56abcf4a2ce944a6335a5dbf11a91e3a7e992504a350dcd674",
       "bytes": 5273
@@ -57272,6 +57460,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/c9ff53f063dc5ac33fe83c2aa3ad56ed.png": {
       "sha256": "c5961adf0f32dd914b3e87d35a50bf487731c35575852ea7d0f44e96cb9c04d8",
       "bytes": 3845
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/ca3aa6e0456492e9ecd8f0e355c1791a.png": {
+      "sha256": "9a1a1408d63139a7f7ee75e282aef903e659672059a5aec8a1d6ca4f7c67229c",
+      "bytes": 5072
     },
     "/games/bangbang/rez/zh_CN/icon/item/ca4dd21617607fb91b6c583e4dd5ebea.png": {
       "sha256": "717d94b0b148a52cc9e3f500737525024d1683e1aa24e1bef43116934d27298f",
@@ -57557,6 +57749,14 @@
       "sha256": "0f05a6aba1b9b2ed500f62299b114694b7a7c2eb1b1eee59870f7bc40befe884",
       "bytes": 4572
     },
+    "/games/bangbang/rez/zh_CN/icon/item/dabe920102698d255fcbb272f65b989b.png": {
+      "sha256": "e33a04e1abb8f5d67e4ef1b37fd6df683eb462969acf2f668da313de532a94ff",
+      "bytes": 5422
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/dad1358e0421289863a89cd330b7da39.png": {
+      "sha256": "b2bff426c9a25242215bf1fc14b0cfc002981d14755ee403f297b58abe99d6d4",
+      "bytes": 5761
+    },
     "/games/bangbang/rez/zh_CN/icon/item/dae9f99b0338a41ea05fed2a9f0f5ecc.png": {
       "sha256": "4e0c937cfd24a52af732715c83c815caae21093ce9af071d15281f1693250c17",
       "bytes": 4693
@@ -57564,6 +57764,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/daff797802288f0c94bc774895a57301.png": {
       "sha256": "4f1a9aad3b32de5ea603546928e6f76af22bad366281759ac39b0bff23f698a4",
       "bytes": 5366
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/db79593699611bbfc8d99c9afa5ed67e.png": {
+      "sha256": "1d5b8803f10ec060f746ec0c54c2f505c0b1a2e92c458a752461641c63249105",
+      "bytes": 21591
     },
     "/games/bangbang/rez/zh_CN/icon/item/db96adbbd183a23848f3c0ae7501f2fd.png": {
       "sha256": "afefa7ae5dcf74719214ec3136fd291744c7ee6f2ad48264b2632bb6653977e6",
@@ -57617,6 +57821,10 @@
       "sha256": "ad6affc0b321f09fcb5ee11c487ed62ad940a11aab44f390b4f981b90a19756a",
       "bytes": 6279
     },
+    "/games/bangbang/rez/zh_CN/icon/item/dfd8815edd2d15f701fe92339aa8d2cf.png": {
+      "sha256": "53b778b5c8cc081a3c381e739c43af021cf6b2837266529357f6f4a954f22cc2",
+      "bytes": 22422
+    },
     "/games/bangbang/rez/zh_CN/icon/item/diaochan_pf_lock06.png": {
       "sha256": "9b7ee39221cba0b0179a9c8bdb56946101f52e19b3e7e47e79b1e65c0760073d",
       "bytes": 5504
@@ -57653,6 +57861,10 @@
       "sha256": "05f5c69c6f49da1de87ccf67e96dea1d06ad6163eae63d6c034059469abd4bae",
       "bytes": 4270
     },
+    "/games/bangbang/rez/zh_CN/icon/item/e1c316cf004b3947a5e98d10d24ce59c.png": {
+      "sha256": "51f886d81d60e8f3b1da9790e5a51f5ebc0f7dde4b78217ae9d13fbfd70ddc70",
+      "bytes": 7990
+    },
     "/games/bangbang/rez/zh_CN/icon/item/e1f229955734f25fc4af8a9306016fcd.png": {
       "sha256": "eed0fda89b61761c2e8b5a87fbb8605817a53e53e2f320bf9a1b1206d477c278",
       "bytes": 6059
@@ -57680,6 +57892,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/e3868db69749f95aa0b34ad994e136f7.png": {
       "sha256": "c39d69a6125ed6e974830d1da50a062e52d2b154abb8fa7e8e4199cdd307bae0",
       "bytes": 5907
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/e3c2320fb0c25e25ebbf546de85de2f7.png": {
+      "sha256": "d783512f95dae8b1a7bbe3525be77099c1ee4124a602c50a3655793e3dc703d4",
+      "bytes": 5130
     },
     "/games/bangbang/rez/zh_CN/icon/item/e3d9e2152c2857ae143fe2cec2974c05.png": {
       "sha256": "2250089c23c936ff5a5c57c5eda5d53708f4152a183a82cde3f448733305eb74",
@@ -57777,9 +57993,17 @@
       "sha256": "3b747a720208763e2a85d2d4f3ad754a175301e9924ca8206ae3482cc150cc53",
       "bytes": 5496
     },
+    "/games/bangbang/rez/zh_CN/icon/item/ea6ac9b4c6d5cd6fc3947e19c1ef950b.png": {
+      "sha256": "2dd046398adffbda2000e663c92ff5ee225180d6116b4d0053eb86420215d7cf",
+      "bytes": 14358
+    },
     "/games/bangbang/rez/zh_CN/icon/item/eb6bc381fcdd6647b747a9fbd69ea4bf.png": {
       "sha256": "38ffd98363fc47fbc7953dbd6a7eaad6bf5fdb7c51aed347c81cc6fa6954c950",
       "bytes": 7322
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/eb724fecf5f03dff81c3fe75d056d8f8.png": {
+      "sha256": "4d7a30864490ba76f605e0d9d131ecf71b83c8279629b8f1ed54b0326a44da8e",
+      "bytes": 5002
     },
     "/games/bangbang/rez/zh_CN/icon/item/eb768cc3d4bea65397e7c7b3468a73bc.png": {
       "sha256": "73754cc0e9ff458a3b51b98faea8f7eac7f4b31fe63c507e39b1f16d179e1396",
@@ -57864,6 +58088,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/efa599256b32c15dc612524df3de3237.png": {
       "sha256": "09ff4ce82c09f8e97f5dc60785abe40de699ef66e1a1352acdb74990d89f8d08",
       "bytes": 5837
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/efe826a30d4aa5db1a900beb7a9fe2e8.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
     },
     "/games/bangbang/rez/zh_CN/icon/item/elingqishi_pf01.png": {
       "sha256": "cabe78c658388b16ab478573645d8136aa25bfd14b1a38a856c8a2f6d54ef9a3",
@@ -58049,6 +58277,10 @@
       "sha256": "001b0f81444687e97654352ed6311b61c6d7709283e563efb2c5929c50bbf87c",
       "bytes": 3623
     },
+    "/games/bangbang/rez/zh_CN/icon/item/fae7aedd44fb18f8416c03004fb2207d.png": {
+      "sha256": "03a478fd24208939e7cb11321429e29fbfe64cf961ecb9ba84f072245977e7c6",
+      "bytes": 6053
+    },
     "/games/bangbang/rez/zh_CN/icon/item/fb46a804a0d58f1d5c80d881b5179d23.png": {
       "sha256": "4d3a155fe97c760d3f88d66f1188ad28771931584fd3410b415e074bca95b1a3",
       "bytes": 3949
@@ -58097,6 +58329,10 @@
       "sha256": "d5958c23e468f9f8f159871502821bf92c98f1c841a28f2a64d903df49514146",
       "bytes": 27056
     },
+    "/games/bangbang/rez/zh_CN/icon/item/fd709806e9faf558ce46bcc1021664e2.png": {
+      "sha256": "b9b5adb246a7b6fec1b53182c8bd9176dfb0891232ea869bd4ebdc22255dfc8d",
+      "bytes": 5467
+    },
     "/games/bangbang/rez/zh_CN/icon/item/fd79b3f3e76424c43a0daff29dc5557b.png": {
       "sha256": "d6869af74090199014a807812e45e7d2a20fc3406d770447a2092a3712808f5b",
       "bytes": 5110
@@ -58141,6 +58377,10 @@
       "sha256": "7ae54c52670506a354ef1c4fe2d1ac97d7d19d2ce0d7c3790d8c919baad43cc0",
       "bytes": 5537
     },
+    "/games/bangbang/rez/zh_CN/icon/item/ff4ae810608e8990248d13d31d9eae2e.png": {
+      "sha256": "bfa4bf1ae53414ffc5fa0154ebb312eef0f312c57df2751b4824b6a5c708b922",
+      "bytes": 5394
+    },
     "/games/bangbang/rez/zh_CN/icon/item/ff6848fe867a39bdb7cd38bde024d8fd.png": {
       "sha256": "e9547153b72c6ee1f673d375fdf4417ee3f22e99c90af3dc0c563037afe7231b",
       "bytes": 5813
@@ -58148,6 +58388,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/ffaf8b19e622349def32d38c127be240.png": {
       "sha256": "92142570bde6bd0abb0f5a8cf793b53cda86f192308bde5fdaca798d840d8b6e",
       "bytes": 5918
+    },
+    "/games/bangbang/rez/zh_CN/icon/item/ffc22fd8d8f2922e6e6938ae0d351bb4.png": {
+      "sha256": "d8c1c2f0b8644c07d6da079d24fc68257275f4f7b7e044cae7a6c9b6bea4ab30",
+      "bytes": 4578
     },
     "/games/bangbang/rez/zh_CN/icon/item/ffd770419e425ef6254fdaf47dbe93e8.png": {
       "sha256": "34cc7c02dc4411d8a1713c3368ed0e376c63722581f3ea49d438017cb06e5df5",
@@ -59057,6 +59301,10 @@
       "sha256": "c79f3a61b3577e9370e6b8e570d26f9d571c9a6a0a90280b7330720ebed2fa6a",
       "bytes": 3284
     },
+    "/games/bangbang/rez/zh_CN/icon/skills/0fdc79e10320093b3436678e9d182921.jpg": {
+      "sha256": "732776b52d7a92f4d5a319dfb636f4b31ddd23ce6f235bc36be2abceb454cd8d",
+      "bytes": 3755
+    },
     "/games/bangbang/rez/zh_CN/icon/skills/1040e25d55b2c07355286a9b9a648eee.jpg": {
       "sha256": "a65e15a24e175bad244277509941b40c6bb5dbb36ead584fe52c15e581daece2",
       "bytes": 3014
@@ -59197,6 +59445,14 @@
       "sha256": "99ef22ff376b37f54921df92bfd9058548f395afaa14aa14c8fc4de6a2ed2cb7",
       "bytes": 1695
     },
+    "/games/bangbang/rez/zh_CN/icon/skills/1bb60db0585d998031d1c72fe1729f14.jpg": {
+      "sha256": "a53c72c7a1d7b1e8aedd9439603a0ac3540a2972ca53af0346caa859f2356244",
+      "bytes": 2335
+    },
+    "/games/bangbang/rez/zh_CN/icon/skills/1bd341183639981923b0c869c6c4852d.jpg": {
+      "sha256": "a961fdb6411566849a8ba674602bc2032bb5c233a0049cd00c183657a6d46e57",
+      "bytes": 2811
+    },
     "/games/bangbang/rez/zh_CN/icon/skills/1c590c0dde6ef9404623bac8bf6bb40f.jpg": {
       "sha256": "e39cb7218d2e5d995bc2c505996db6295f8d267384fac5343267067c99c1f88c",
       "bytes": 2887
@@ -59261,6 +59517,10 @@
       "sha256": "7cda6c6682d9e23e3d7bdf4fddda8856b8eefeb295aee5a4175fcca27fe6c723",
       "bytes": 17100
     },
+    "/games/bangbang/rez/zh_CN/icon/skills/22b336d4ee18d39928f2cc06adb87b80.jpg": {
+      "sha256": "22cefe30cac170818626f593a1ae14644492de1a1839ae583e02c6328db8d147",
+      "bytes": 3145
+    },
     "/games/bangbang/rez/zh_CN/icon/skills/22d919c5a090c1ca8103656244a39876.jpg": {
       "sha256": "d9573f8dbd1a259ade5d48c1112661f0a66314fd6e3aceba29665f3bc452228b",
       "bytes": 2907
@@ -59272,6 +59532,10 @@
     "/games/bangbang/rez/zh_CN/icon/skills/239910e75caaf51372df0016e2fe4d98.jpg": {
       "sha256": "9e2b65a759289e49b0867bcb2cc46cbe673de9659a6d1a9b9c03e8ce8b5d6f17",
       "bytes": 3420
+    },
+    "/games/bangbang/rez/zh_CN/icon/skills/23d98301c9c19e4c652f1557b2568318.jpg": {
+      "sha256": "15a3f45bae6e6fe5c5008fd45f7a353804276ec66d4d8e3ede674d7099fc8a88",
+      "bytes": 3410
     },
     "/games/bangbang/rez/zh_CN/icon/skills/23f4fcdce1cdec9dbef27cc6ded053d2.jpg": {
       "sha256": "a5dee02cded5be589c775ef6f877d2002b363c41069a4a038e45c559cdb2abd6",
@@ -59528,6 +59792,10 @@
     "/games/bangbang/rez/zh_CN/icon/skills/43c5b05fe2db7fc155f9f5bb9ee0c768.jpg": {
       "sha256": "263289533740a389fc5fb8f7bbce893b3670f14d11e858141ddb0f179744ef08",
       "bytes": 5657
+    },
+    "/games/bangbang/rez/zh_CN/icon/skills/44719e0125fe14a219076a440a3ad227.jpg": {
+      "sha256": "3cf9481a1f6df57c41c6f19cfa62bb242ac7cbab25e9b2157d202a413379b0a2",
+      "bytes": 2985
     },
     "/games/bangbang/rez/zh_CN/icon/skills/4562e602da238750214d0719eb521571.jpg": {
       "sha256": "b4e8dd8b748c5eec42667783a96a24fea6b51d89c971d4beca42f2c69bc00b6c",
@@ -59813,6 +60081,10 @@
       "sha256": "4f61e52775521642c2e06e7a2a9004fafbb7ababbf5fec872f007bb1c09c61d5",
       "bytes": 3058
     },
+    "/games/bangbang/rez/zh_CN/icon/skills/667ad1c44441b17caa3ca0e72681a76d.jpg": {
+      "sha256": "9e2b65a759289e49b0867bcb2cc46cbe673de9659a6d1a9b9c03e8ce8b5d6f17",
+      "bytes": 3420
+    },
     "/games/bangbang/rez/zh_CN/icon/skills/671fe63dfe782e3c6d9ed0bb45a7ae23.jpg": {
       "sha256": "a8314ef19ef5e32db6537046bd90d2ac6b18bc72c47f43ccc1cc3e06126b3eff",
       "bytes": 2701
@@ -59945,6 +60217,10 @@
       "sha256": "eb8e4b07479b11d942a1bc3fef4ea30e3eb6834759a7bb015a7645c97a578844",
       "bytes": 4621
     },
+    "/games/bangbang/rez/zh_CN/icon/skills/71fa1c57f5575fa78707af6908d73e01.jpg": {
+      "sha256": "eeb5147398829d2db198f3bad01c0e4150bccbaeefcf98f14056b7522bd736fc",
+      "bytes": 2466
+    },
     "/games/bangbang/rez/zh_CN/icon/skills/7290e9f5ed0ffc10dde5d57ccfb1d3fb.jpg": {
       "sha256": "170855339564c49d114e050abbfc3f4c673073564bce3cefb1f3dab5899a599e",
       "bytes": 2547
@@ -59984,6 +60260,10 @@
     "/games/bangbang/rez/zh_CN/icon/skills/756019a994841a25b6083ff11678c50e.jpg": {
       "sha256": "8d2389a38be6030c2412c0ce446b39fc8d3be4bd35ee26a2ecea0a504095e196",
       "bytes": 14667
+    },
+    "/games/bangbang/rez/zh_CN/icon/skills/75c03f9cbccb11decee49d44d559bf80.jpg": {
+      "sha256": "a30fbb95e0aed620f5ac708bc4944ccb40a503091f6c3b2e69fb8a9a277996cd",
+      "bytes": 2359
     },
     "/games/bangbang/rez/zh_CN/icon/skills/76535ec716121ec22604ddfe82f0875a.png": {
       "sha256": "751b43bfbee9b199b498d58c2023f54ab360498b647437ed03e340be23ba1b49",
@@ -60112,6 +60392,10 @@
     "/games/bangbang/rez/zh_CN/icon/skills/8251d35c212531a7856f00628c094275.png": {
       "sha256": "66d8e0faf5b2a567f8b1f9fcb004912ecb9f80f75b270fa87981645a68abb3b3",
       "bytes": 6506
+    },
+    "/games/bangbang/rez/zh_CN/icon/skills/826d53b1c227bf0f8670555eeb908fb9.jpg": {
+      "sha256": "a823877b76e90ed7f6dd797f14990ea69f4caf14a54a4c8b6a44f2d01a0717c7",
+      "bytes": 3612
     },
     "/games/bangbang/rez/zh_CN/icon/skills/8362044e056deef932fbdeeff6b096c0.jpg": {
       "sha256": "437551f9db70f93ea8ddc6cbcb0682b63bc0dc5cc8c4787b033abf3f2347ecaf",
@@ -60813,6 +61097,10 @@
       "sha256": "166f0801aa96dc3c24320b09205b1b8081d71d0a5a7a3d039a33d34f6791f4ae",
       "bytes": 3268
     },
+    "/games/bangbang/rez/zh_CN/icon/skills/c8e352c31f094309edd1548535cd08cf.jpg": {
+      "sha256": "95d5d9bc5d9dcd617cac5b6b7989431846043037a95ce31d700b358353f2e1d6",
+      "bytes": 4280
+    },
     "/games/bangbang/rez/zh_CN/icon/skills/c91fc51a90f62379066accaeace7cc8c.jpg": {
       "sha256": "e7daf697e2cfe75421b802af3d545e1c3388f56055adcce378fd28183596c7d8",
       "bytes": 3562
@@ -61005,6 +61293,10 @@
       "sha256": "7f368333d1223ebdc437c4063e98d16bd6c7e996d3ffc6178fd404bdbc030842",
       "bytes": 3848
     },
+    "/games/bangbang/rez/zh_CN/icon/skills/d8bd359053440d704b7e2e57aa3e118b.jpg": {
+      "sha256": "b8a62f48fae5f4ed9246cce69fd89a0eeb43fe579780cc67bf122df95a1b0653",
+      "bytes": 2629
+    },
     "/games/bangbang/rez/zh_CN/icon/skills/d8fdc5a950d2561ce66089a8af059557.jpg": {
       "sha256": "cb3894fac88dfb8484c844856a1ae3d2b17e57f07265364cb42feb06547e9a6f",
       "bytes": 3259
@@ -61012,6 +61304,14 @@
     "/games/bangbang/rez/zh_CN/icon/skills/d9736886859d07d12244d7182787af45.jpg": {
       "sha256": "edbc28eb13a7190c82b1322a8df2e891d5e4bc17504e89465a96a3ad1511de4a",
       "bytes": 4534
+    },
+    "/games/bangbang/rez/zh_CN/icon/skills/d994ec2d570acb4362702b7e9aee70ac.jpg": {
+      "sha256": "b7a10383bc38385887df121b79b3683046a76ffa781dc9ac0ebf03ef9b45eea9",
+      "bytes": 3639
+    },
+    "/games/bangbang/rez/zh_CN/icon/skills/d9b08c82ea41a7c4f899e3e00ccbe3a6.jpg": {
+      "sha256": "ff3d79c5fb68c9733a00527d6ea4e034f62c5fef0819925b53d6a1d5fd5acade",
+      "bytes": 3828
     },
     "/games/bangbang/rez/zh_CN/icon/skills/da546d5e200dba62aa790ef1a41a133b.jpg": {
       "sha256": "0db8cdd8a4dbfbf2e16a0132c8162438b94e4868ab6eb6fc7e15815c92c185cd",
@@ -61253,6 +61553,10 @@
       "sha256": "7eac8a3edeb45657bc8f12eda75d4b04dded1028509b33a2f6e344842b7deffb",
       "bytes": 3244
     },
+    "/games/bangbang/rez/zh_CN/icon/skills/eea160c1ceb45aba1ce96207a5c6cf73.jpg": {
+      "sha256": "eeac3e52a9f24a98752d1cb4bcef7c41fa85e7d57812c2b58438b7f5c1d3e16a",
+      "bytes": 3463
+    },
     "/games/bangbang/rez/zh_CN/icon/skills/ef218eae273ee3a8477e2f640c86b0db.jpg": {
       "sha256": "80cba42cd4249a746414ac05e3381bfa34bdef7fd85b1bda36f8e41e03f23242",
       "bytes": 2499
@@ -61261,9 +61565,17 @@
       "sha256": "efdfbf495e849ee03a632c498c314fe359f4d9e5f1febb3337cde43fe01671e4",
       "bytes": 2384
     },
+    "/games/bangbang/rez/zh_CN/icon/skills/efff768b312e81ddcf67786e0e4d9006.jpg": {
+      "sha256": "dd99054125f926db81b3ee1c02c1b587efe4143315516efaf9f5f2ffea71aa4a",
+      "bytes": 2482
+    },
     "/games/bangbang/rez/zh_CN/icon/skills/f0112dff28a71a9bfc76aa274a9817fa.jpg": {
       "sha256": "e716788834809cf4484bfface2f960927d7a080e0616a65d6c54c6273d6ce6b2",
       "bytes": 2533
+    },
+    "/games/bangbang/rez/zh_CN/icon/skills/f06d5b70f2292255fc14ee4d179bac1e.jpg": {
+      "sha256": "cd2dd83c756bbe5518c7f552eda1f487c99a37054ba1bc93c1da82362cc238fe",
+      "bytes": 2735
     },
     "/games/bangbang/rez/zh_CN/icon/skills/f0913733f21240575de2fd6f6bff3545.jpg": {
       "sha256": "769a4fccd916d6c1dc3b555a9089c2f4b4d82a56ea70e7bbc3514c5dcaff16f8",
@@ -61352,6 +61664,10 @@
     "/games/bangbang/rez/zh_CN/icon/skills/f9b55985994b08ec89872c5df66f1cef.jpg": {
       "sha256": "19ae2fc8599aba5e98b0753210246b982362d9aa6de929f32cfe086a4276c6de",
       "bytes": 2887
+    },
+    "/games/bangbang/rez/zh_CN/icon/skills/fabe165d764a76b9782158b4a65b0314.jpg": {
+      "sha256": "94f7a9196955122fb2fa30550155b5a84bed639004d306ce73eae45cd78b8009",
+      "bytes": 3500
     },
     "/games/bangbang/rez/zh_CN/icon/skills/fad373647610312415f0d5f28fd41c93.jpg": {
       "sha256": "5cb872026b0046eeac0ce9cc8eb512cbbb81078b2c26c37a32ced9aa204aa90b",
@@ -62329,6 +62645,10 @@
       "sha256": "d71c7d476940c4f19b709a6a40bd39eabb84ba291224d1e5b62c18e40bf79dba",
       "bytes": 169553
     },
+    "/games/bangbang/rez/zh_CN/individual/big/9f3c1b43306701c96253a1ef20562934.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
     "/games/bangbang/rez/zh_CN/individual/big/a02ed9bb3e4e5a4115375c8cd857aafa.png": {
       "sha256": "c9f6f1a0cdb62748fe1a329a2cc25baefa5028ed35e317696bdb95b4ed1dc56a",
       "bytes": 132775
@@ -62760,6 +63080,10 @@
     "/games/bangbang/rez/zh_CN/map/0b356b048cbbf937464133542346bb72.jpg": {
       "sha256": "561d9506d66bdf29e8a74d2d555f5e28c9f4c8c891b836c8086e0d8cf9c20fb2",
       "bytes": 159499
+    },
+    "/games/bangbang/rez/zh_CN/map/0b5a4fabf30e7d6672d55fc4d615c37d.png": {
+      "sha256": "069e1b429a3b8fee9a0c2561cf1bfa437d694232effd197edd4534c50b5255ed",
+      "bytes": 2101383
     },
     "/games/bangbang/rez/zh_CN/map/0bf9072aaeac86a3c568aea84adac090.jpg": {
       "sha256": "7070a20c20482d322fd98642138079586a141859e3691a1463abc336ad4f9c84",
@@ -65384,6 +65708,14 @@
     "/games/bangbang/rez/zh_CN/map/da94ff1da6b3a90bd326e1c7b7e57953.jpg": {
       "sha256": "e5dcb90cd7d403b245126adeb119da80860fe9ba63359a58aacf4601962a0984",
       "bytes": 9203
+    },
+    "/games/bangbang/rez/zh_CN/map/data170_mechanics_r201_20260911.map": {
+      "sha256": "ea188ad52d27d59dbc461d48ecc9411e85922a41449fe86f98a2a877766f922a",
+      "bytes": 49696
+    },
+    "/games/bangbang/rez/zh_CN/map/data1_npc_r180.map": {
+      "sha256": "3b3f28023e8a6c0d5ab3848915b49e2a1b606608772a5ce746b1954eb3c63325",
+      "bytes": 24826
     },
     "/games/bangbang/rez/zh_CN/map/data70.map": {
       "sha256": "f68d6007ac5b67b1cd3c4260f22d53845f4b988674110bcb36af5cbdd4e04d6a",
@@ -69821,6 +70153,10 @@
       "sha256": "3c6ac0063f42caf33abbaed62c33634ed13f559c0a6171abe51971e847c25446",
       "bytes": 35940
     },
+    "/games/bangbang/rez/zh_CN/tank/body/6b08aa1c0cc1f47a7a85a06519e89465.png": {
+      "sha256": "1cb9f27dd0959c639c049e0686d5e5a1b4ce8a7f8a1fc0121de3d6c11933d40c",
+      "bytes": 1131394
+    },
     "/games/bangbang/rez/zh_CN/tank/body/6b586296d25f1707d268532fd2e91c2f.png": {
       "sha256": "2b8857b505b9960c6715ee33e7aab8c560079f9618b5f07f75c9936d4dabfe5b",
       "bytes": 242836
@@ -70009,6 +70345,10 @@
       "sha256": "3f49b3f777505bfd39df8e7f8be4c3462bc46d5768d6447a7a022af21510d836",
       "bytes": 294895
     },
+    "/games/bangbang/rez/zh_CN/tank/body/862189aa0d0002c959fd400943012d48.png": {
+      "sha256": "6a481d16ba25e599078f304ca0c4bf699d16e12b59404b1f96d43a9543e3c4a2",
+      "bytes": 200165
+    },
     "/games/bangbang/rez/zh_CN/tank/body/864a1e31a52419be54abac566d5d5071.png": {
       "sha256": "3d8deae806aeb3382ceaf4a1e9c94cfd15da3398fe10b689f88d9aa0eb29f473",
       "bytes": 233109
@@ -70049,6 +70389,10 @@
       "sha256": "115fc581a833b07a8b4412378fab38c5e923edf9155cbd8afdb7b07339b5b359",
       "bytes": 47311
     },
+    "/games/bangbang/rez/zh_CN/tank/body/8cb37c89d8dcf9cf9c6a106d7aa51d68.png": {
+      "sha256": "e646c3bab5510b24ef13a982468e50dfc0d5099e19070aaf045d2a299c2e0ed0",
+      "bytes": 14516
+    },
     "/games/bangbang/rez/zh_CN/tank/body/8df998a568fe0e73f04b4b54e9975c22.png": {
       "sha256": "a483df305e8626074a2f9feafbcbdc207dcd3dea1b9710aadf6dad7d987b0d65",
       "bytes": 44581
@@ -70056,6 +70400,10 @@
     "/games/bangbang/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png": {
       "sha256": "2fafa7e55c50e66f0fda3099e18013b411833f84408c1cd3368567b17faefb88",
       "bytes": 141959
+    },
+    "/games/bangbang/rez/zh_CN/tank/body/90a154413884c9ef8cf3201c262c2523.png": {
+      "sha256": "e777c457d6e54b647707b664052f1bbe8e130387494b50ad015d4bb110f3833f",
+      "bytes": 200507
     },
     "/games/bangbang/rez/zh_CN/tank/body/90c1629835f7982f4d5eaa1039127f0c.png": {
       "sha256": "bc0376010985bb1f674d926d2a410ac652f7a08d943fa782641e0ee61b151470",
@@ -70897,6 +71245,10 @@
       "sha256": "eb5145e15a97c86c414830bf503a348179e9d0a90c18a62ae8b35e6ee819862f",
       "bytes": 245730
     },
+    "/games/bangbang/rez/zh_CN/tank/bullet/014bedab99c4e89b548d3a88f8a9d031.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
     "/games/bangbang/rez/zh_CN/tank/bullet/017551da78987f7417760aad97e31359.png": {
       "sha256": "1744733227379ab11bc46eb53db1cb9717f1dd2f947c13555a687859f42c46fe",
       "bytes": 21112
@@ -71445,6 +71797,10 @@
       "sha256": "8f947504bbc8c868b704be51a50f8ae4a6877cc25d598e160f6b2f1b3347f57a",
       "bytes": 5770
     },
+    "/games/bangbang/rez/zh_CN/tank/bullet/526d40d28b96acacb7708acc8be691ea.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
     "/games/bangbang/rez/zh_CN/tank/bullet/52cd4074e671d8562aeb8e9ee90a0b69.png": {
       "sha256": "ef11bb580ac0cb426cd155e837af7fdd02e202f6c29ee12782833fd7d0d8c957",
       "bytes": 2704
@@ -71977,6 +72333,10 @@
       "sha256": "7d92f27c45847149b653f15ebc3f16dc1b93be523615a07ab9310be5082739b3",
       "bytes": 23282
     },
+    "/games/bangbang/rez/zh_CN/tank/bullet/9e952e1435b37c399c0be5caac9fe878.png": {
+      "sha256": "0a07333c2c8ca88ca246693f4722f67d0167e442a9b1216d80c008699ec75502",
+      "bytes": 1432
+    },
     "/games/bangbang/rez/zh_CN/tank/bullet/9ecae121f0d0a2467a2cd8fe67d145b2.png": {
       "sha256": "abfe140a9fe347a8a4f6143fb07118305e69bea5898f13cbce9e14a091159640",
       "bytes": 4560
@@ -72004,6 +72364,10 @@
     "/games/bangbang/rez/zh_CN/tank/bullet/a1f1f42151dfa149c673f0c5b90bc73a.png": {
       "sha256": "c7c6d91c7b44837e2694077d4f19d6903fb1c90ca69cf6e95f7a52c782d50900",
       "bytes": 34724
+    },
+    "/games/bangbang/rez/zh_CN/tank/bullet/a21bd142ffbd8c82c1cca5f51c96f8eb.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
     },
     "/games/bangbang/rez/zh_CN/tank/bullet/a241bb0607ab024770ef55729570bf86.png": {
       "sha256": "2c7c7097f7d3dceff93a3ae4d4922e8adc9abf2225a80157288caec1283bfa46",
@@ -72064,6 +72428,10 @@
     "/games/bangbang/rez/zh_CN/tank/bullet/ab9d1fac47db47f84afea8aea4c4c030.png": {
       "sha256": "0a07333c2c8ca88ca246693f4722f67d0167e442a9b1216d80c008699ec75502",
       "bytes": 1432
+    },
+    "/games/bangbang/rez/zh_CN/tank/bullet/aba83c39d10afcc707037521e6bbabc8.png": {
+      "sha256": "580a258725369bc232ffa20c0233301cb6e96ed9d1d88b24e8246c6bff8799d9",
+      "bytes": 61066
     },
     "/games/bangbang/rez/zh_CN/tank/bullet/abd45187b39ccba7a99febe0a66afefc.png": {
       "sha256": "03475daf0a9b17c061958d68a83456a8b1c6b6fc8b0c499beaac5570810b535c",
@@ -72397,6 +72765,10 @@
       "sha256": "7cb76017f822289d13d9315ba3a41b0e8873d0e7d52c9fa6573223d5bfef8cd8",
       "bytes": 21420
     },
+    "/games/bangbang/rez/zh_CN/tank/bullet/d2ecdcaf367fb21389a11c39fc6df1d1.png": {
+      "sha256": "39e88f8ecd2fb895261e7ee51a6abc8d9c3818d7b8d573ae2c9155993f38cbfc",
+      "bytes": 15524
+    },
     "/games/bangbang/rez/zh_CN/tank/bullet/d2fb36503c74b87bc21d680e6a9759e2.png": {
       "sha256": "b1bc6bedc89401ab19d36c6a5d668701b9a9e6a676420879a9dedd8127456fa9",
       "bytes": 22152
@@ -72460,6 +72832,10 @@
     "/games/bangbang/rez/zh_CN/tank/bullet/da30713e8f59fc8b141065d5bafe7722.png": {
       "sha256": "fa8deb3ed621b8bff13ae3b6162fa9dd376a784bfabb2933a0d89e52bcba50f8",
       "bytes": 1273
+    },
+    "/games/bangbang/rez/zh_CN/tank/bullet/da764520bae8c8d65e2b4b1e83ebfdcc.png": {
+      "sha256": "7c7656055524e5eba2b89bc91bb7ffe6a937813d8249317e37a9b15ac0b93a4a",
+      "bytes": 29694
     },
     "/games/bangbang/rez/zh_CN/tank/bullet/dad18c63a1edf6ba3cf63aa862520856.png": {
       "sha256": "d553fcda39298a4cdfdab2099b52d57da88b12ca030bcb020ce4db70c4a08295",
@@ -72689,6 +73065,10 @@
       "sha256": "626675a4c3bae87c3b61839c4bf2ee6bbb13a0c0128d96d353a21e8b86cd7ef3",
       "bytes": 11014
     },
+    "/games/bangbang/rez/zh_CN/tank/bullet/f906b984eb2cb9d1b8a8b8d63dd360fd.png": {
+      "sha256": "2ffe23a0525e6f68d5fe9c3a49d2903604b551c1f30c9d7dae57b1f34f743894",
+      "bytes": 55917
+    },
     "/games/bangbang/rez/zh_CN/tank/bullet/fb26f47fe9e5a4e189a060b81e663f73.png": {
       "sha256": "b36da38f2c3fe2362b43cb9babd50ae02d31f1e0ae3747571cb21d38d73a928b",
       "bytes": 68268
@@ -72909,6 +73289,10 @@
       "sha256": "bd85a5555e7ae4eb23e683c92cd2c24a9555f442ae5ccc9a7b40bc656fed6c25",
       "bytes": 356696
     },
+    "/games/bangbang/rez/zh_CN/tank/cannon/14a5722ccc7cfd177704b7c59f9f1f79.png": {
+      "sha256": "6ed6e67664d8f5b167dfa2cc672b9dbd4d879330e22a1e4bea2f307b195ef773",
+      "bytes": 7178
+    },
     "/games/bangbang/rez/zh_CN/tank/cannon/16390a5d25ff98d6b8eddf76ddbb144c.png": {
       "sha256": "9aaca76b1535c3e513840d073988c230a20f38afd6b985eb7242c6b72349ec16",
       "bytes": 2428
@@ -73060,6 +73444,10 @@
     "/games/bangbang/rez/zh_CN/tank/cannon/2c021e88945cc650f7f8fc583b97ebd7.png": {
       "sha256": "894bc094c25eb5b44d70f1dd792aecf266e3c89b716dc3132dfbd65296c31f16",
       "bytes": 4314
+    },
+    "/games/bangbang/rez/zh_CN/tank/cannon/2c31868ed6886a2413e8e4705d1ed00e.png": {
+      "sha256": "106cc3efb857744fee81d0d67754e703b880cb3dc9ff8115c8c32ea4b8389648",
+      "bytes": 2968
     },
     "/games/bangbang/rez/zh_CN/tank/cannon/2cd4cacf8270b033869695bb8b78d557.png": {
       "sha256": "13caca0d5d3bf8bf3351e9773f989eec74d972ba7c3315776efe724f2255e523",
@@ -73769,6 +74157,10 @@
       "sha256": "a219920cfb297ed080a003bc8a633c486ab4cccf076af6e9eb3e4b93c5cd742f",
       "bytes": 7032
     },
+    "/games/bangbang/rez/zh_CN/tank/cannon/bc7d83604302ce9b3951aa6df76754bb.png": {
+      "sha256": "c8854b6d5e896c997122db3518e064d3c79a0cade0300756a91f3dfa894744fe",
+      "bytes": 4193
+    },
     "/games/bangbang/rez/zh_CN/tank/cannon/bde2597286d9300cfad74acb5fba3901.png": {
       "sha256": "0f89f1ac22bebad0ac5ecdc00856bcf4d438195155ee8fdc41d9ed54b63c6f48",
       "bytes": 15218
@@ -73848,6 +74240,10 @@
     "/games/bangbang/rez/zh_CN/tank/cannon/cb73a5541273f3cb959d1cfbbc10ef3e.png": {
       "sha256": "dfaedd0a590e09222f831a11afdec19d0f5a25eab45eb4b4b1c06980dfd6e4dd",
       "bytes": 15065
+    },
+    "/games/bangbang/rez/zh_CN/tank/cannon/cc3dea0f7b3f775c433ce3811979cc2f.png": {
+      "sha256": "958c5d019ec5b9edcd95b70a9c8318eb47db24eac9ed4fee309cbeb21f9ba89c",
+      "bytes": 25556
     },
     "/games/bangbang/rez/zh_CN/tank/cannon/cf3470cd210e47604a071643ccac71eb.png": {
       "sha256": "6beb01a9fc36576e848fd5d20ebcc687eaf53c1e9c80b973d54d1f364842ac79",
@@ -75102,7 +75498,7 @@
       "bytes": 86789
     }
   },
-  "version": "v47",
+  "version": "v48",
   "essential": [
     "/games/bangbang/html5/cache-manifest.json",
     "/games/bangbang/html5/index.html",
@@ -75405,7 +75801,6 @@
     "/games/bangbang/html5/maya_visibility.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/motion_policy.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/net.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
-    "/games/bangbang/html5/pixi_surface.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/protocol.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/protocol_m3.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/protocol_m4.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
@@ -82550,8 +82945,6 @@
     "/games/bangbang/html5/motion_policy.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/net.js",
     "/games/bangbang/html5/net.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
-    "/games/bangbang/html5/pixi_surface.js",
-    "/games/bangbang/html5/pixi_surface.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/protocol.js",
     "/games/bangbang/html5/protocol.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/protocol_m3.js",
@@ -82752,8 +83145,6 @@
     "/games/bangbang/html5/static-server/perf/measure.cjs",
     "/games/bangbang/html5/static-server/perf/migrate-e2e.cjs",
     "/games/bangbang/html5/static-server/perf/motion-regression.cjs",
-    "/games/bangbang/html5/static-server/perf/renderer-bench.cjs",
-    "/games/bangbang/html5/static-server/perf/renderer-parity.cjs",
     "/games/bangbang/html5/static-server/perf/review-regression.cjs",
     "/games/bangbang/html5/static-server/perf/serve.cjs",
     "/games/bangbang/html5/static-server/perf/smoke.cjs",
@@ -82771,8 +83162,6 @@
     "/games/bangbang/html5/tank_catalog.json",
     "/games/bangbang/html5/team_hud_state.js",
     "/games/bangbang/html5/team_hud_state.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
-    "/games/bangbang/html5/vendor/pixi/LICENSE",
-    "/games/bangbang/html5/vendor/pixi/pixi.mjs",
     "/games/bangbang/html5/vendor_m82/ruffle-0.7.1/172de42e6619eac8f371.wasm",
     "/games/bangbang/html5/vendor_m82/ruffle-0.7.1/878d548199cddef07035.wasm",
     "/games/bangbang/html5/vendor_m82/ruffle-0.7.1/LICENSE_APACHE",
@@ -82817,6 +83206,7 @@
     "/games/bangbang/rez/zh_CN/II/common/4671ffeddc07b021e2e286fc51ac8701.png",
     "/games/bangbang/rez/zh_CN/II/common/4cb579180a869a34807959f81522cc72.png",
     "/games/bangbang/rez/zh_CN/II/common/6672e87709fab8219e13625ccad4c59d.png",
+    "/games/bangbang/rez/zh_CN/II/common/8670a379216af02290738dfada8e0121.png",
     "/games/bangbang/rez/zh_CN/II/common/8884feb066217d785ad570856c5f9fb8.png",
     "/games/bangbang/rez/zh_CN/II/common/8c9cb949b04bd74e24eafbac1acd664c.png",
     "/games/bangbang/rez/zh_CN/II/common/90af5f367a48a11344d787487e720dd2.png",
@@ -83257,6 +83647,7 @@
     "/games/bangbang/rez/zh_CN/avatar/1160066e7130b949e15c8be5c767f2cc.png",
     "/games/bangbang/rez/zh_CN/avatar/11ab52003d6ee4c8969664b453a205da.png",
     "/games/bangbang/rez/zh_CN/avatar/11b1dad4fb46617affce6a6946351aa4.png",
+    "/games/bangbang/rez/zh_CN/avatar/12ba98513fc20c7ed89d2314522cd649.png",
     "/games/bangbang/rez/zh_CN/avatar/12e902a62f226ad5c4063ad618bddfee.png",
     "/games/bangbang/rez/zh_CN/avatar/1371b3004e447380797f371a8a72dd6a.png",
     "/games/bangbang/rez/zh_CN/avatar/15a82e027bf86f8b65f5aef8b4b970d7.png",
@@ -84467,6 +84858,7 @@
     "/games/bangbang/rez/zh_CN/avatar/head/b7ecb6aa57de7b4c2a42d35050091748.png",
     "/games/bangbang/rez/zh_CN/avatar/head/b874aa6ab981ddeddf63c05057ef37e8.png",
     "/games/bangbang/rez/zh_CN/avatar/head/b98b5a6009aa0479c06a0e10c71d8672.png",
+    "/games/bangbang/rez/zh_CN/avatar/head/ba2dcf6b51c2cd4f8d1c31b5ee266bdd.png",
     "/games/bangbang/rez/zh_CN/avatar/head/bcf34613ce983fb131fa86a40af0c2f8.png",
     "/games/bangbang/rez/zh_CN/avatar/head/bcf839f5f242da426db14a8b73248258.png",
     "/games/bangbang/rez/zh_CN/avatar/head/be71e56f5b6b19be53fd4362a30802e7.png",
@@ -84575,6 +84967,13 @@
     "/games/bangbang/rez/zh_CN/avatar/libai04.png",
     "/games/bangbang/rez/zh_CN/avatar/meiguoduizhang04.png",
     "/games/bangbang/rez/zh_CN/avatar/meiguoduizhang05.png",
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/25c3205f33124f47de69111ef9b464e2.png",
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/408f6bf97ba390b1b6061c442e1ed31c.png",
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/4c673bdef26ad4dc2d89a128b3f981b8.png",
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/631ece1998b2e6402e2236d1ae2b6579.png",
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/75d95faa7eac23dfa5bd931fc49e8428.png",
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/7bdbda152e2112cee34e7d42085349a6.png",
+    "/games/bangbang/rez/zh_CN/avatar/menu_r193/c6fc94a6043d8a385b84cede0e4dadc2.png",
     "/games/bangbang/rez/zh_CN/avatar/micro/009945e0c90f14468eb0d4757278d5a3.png",
     "/games/bangbang/rez/zh_CN/avatar/micro/02ca8c64402053f1f7430f26be17aabd.png",
     "/games/bangbang/rez/zh_CN/avatar/micro/04b931c8b544866b675ffcf1c6d13845.png",
@@ -84623,6 +85022,8 @@
     "/games/bangbang/rez/zh_CN/avatar/micro/8d44ef69253f73156cf0d026a5cb5631.png",
     "/games/bangbang/rez/zh_CN/avatar/micro/8d60b79c4427a9851f1687c235f188bb.png",
     "/games/bangbang/rez/zh_CN/avatar/micro/8ec33a5a296153a123f395acfcf50024.png",
+    "/games/bangbang/rez/zh_CN/avatar/micro/8fc5c464c385b921bf90923abe682677.png",
+    "/games/bangbang/rez/zh_CN/avatar/micro/8fd0dcedb6893e94d843a7b8bc4a7000.png",
     "/games/bangbang/rez/zh_CN/avatar/micro/93a8e68e0ae3c8be266c282105845907.png",
     "/games/bangbang/rez/zh_CN/avatar/micro/99588001120c47c3dcc3f4daf8c3de48.png",
     "/games/bangbang/rez/zh_CN/avatar/micro/9af9f06f135c3c895010fdfda3f82cd1.png",
@@ -89214,6 +89615,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/0acf85220abdc71b09fb9c3e61ee2db1.png",
     "/games/bangbang/rez/zh_CN/icon/item/0b1788ce52f2f1ff2c783cab0a33a455.png",
     "/games/bangbang/rez/zh_CN/icon/item/0b3b3c0c25d5097095d3555a2f89bc0b.png",
+    "/games/bangbang/rez/zh_CN/icon/item/0b51c7d0de2c789e8e4001bfe1cc99f0.png",
     "/games/bangbang/rez/zh_CN/icon/item/0b620ab875b087a6e3e00f9feb4119f3.png",
     "/games/bangbang/rez/zh_CN/icon/item/0bcf07559fbb20cd7f6181d4eb7e9ef0.png",
     "/games/bangbang/rez/zh_CN/icon/item/0bde153346d69fdc15c115a6080dfb56.png",
@@ -89225,6 +89627,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/0d9e773990f99562507e5f8a672279f8.png",
     "/games/bangbang/rez/zh_CN/icon/item/0dc95dab8388597cf87fa92e7be5cc89.png",
     "/games/bangbang/rez/zh_CN/icon/item/0dd83bf5fb39a85db3fcb27292f5660b.png",
+    "/games/bangbang/rez/zh_CN/icon/item/0f4a358efef6dc128364e9387d18e5e6.png",
     "/games/bangbang/rez/zh_CN/icon/item/10de7cbe5ad30de240ccddeb81512e67.png",
     "/games/bangbang/rez/zh_CN/icon/item/10f2b70d926c066f68598f8b3863124b.png",
     "/games/bangbang/rez/zh_CN/icon/item/1131e22df980a8b2ed48c015a2fba4a6.png",
@@ -89234,6 +89637,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/11c2bafa3686ed96bd1c36a4993f46ff.png",
     "/games/bangbang/rez/zh_CN/icon/item/124250d1815b22fdcaf2f69cb3ad365f.png",
     "/games/bangbang/rez/zh_CN/icon/item/1263789e63078875738511f34b612aaa.png",
+    "/games/bangbang/rez/zh_CN/icon/item/12e72e89266bcd0c83ce81d80c44a978.png",
     "/games/bangbang/rez/zh_CN/icon/item/131e792ac6a2dd3cb8fe78600a48f171.png",
     "/games/bangbang/rez/zh_CN/icon/item/1341b8133ae88f85d90b08bed0f6f1d4.png",
     "/games/bangbang/rez/zh_CN/icon/item/13a5e5aa348c4c3367f3f860e3f3d7e7.png",
@@ -89256,6 +89660,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/16c06c2b641ad03dff5d187d1814bf23.png",
     "/games/bangbang/rez/zh_CN/icon/item/16ecebb0aeb1694e8b55b46b0289f081.png",
     "/games/bangbang/rez/zh_CN/icon/item/17635580d07cbcaad30e82ce8666bb51.png",
+    "/games/bangbang/rez/zh_CN/icon/item/17d3719cfc2d18333fbe96f5849d962b.png",
     "/games/bangbang/rez/zh_CN/icon/item/183c230e626b8169ea82a9d5ad3a2cf5.png",
     "/games/bangbang/rez/zh_CN/icon/item/186c459048822be581306cc4764f050e.png",
     "/games/bangbang/rez/zh_CN/icon/item/186fc7b29117adbb5f0607d74ccb51fc.png",
@@ -89263,6 +89668,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/18d28d48525161c19e2d096049fe8532.png",
     "/games/bangbang/rez/zh_CN/icon/item/18edb27c820d6a0144ce4fde0b4243b1.png",
     "/games/bangbang/rez/zh_CN/icon/item/19430d4b029a3ed9329b70ddc20aef72.png",
+    "/games/bangbang/rez/zh_CN/icon/item/19757a18126ec790c07d373d8244b06b.png",
     "/games/bangbang/rez/zh_CN/icon/item/19a8d08121fd84da48cbc54559b645ad.png",
     "/games/bangbang/rez/zh_CN/icon/item/19ba32cf78ba18b16539117222170296.png",
     "/games/bangbang/rez/zh_CN/icon/item/19dcb530df1b5d472dfa67abcaddb0da.png",
@@ -89276,6 +89682,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/1be1e98427c430f9d091426542c5404d.png",
     "/games/bangbang/rez/zh_CN/icon/item/1be958fdfbb795e7aa2d8f453004220a.png",
     "/games/bangbang/rez/zh_CN/icon/item/1bfff00cf9fe4d3d55738c95651e5088.png",
+    "/games/bangbang/rez/zh_CN/icon/item/1c3f7721b02ef7b41c18e28197507140.png",
     "/games/bangbang/rez/zh_CN/icon/item/1c5b75f77468e47d6800225e8b61ae24.png",
     "/games/bangbang/rez/zh_CN/icon/item/1c9e090c10715523d0f9def660ec96fa.png",
     "/games/bangbang/rez/zh_CN/icon/item/1cd79d5c6c15d4fe324a665a72db6c08.png",
@@ -89284,6 +89691,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/1dd1625db82db5c931ae715dd5aba59e.png",
     "/games/bangbang/rez/zh_CN/icon/item/1e34be57e89061235ead71ba36e4ea3b.png",
     "/games/bangbang/rez/zh_CN/icon/item/1e7bbee33e83e925286d2b2e7a475ec7.png",
+    "/games/bangbang/rez/zh_CN/icon/item/1e8fb995dd5226bf848c1f534477fa9b.png",
     "/games/bangbang/rez/zh_CN/icon/item/1e8fd302352f46873275abc3f50fd3b5.png",
     "/games/bangbang/rez/zh_CN/icon/item/1ea3a0ccc95c57bbe5b88afdb462315d.png",
     "/games/bangbang/rez/zh_CN/icon/item/1ec7da6e4558d94e1b86d86694add7b1.png",
@@ -89302,6 +89710,8 @@
     "/games/bangbang/rez/zh_CN/icon/item/228fcd8bacbab0277774d04f96ac160d.png",
     "/games/bangbang/rez/zh_CN/icon/item/229375b469d3246e6a130cca2b59bb75.png",
     "/games/bangbang/rez/zh_CN/icon/item/22979c9a3af294dc20bb7d2d84fe86ba.png",
+    "/games/bangbang/rez/zh_CN/icon/item/22b513843f0caba2a82ced73123c0f48.png",
+    "/games/bangbang/rez/zh_CN/icon/item/23184177751dffa6895da17c6cecd01d.png",
     "/games/bangbang/rez/zh_CN/icon/item/2334075372eaa49081b24cd6ca868348.png",
     "/games/bangbang/rez/zh_CN/icon/item/2397fa4306c546a395b13b81fc2cb6ca.png",
     "/games/bangbang/rez/zh_CN/icon/item/243e85c941488a1a8ebe17a75b9b7377.png",
@@ -89363,6 +89773,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/30913b722fb5dd17979aa544c2201051.png",
     "/games/bangbang/rez/zh_CN/icon/item/3126fb26461a587b943075d34411749a.png",
     "/games/bangbang/rez/zh_CN/icon/item/31a122db9b3cdf9033e5193c064fa6af.png",
+    "/games/bangbang/rez/zh_CN/icon/item/31ed527956bc33e159a5315d94ef6695.png",
     "/games/bangbang/rez/zh_CN/icon/item/3268f4568262a69853196afde2831269.png",
     "/games/bangbang/rez/zh_CN/icon/item/327e233b864004f05d77e80d856de2a4.png",
     "/games/bangbang/rez/zh_CN/icon/item/329d747803704c7070f60201e281dc51.png",
@@ -89374,6 +89785,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/33ef4654b222d0813ab9d451e5c23ad9.png",
     "/games/bangbang/rez/zh_CN/icon/item/346f26c2505e66468346766ab3d84b76.png",
     "/games/bangbang/rez/zh_CN/icon/item/348243c6eeeef89d14f3f2f9e774e6e8.png",
+    "/games/bangbang/rez/zh_CN/icon/item/34bd09b94e2df82ec25d22a51e4ea98e.png",
     "/games/bangbang/rez/zh_CN/icon/item/34d91c31ab07c9b55f6af1ba87811c84.png",
     "/games/bangbang/rez/zh_CN/icon/item/359ce41368880bc73620499fb5fc9a4f.png",
     "/games/bangbang/rez/zh_CN/icon/item/35a70a5732100ec8e0127d616d32335d.png",
@@ -89397,6 +89809,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/3c8cd274945e6ef8795c07241d426002.png",
     "/games/bangbang/rez/zh_CN/icon/item/3cbb66138cc6379c6f9ad4cd82dcefb2.png",
     "/games/bangbang/rez/zh_CN/icon/item/3ce76be4e5f335e76d56af474b354d5c.png",
+    "/games/bangbang/rez/zh_CN/icon/item/3d6ac01aa0f0f3c745af1ae87e41070f.png",
     "/games/bangbang/rez/zh_CN/icon/item/3da3ef61302df7dd07ba8a58260c1592.png",
     "/games/bangbang/rez/zh_CN/icon/item/3dc5cfe06c8504177304ea5a4acf9670.png",
     "/games/bangbang/rez/zh_CN/icon/item/3e6be05c951ac048e7f1e505ff40afe0.png",
@@ -89497,6 +89910,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/5467f8d455448c7f5fd6e234f11907bd.png",
     "/games/bangbang/rez/zh_CN/icon/item/555f16fd45623cfbe89ec1202ae14879.png",
     "/games/bangbang/rez/zh_CN/icon/item/55c6b4dbf200c3c57fbf2061ac3e01ac.png",
+    "/games/bangbang/rez/zh_CN/icon/item/55df8fcb92bf3b130f5b0ede32bd6ac5.png",
     "/games/bangbang/rez/zh_CN/icon/item/564f206a763f7a030121dd96398b0f3e.png",
     "/games/bangbang/rez/zh_CN/icon/item/56a2192afe53463defcbabb0eab2f34e.png",
     "/games/bangbang/rez/zh_CN/icon/item/571d4a5232465314ddb08e772080b406.png",
@@ -89513,9 +89927,12 @@
     "/games/bangbang/rez/zh_CN/icon/item/5961baef7373144e32bae33f3388184d.png",
     "/games/bangbang/rez/zh_CN/icon/item/59624cdd5b68b56cd6122a303f5f6967.png",
     "/games/bangbang/rez/zh_CN/icon/item/59a8283c5e40ca87ce913b841e5d2090.png",
+    "/games/bangbang/rez/zh_CN/icon/item/59f05325c882aa727226f9489cd3ea67.png",
     "/games/bangbang/rez/zh_CN/icon/item/5a187401aebccfc85eb7bb85aa9d4549.png",
     "/games/bangbang/rez/zh_CN/icon/item/5a60c3794e72e3a1dee662545f063efb.png",
+    "/games/bangbang/rez/zh_CN/icon/item/5a6daae6dd778fc324b21f0e52c579f5.png",
     "/games/bangbang/rez/zh_CN/icon/item/5a7ab0ec12b62b6d2af776c984c78c0f.png",
+    "/games/bangbang/rez/zh_CN/icon/item/5ae4e05f4636300cc5319f970998c0e0.png",
     "/games/bangbang/rez/zh_CN/icon/item/5aec8e95ac44d8777e6ed52a186a8f8d.png",
     "/games/bangbang/rez/zh_CN/icon/item/5b218efa5815294683a4b9b19ac539e2.png",
     "/games/bangbang/rez/zh_CN/icon/item/5b49b53ebd8e909cfb1d67f3b0f50a45.png",
@@ -89576,6 +89993,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/681a9be9307d8fc139a4ddd0740cd2cd.png",
     "/games/bangbang/rez/zh_CN/icon/item/68a4e8d71fc3295cfaa0b2b7968de8c3.png",
     "/games/bangbang/rez/zh_CN/icon/item/6979ea96edebc75ac542d43e61886bb6.png",
+    "/games/bangbang/rez/zh_CN/icon/item/69e87484e19461ebb8f99d62bb1f204f.png",
     "/games/bangbang/rez/zh_CN/icon/item/6a2e6adab631b19c68dba70cd4febb21.png",
     "/games/bangbang/rez/zh_CN/icon/item/6a768a5c9e1a222d00f1ee4948d5f469.png",
     "/games/bangbang/rez/zh_CN/icon/item/6a830071979b029107fd5edad6474d5a.png",
@@ -89584,6 +90002,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/6b3b17eea29d66b41aefc803bff5f751.png",
     "/games/bangbang/rez/zh_CN/icon/item/6b58c8aa0e07153dad21dc8508c8c03f.png",
     "/games/bangbang/rez/zh_CN/icon/item/6b6b24ed1d5387072cc18fcd95cdbb43.png",
+    "/games/bangbang/rez/zh_CN/icon/item/6b6dcf0980ae7c3679568f5f10dfe10a.png",
     "/games/bangbang/rez/zh_CN/icon/item/6c0f9d9955ca8022ce1f0754447f32b3.png",
     "/games/bangbang/rez/zh_CN/icon/item/6c4826a56749faa510f610c33f195a02.png",
     "/games/bangbang/rez/zh_CN/icon/item/6c56c479e3f01760843527125a856669.png",
@@ -89603,6 +90022,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/7024557f1c18a97c8c3cad0646d6d29c.png",
     "/games/bangbang/rez/zh_CN/icon/item/7090b19a2440185cd52dba19dd33a682.png",
     "/games/bangbang/rez/zh_CN/icon/item/7096ce16b2cc826daa7cab5f6e0b0917.png",
+    "/games/bangbang/rez/zh_CN/icon/item/7098dd8d1296a18c81e34a104a3c6b09.png",
     "/games/bangbang/rez/zh_CN/icon/item/717d599820d3cbfb811c8ea91787f357.png",
     "/games/bangbang/rez/zh_CN/icon/item/719a92bfc3e844526229d36ede07cd17.png",
     "/games/bangbang/rez/zh_CN/icon/item/71a83d0c5c8366831fd128b7c4d48611.png",
@@ -89636,6 +90056,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/762e1a80e35fa6c32778762c1e096e52.png",
     "/games/bangbang/rez/zh_CN/icon/item/76527a231ea666d1ea141f546e74b687.png",
     "/games/bangbang/rez/zh_CN/icon/item/7727b1138e933108b020a4ec6e9ebe5d.png",
+    "/games/bangbang/rez/zh_CN/icon/item/776f605e8fefb5175c2b97d4cb6af345.png",
     "/games/bangbang/rez/zh_CN/icon/item/77b8489834dddf78268fca58fe5b17e9.png",
     "/games/bangbang/rez/zh_CN/icon/item/77d4df752c77681bb5e631999e07c228.png",
     "/games/bangbang/rez/zh_CN/icon/item/7847191eb4021e54eda4987489c63bfd.png",
@@ -89649,6 +90070,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/791bb6661fa0b891678b6502f66b6947.png",
     "/games/bangbang/rez/zh_CN/icon/item/7941e8ef415d3f462497d5ae578d56e3.png",
     "/games/bangbang/rez/zh_CN/icon/item/794a7a28aea2436032d4e64408f6a28d.png",
+    "/games/bangbang/rez/zh_CN/icon/item/798633463a9c8eb9c210045750c7cbac.png",
     "/games/bangbang/rez/zh_CN/icon/item/79e5be9731d175ad74fcfcaad5359c7c.png",
     "/games/bangbang/rez/zh_CN/icon/item/7ae860e9a11a5f73faa86a8bfd10c3b0.png",
     "/games/bangbang/rez/zh_CN/icon/item/7af8ee7de7a530af5cda54bb68ded258.png",
@@ -89660,6 +90082,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/7e4f42dd6de426f095b4d67a7e5164d3.png",
     "/games/bangbang/rez/zh_CN/icon/item/7e651d7d34bda5db045a547350efa1c0.png",
     "/games/bangbang/rez/zh_CN/icon/item/7e8cb7915fbc88c03cf7c8258a4a1c3b.png",
+    "/games/bangbang/rez/zh_CN/icon/item/7eaa83c36c60b7097660c5210f5077fc.png",
     "/games/bangbang/rez/zh_CN/icon/item/7f5e6aa6e55c36b4baf73c94eb27893b.png",
     "/games/bangbang/rez/zh_CN/icon/item/7f674ab69cf520874cbf63778409583e.png",
     "/games/bangbang/rez/zh_CN/icon/item/7f7502ab6e90cc4a2058a7f78688131f.png",
@@ -89692,6 +90115,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/8527b4316f2463fe9e6f66a937f0f4bf.png",
     "/games/bangbang/rez/zh_CN/icon/item/853222961f38408977e357280f9c005f.png",
     "/games/bangbang/rez/zh_CN/icon/item/857694350b0d15fc438ac6a1198be9eb.png",
+    "/games/bangbang/rez/zh_CN/icon/item/8586d4519f0771948b75a6522f39cb4f.png",
     "/games/bangbang/rez/zh_CN/icon/item/858a76a4ac60985ba6c49ea07d9181cb.png",
     "/games/bangbang/rez/zh_CN/icon/item/85e8b297c7a77ba95ccfc2509bbed345.png",
     "/games/bangbang/rez/zh_CN/icon/item/860882945a39f5f371c4a5c90ff1d14e.png",
@@ -89716,6 +90140,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/8a6a19481efff1ed01691c8c521d9180.png",
     "/games/bangbang/rez/zh_CN/icon/item/8aaced0f8f3e88c6753cc78b3f1df277.png",
     "/games/bangbang/rez/zh_CN/icon/item/8abf92d9484222e3e2aefe5befe59ebd.png",
+    "/games/bangbang/rez/zh_CN/icon/item/8adc296deea8bfbdfe7068a357654a10.png",
     "/games/bangbang/rez/zh_CN/icon/item/8b6c9952b89999089fd053a00f5c7614.png",
     "/games/bangbang/rez/zh_CN/icon/item/8c094af86fc890f7e2345693fb56dede.png",
     "/games/bangbang/rez/zh_CN/icon/item/8c31ddbd019b6f9db509e3dac9456a6f.png",
@@ -89737,18 +90162,22 @@
     "/games/bangbang/rez/zh_CN/icon/item/90543471b587cd9e67aa88b72e132a10.png",
     "/games/bangbang/rez/zh_CN/icon/item/907441ca8b3da0b0fdf70a828c96aa08.png",
     "/games/bangbang/rez/zh_CN/icon/item/90978eb638294ec2cdc3274c7db37ff6.png",
+    "/games/bangbang/rez/zh_CN/icon/item/90d49189a9ad24802cfe6a429e98d625.png",
     "/games/bangbang/rez/zh_CN/icon/item/90d843c808626ce030feca30e334cca7.png",
+    "/games/bangbang/rez/zh_CN/icon/item/90e68b4f61e4ae98a472995f83389d6b.png",
     "/games/bangbang/rez/zh_CN/icon/item/911ff147d11856bb2c1063384ef161b1.png",
     "/games/bangbang/rez/zh_CN/icon/item/91623560aaddeaa4051e6b689bf21b04.png",
     "/games/bangbang/rez/zh_CN/icon/item/91cd039d955e9d1a472d882b0d1c7f20.png",
     "/games/bangbang/rez/zh_CN/icon/item/91e150cbd6156293677d38fb5123c334.png",
     "/games/bangbang/rez/zh_CN/icon/item/92b8e53145c9c025e4964b0ee1d57fc4.png",
+    "/games/bangbang/rez/zh_CN/icon/item/92f80891b25ece5a3b328aec78120f07.png",
     "/games/bangbang/rez/zh_CN/icon/item/934b0c1e8767f74245191e5b3ded4010.png",
     "/games/bangbang/rez/zh_CN/icon/item/9362d5606979efebcb02a84633eb16f6.png",
     "/games/bangbang/rez/zh_CN/icon/item/9369f4f35f3e0f8a3286d1e83b74406f.png",
     "/games/bangbang/rez/zh_CN/icon/item/938f69df997719f2ba96230a5e25ef29.png",
     "/games/bangbang/rez/zh_CN/icon/item/93f1eb1ff640167e306e249b9e98573e.png",
     "/games/bangbang/rez/zh_CN/icon/item/9410dc1c365d1aa2f68fd5fc0c2510c5.png",
+    "/games/bangbang/rez/zh_CN/icon/item/94a6db403b9d51639a632a0ec56f3470.png",
     "/games/bangbang/rez/zh_CN/icon/item/94f3bf078d45e181c49ad880f607e3e4.png",
     "/games/bangbang/rez/zh_CN/icon/item/94faad96aa6db9e17556e7652661f15f.png",
     "/games/bangbang/rez/zh_CN/icon/item/94fc7c2311ffae4f04ba3cc3f203f574.png",
@@ -89761,6 +90190,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/98f232cde50156ca240eaeef6e0f45c6.png",
     "/games/bangbang/rez/zh_CN/icon/item/98f5f7aa87b3b1bf1f559e6ad0219912.png",
     "/games/bangbang/rez/zh_CN/icon/item/99385fc6c9301eb271d66fc6e0f8f7a4.png",
+    "/games/bangbang/rez/zh_CN/icon/item/995022b1fe3a019237b56bb253bdfe62.png",
     "/games/bangbang/rez/zh_CN/icon/item/99ad5c13b026e811884ae4e5087a048a.png",
     "/games/bangbang/rez/zh_CN/icon/item/99bb1085894e3da498c9908f8cf9edd5.png",
     "/games/bangbang/rez/zh_CN/icon/item/99e35afa44dc1d3f92238a8e0e4bdcaa.png",
@@ -89785,6 +90215,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/9e8689ed708dbcc2c18668d7d033f5cd.png",
     "/games/bangbang/rez/zh_CN/icon/item/9e8ca6e68aa622c5ba1b668cee221954.png",
     "/games/bangbang/rez/zh_CN/icon/item/9f5a6c56152f5938467a2c0eaf57055a.png",
+    "/games/bangbang/rez/zh_CN/icon/item/9f7e84606d2fd8ea4c9bfb5303db8f17.png",
     "/games/bangbang/rez/zh_CN/icon/item/a0019fb022f036a162b7339aef776b0f.png",
     "/games/bangbang/rez/zh_CN/icon/item/a08e1dafb5c9aebf1f7ccf5dd926019a.png",
     "/games/bangbang/rez/zh_CN/icon/item/a0ef327868328ce2d031655d65df40bf.png",
@@ -89808,6 +90239,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/a4616d330387d7781aece9872a089af5.png",
     "/games/bangbang/rez/zh_CN/icon/item/a48fed554b2de97848c4f24a91ace70c.png",
     "/games/bangbang/rez/zh_CN/icon/item/a4f80dfeac19531d055b0fe79b668655.png",
+    "/games/bangbang/rez/zh_CN/icon/item/a50d4862a22cc769853e2e82d8e11798.png",
     "/games/bangbang/rez/zh_CN/icon/item/a5755983266e209f87750ddec359f35d.png",
     "/games/bangbang/rez/zh_CN/icon/item/a5987bff39ba7cb5c90a528c2b5c3fc3.png",
     "/games/bangbang/rez/zh_CN/icon/item/a5baeb2003e277edc1ea9496fa1f838e.png",
@@ -89820,6 +90252,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/a813e1ac305bb2201a8e65652e7d7ddf.png",
     "/games/bangbang/rez/zh_CN/icon/item/a819fa2b716ed27ad6cea0239a73bbff.png",
     "/games/bangbang/rez/zh_CN/icon/item/a839a92fd08941ae0a97cded41329420.png",
+    "/games/bangbang/rez/zh_CN/icon/item/a840b93f4622d4f520ad5e2dcccb219f.png",
     "/games/bangbang/rez/zh_CN/icon/item/a85b314ee49b11200b2e36ecfb6d1244.png",
     "/games/bangbang/rez/zh_CN/icon/item/a88c126a832d0931d0f614a9134c2304.png",
     "/games/bangbang/rez/zh_CN/icon/item/a8b08a87bcadf787fdb89090b49b5098.png",
@@ -89834,9 +90267,11 @@
     "/games/bangbang/rez/zh_CN/icon/item/aa96206f3a1ed354b8cba8649f6e06a4.png",
     "/games/bangbang/rez/zh_CN/icon/item/aaa6db1433d01b07328198d84454e42a.png",
     "/games/bangbang/rez/zh_CN/icon/item/aab382c9c346b9771ba623ec29b2b58e.png",
+    "/games/bangbang/rez/zh_CN/icon/item/ab3901c6e3427b4b0bae57732c02a514.png",
     "/games/bangbang/rez/zh_CN/icon/item/ab6c37f3db5ff3a203bf2a8c7f46a912.png",
     "/games/bangbang/rez/zh_CN/icon/item/abb35130dcc31144a7c408f254808185.png",
     "/games/bangbang/rez/zh_CN/icon/item/abc64e6755721a91dc362112b664a735.png",
+    "/games/bangbang/rez/zh_CN/icon/item/abd5f215fff1f66fa0747a5cf532763a.png",
     "/games/bangbang/rez/zh_CN/icon/item/abdb1359583ffa85e66a232fcd7f197a.png",
     "/games/bangbang/rez/zh_CN/icon/item/abdea326f4b5a6587027e058172db00a.png",
     "/games/bangbang/rez/zh_CN/icon/item/ac3bb8265cc891fc12de6bbbf2f4c62e.png",
@@ -89867,6 +90302,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/b30e7ec58616bdda93cd72eff646edf0.png",
     "/games/bangbang/rez/zh_CN/icon/item/b353105889712e386922693a575c456e.png",
     "/games/bangbang/rez/zh_CN/icon/item/b3682e7653f840fe3584d05dab2423e2.png",
+    "/games/bangbang/rez/zh_CN/icon/item/b37aaf22797ed801df9265081bfe992d.png",
     "/games/bangbang/rez/zh_CN/icon/item/b3a56aec77964692aa3078b870da2276.png",
     "/games/bangbang/rez/zh_CN/icon/item/b3b4529c7a495090d59f62302cc7cc90.png",
     "/games/bangbang/rez/zh_CN/icon/item/b3c02b6890630e989953e9a2155686f6.png",
@@ -89878,6 +90314,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/b57027328cc3c73a7906c90f3ee500d4.png",
     "/games/bangbang/rez/zh_CN/icon/item/b582b47b382cd7dd86c808becc69a3ac.png",
     "/games/bangbang/rez/zh_CN/icon/item/b5b204c4fe453abfc3427c032f3fe44b.png",
+    "/games/bangbang/rez/zh_CN/icon/item/b63da9ccd99ebae90ab1fa72981efa11.png",
     "/games/bangbang/rez/zh_CN/icon/item/b64dfcc14f579eecf8cf0e72372d9594.png",
     "/games/bangbang/rez/zh_CN/icon/item/b699b824de8a7f082dcda005fd6004fb.png",
     "/games/bangbang/rez/zh_CN/icon/item/b6bdd5b719325f70e3790281785384f0.png",
@@ -89885,6 +90322,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/b704a86967eb894b442ddc84fa91df9f.png",
     "/games/bangbang/rez/zh_CN/icon/item/b7997d9a31af369c6fdbf71dac9644ee.png",
     "/games/bangbang/rez/zh_CN/icon/item/b7d8a85d5efb7c5ecb104b31ea64f6ad.png",
+    "/games/bangbang/rez/zh_CN/icon/item/b7dbfc97c7d7624311b50996ee137c03.png",
     "/games/bangbang/rez/zh_CN/icon/item/b7f94f5c71799a1602ad94fddea4b003.png",
     "/games/bangbang/rez/zh_CN/icon/item/b80046d3742946101bb617a9cee020ec.png",
     "/games/bangbang/rez/zh_CN/icon/item/b80e7f9fce8cfe90863d4863702f5d11.png",
@@ -89907,6 +90345,8 @@
     "/games/bangbang/rez/zh_CN/icon/item/bb109a4cabee54c906999a84f8737908.png",
     "/games/bangbang/rez/zh_CN/icon/item/bb401f24fa69fc79e6dc97a753ef3d9a.png",
     "/games/bangbang/rez/zh_CN/icon/item/bb54c06452e495d6c5058823349692c7.png",
+    "/games/bangbang/rez/zh_CN/icon/item/bb654428116ccd8e5c8edfac1d360ab2.png",
+    "/games/bangbang/rez/zh_CN/icon/item/bbafc191aeebf4a8dbdab0266b987f73.png",
     "/games/bangbang/rez/zh_CN/icon/item/bbf99846cf6cf55eb2e077e3eacb0d85.png",
     "/games/bangbang/rez/zh_CN/icon/item/bcda3ebb1c2c73deb059826a1b1dcc86.png",
     "/games/bangbang/rez/zh_CN/icon/item/bd663c5437ed6943cfe7bed2cca65379.png",
@@ -89949,6 +90389,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/c775debd535b33af62b14af04670f8fc.png",
     "/games/bangbang/rez/zh_CN/icon/item/c7cd79ea7ae318884795fbda9049ac32.png",
     "/games/bangbang/rez/zh_CN/icon/item/c7f21d576f2a23b3e7035106c2ab4c6d.png",
+    "/games/bangbang/rez/zh_CN/icon/item/c824d9ee027ab8f6c8bcfd84f9234e8c.png",
     "/games/bangbang/rez/zh_CN/icon/item/c83f3824f1219e23b61901355ba0f63c.png",
     "/games/bangbang/rez/zh_CN/icon/item/c84d54ba7a13affc142347abfd091113.png",
     "/games/bangbang/rez/zh_CN/icon/item/c881a0a953bd143fb039763c52bb5166.png",
@@ -89960,6 +90401,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/c92f9375dfb251a5ac87307d96ff6c6f.png",
     "/games/bangbang/rez/zh_CN/icon/item/c9c9342d90b741b8030babe96b2377e7.png",
     "/games/bangbang/rez/zh_CN/icon/item/c9ff53f063dc5ac33fe83c2aa3ad56ed.png",
+    "/games/bangbang/rez/zh_CN/icon/item/ca3aa6e0456492e9ecd8f0e355c1791a.png",
     "/games/bangbang/rez/zh_CN/icon/item/ca4dd21617607fb91b6c583e4dd5ebea.png",
     "/games/bangbang/rez/zh_CN/icon/item/ca660b6e68f507398f4b695279639120.png",
     "/games/bangbang/rez/zh_CN/icon/item/caa702cb1df9303735d1f63951d9fa55.png",
@@ -90031,8 +90473,11 @@
     "/games/bangbang/rez/zh_CN/icon/item/d940ee7bf2df73d4553ce787a951f9d0.png",
     "/games/bangbang/rez/zh_CN/icon/item/d96d24b926d67a2d5a1957239a6cd559.png",
     "/games/bangbang/rez/zh_CN/icon/item/d9f4b278ee82a3dcb681e050043c1cf2.png",
+    "/games/bangbang/rez/zh_CN/icon/item/dabe920102698d255fcbb272f65b989b.png",
+    "/games/bangbang/rez/zh_CN/icon/item/dad1358e0421289863a89cd330b7da39.png",
     "/games/bangbang/rez/zh_CN/icon/item/dae9f99b0338a41ea05fed2a9f0f5ecc.png",
     "/games/bangbang/rez/zh_CN/icon/item/daff797802288f0c94bc774895a57301.png",
+    "/games/bangbang/rez/zh_CN/icon/item/db79593699611bbfc8d99c9afa5ed67e.png",
     "/games/bangbang/rez/zh_CN/icon/item/db96adbbd183a23848f3c0ae7501f2fd.png",
     "/games/bangbang/rez/zh_CN/icon/item/dc479bb3220b3f905da542ff15fcbc99.png",
     "/games/bangbang/rez/zh_CN/icon/item/dcf2edf80804c4f0af570f637c2d6005.png",
@@ -90046,6 +90491,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/deac29330100174c5611ff45aa10dc76.png",
     "/games/bangbang/rez/zh_CN/icon/item/df3caed2c76dd1904189adede059ab1e.png",
     "/games/bangbang/rez/zh_CN/icon/item/df786f27a52c063671aca359953274a6.png",
+    "/games/bangbang/rez/zh_CN/icon/item/dfd8815edd2d15f701fe92339aa8d2cf.png",
     "/games/bangbang/rez/zh_CN/icon/item/diaochan_pf_lock06.png",
     "/games/bangbang/rez/zh_CN/icon/item/e0285246ca71552fedd2eb8e7ed9f9b3.png",
     "/games/bangbang/rez/zh_CN/icon/item/e078f64be1fedfa8f63f6abd2d5b9ad2.png",
@@ -90055,6 +90501,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/e1552129c0965f6240c4a9ace355f774.png",
     "/games/bangbang/rez/zh_CN/icon/item/e15a39c13d2d52acc3d783fa3aa4c500.png",
     "/games/bangbang/rez/zh_CN/icon/item/e1bb0ccb2b431b6d4aa194846cbd7c9a.png",
+    "/games/bangbang/rez/zh_CN/icon/item/e1c316cf004b3947a5e98d10d24ce59c.png",
     "/games/bangbang/rez/zh_CN/icon/item/e1f229955734f25fc4af8a9306016fcd.png",
     "/games/bangbang/rez/zh_CN/icon/item/e248d1eeadae9e4cf80bb528e759f2d5.png",
     "/games/bangbang/rez/zh_CN/icon/item/e289662e1dac254ac0f93ae72b2c420f.png",
@@ -90062,6 +90509,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/e2b1e4051d89e63463ac309a4cc0a29c.png",
     "/games/bangbang/rez/zh_CN/icon/item/e31c4c07f859041d17ad7fb65664653b.png",
     "/games/bangbang/rez/zh_CN/icon/item/e3868db69749f95aa0b34ad994e136f7.png",
+    "/games/bangbang/rez/zh_CN/icon/item/e3c2320fb0c25e25ebbf546de85de2f7.png",
     "/games/bangbang/rez/zh_CN/icon/item/e3d9e2152c2857ae143fe2cec2974c05.png",
     "/games/bangbang/rez/zh_CN/icon/item/e4271f4b571c52db01747820fecc3fe9.png",
     "/games/bangbang/rez/zh_CN/icon/item/e4458b40e03a3cc83f58a4c1b94ab5b5.png",
@@ -90086,7 +90534,9 @@
     "/games/bangbang/rez/zh_CN/icon/item/e9c09da0a1178ec5cfcb1f934dc80756.png",
     "/games/bangbang/rez/zh_CN/icon/item/e9e3f9e6688e7dc138be09295e3e4287.png",
     "/games/bangbang/rez/zh_CN/icon/item/ea59b239f214507252f065bd60c9d20e.png",
+    "/games/bangbang/rez/zh_CN/icon/item/ea6ac9b4c6d5cd6fc3947e19c1ef950b.png",
     "/games/bangbang/rez/zh_CN/icon/item/eb6bc381fcdd6647b747a9fbd69ea4bf.png",
+    "/games/bangbang/rez/zh_CN/icon/item/eb724fecf5f03dff81c3fe75d056d8f8.png",
     "/games/bangbang/rez/zh_CN/icon/item/eb768cc3d4bea65397e7c7b3468a73bc.png",
     "/games/bangbang/rez/zh_CN/icon/item/eb8ea83de88c450df7355f02b4077188.png",
     "/games/bangbang/rez/zh_CN/icon/item/ebb09e2188b367837da9d8e77af67ce0.png",
@@ -90108,6 +90558,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/eef231e0eaa5f5782142b46c15671a10.png",
     "/games/bangbang/rez/zh_CN/icon/item/ef13a9f20f0f795558b36c54651e81e3.png",
     "/games/bangbang/rez/zh_CN/icon/item/efa599256b32c15dc612524df3de3237.png",
+    "/games/bangbang/rez/zh_CN/icon/item/efe826a30d4aa5db1a900beb7a9fe2e8.png",
     "/games/bangbang/rez/zh_CN/icon/item/elingqishi_pf01.png",
     "/games/bangbang/rez/zh_CN/icon/item/f0371a5c4bd60632e3e80fb1f6ceaffb.png",
     "/games/bangbang/rez/zh_CN/icon/item/f0513b0f7f31b1bc4fca0c929cfe2eb8.png",
@@ -90154,6 +90605,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/fa128bd19c85538bd1afb261211683aa.png",
     "/games/bangbang/rez/zh_CN/icon/item/fa698d2a32bfe0e5550db5e550c0d8cb.png",
     "/games/bangbang/rez/zh_CN/icon/item/fa8dbe309509159ba0f2762e44416bba.png",
+    "/games/bangbang/rez/zh_CN/icon/item/fae7aedd44fb18f8416c03004fb2207d.png",
     "/games/bangbang/rez/zh_CN/icon/item/fb46a804a0d58f1d5c80d881b5179d23.png",
     "/games/bangbang/rez/zh_CN/icon/item/fb4be375e7287693a1413609e2afb227.png",
     "/games/bangbang/rez/zh_CN/icon/item/fb991460d58ce3f1efb2dd51357a48b9.png",
@@ -90166,6 +90618,7 @@
     "/games/bangbang/rez/zh_CN/icon/item/fc82b36b18264b3c3597d9a59ba250a4.png",
     "/games/bangbang/rez/zh_CN/icon/item/fc86c118bfbbcc6eaa1273dc38b8e257.png",
     "/games/bangbang/rez/zh_CN/icon/item/fca0fa1995ca7c99719ff2e3228f1637.png",
+    "/games/bangbang/rez/zh_CN/icon/item/fd709806e9faf558ce46bcc1021664e2.png",
     "/games/bangbang/rez/zh_CN/icon/item/fd79b3f3e76424c43a0daff29dc5557b.png",
     "/games/bangbang/rez/zh_CN/icon/item/fda0ee179702953917f925abdf1f8735.png",
     "/games/bangbang/rez/zh_CN/icon/item/fdd1d8d6fe8c1fc7750d789498a68702.png",
@@ -90177,8 +90630,10 @@
     "/games/bangbang/rez/zh_CN/icon/item/feiyi_pf03.png",
     "/games/bangbang/rez/zh_CN/icon/item/feiyi_pf06.png",
     "/games/bangbang/rez/zh_CN/icon/item/feiyi_pf_lock06.png",
+    "/games/bangbang/rez/zh_CN/icon/item/ff4ae810608e8990248d13d31d9eae2e.png",
     "/games/bangbang/rez/zh_CN/icon/item/ff6848fe867a39bdb7cd38bde024d8fd.png",
     "/games/bangbang/rez/zh_CN/icon/item/ffaf8b19e622349def32d38c127be240.png",
+    "/games/bangbang/rez/zh_CN/icon/item/ffc22fd8d8f2922e6e6938ae0d351bb4.png",
     "/games/bangbang/rez/zh_CN/icon/item/ffd770419e425ef6254fdaf47dbe93e8.png",
     "/games/bangbang/rez/zh_CN/icon/item/gangtiexia_pf01.png",
     "/games/bangbang/rez/zh_CN/icon/item/gangtiexia_pf03.png",
@@ -90406,6 +90861,7 @@
     "/games/bangbang/rez/zh_CN/icon/skills/0dd646719c1c0e121db614dd6e9347d1.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/0e1b618345eb36aa34b02b02fb5f1e61.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/0facb80aa27236ab523ba73feb7e3bdf.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/0fdc79e10320093b3436678e9d182921.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/1040e25d55b2c07355286a9b9a648eee.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/1075f056f641d58fafaca3beb143c9ae.png",
     "/games/bangbang/rez/zh_CN/icon/skills/107f6a7e7903252a6408f969dcc8d8f0.jpg",
@@ -90441,6 +90897,8 @@
     "/games/bangbang/rez/zh_CN/icon/skills/1b6f0421f5551f20bc7d351454694353.png",
     "/games/bangbang/rez/zh_CN/icon/skills/1ba001639286f1303f72b22e91d52ec9.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/1ba7277822d119f82da9af380e7167ad.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/1bb60db0585d998031d1c72fe1729f14.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/1bd341183639981923b0c869c6c4852d.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/1c590c0dde6ef9404623bac8bf6bb40f.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/1c6006b734ea266d209a1874cf322bab.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/1c8a8dbfd4eb3c1fb3df7fa170116122.jpg",
@@ -90457,9 +90915,11 @@
     "/games/bangbang/rez/zh_CN/icon/skills/20d40f3081f82c92845e10dbc540c7e9.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/22a3fd3319965b7414f7108ae87e20eb.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/22b1cd2c2bfb99774340e8ece4894d61.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/22b336d4ee18d39928f2cc06adb87b80.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/22d919c5a090c1ca8103656244a39876.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/233c83fcaed6118b8df60f89a505b36c.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/239910e75caaf51372df0016e2fe4d98.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/23d98301c9c19e4c652f1557b2568318.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/23f4fcdce1cdec9dbef27cc6ded053d2.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/244b6fb3d66d7cb204b721fdc00587c3.png",
     "/games/bangbang/rez/zh_CN/icon/skills/2490b391ddd82e0113d73f0bd82b909f.jpg",
@@ -90524,6 +90984,7 @@
     "/games/bangbang/rez/zh_CN/icon/skills/43414ec7b64e4ff585fe2cece5da1675.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/43b56d88c60fbcb4d67c282a035c273e.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/43c5b05fe2db7fc155f9f5bb9ee0c768.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/44719e0125fe14a219076a440a3ad227.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/4562e602da238750214d0719eb521571.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/456ce44b84709c1df3fac851b3407af8.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/4592e11321cf46187a3d78ee13c5ad5b.jpg",
@@ -90595,6 +91056,7 @@
     "/games/bangbang/rez/zh_CN/icon/skills/659d8b99047b09e9bea2f61f17bb103d.png",
     "/games/bangbang/rez/zh_CN/icon/skills/66088c59aec18ad4b4df7577c738e3a9.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/665ef265962bf35758a18cd88321c74c.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/667ad1c44441b17caa3ca0e72681a76d.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/671fe63dfe782e3c6d9ed0bb45a7ae23.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/6794781e16cce67b94dc61e5776d5591.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/680fbdcb44b75e0a7c7d483b5bca3ded.jpg",
@@ -90628,6 +91090,7 @@
     "/games/bangbang/rez/zh_CN/icon/skills/71b90a78c62f054d4de0c9310a42bf43.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/71ceac16c36143844ddf0e4a28981c0f.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/71d20c592afec1fadb085dca124b21eb.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/71fa1c57f5575fa78707af6908d73e01.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/7290e9f5ed0ffc10dde5d57ccfb1d3fb.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/72cdd356add59b93f3c15d9ffe8690f3.png",
     "/games/bangbang/rez/zh_CN/icon/skills/73851229283e7a0b8882834dcc9b43af.jpg",
@@ -90638,6 +91101,7 @@
     "/games/bangbang/rez/zh_CN/icon/skills/74c091173f5636c9ce0f8cd8194a3f41.png",
     "/games/bangbang/rez/zh_CN/icon/skills/7557200bfb71098ae66ad69f9510f784.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/756019a994841a25b6083ff11678c50e.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/75c03f9cbccb11decee49d44d559bf80.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/76535ec716121ec22604ddfe82f0875a.png",
     "/games/bangbang/rez/zh_CN/icon/skills/766f29c03dd7f50d0231692c2559c120.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/76d48389f8160065f9fa2c6b263704ef.jpg",
@@ -90670,6 +91134,7 @@
     "/games/bangbang/rez/zh_CN/icon/skills/804cd64df818fbddc07d8ef36f451483.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/8219b897a6d68c25ef389e678dfbbff1.png",
     "/games/bangbang/rez/zh_CN/icon/skills/8251d35c212531a7856f00628c094275.png",
+    "/games/bangbang/rez/zh_CN/icon/skills/826d53b1c227bf0f8670555eeb908fb9.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/8362044e056deef932fbdeeff6b096c0.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/839da9cfd7c4617c631853bb3e432f72.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/83c1bde77f91c4d68469494b51b2378f.jpg",
@@ -90845,6 +91310,7 @@
     "/games/bangbang/rez/zh_CN/icon/skills/c7fdd3dcc2f95be1e85a9bb138f3e6a9.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/c83f9b04dc45aa945330e10813e9baf5.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/c8856b21ce4e38f21d422e3b85f54940.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/c8e352c31f094309edd1548535cd08cf.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/c91fc51a90f62379066accaeace7cc8c.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/c92a1409ef24690dec0b80958f86c2bd.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/c9f73dd772371f18ddea78e15256cb0b.jpg",
@@ -90893,8 +91359,11 @@
     "/games/bangbang/rez/zh_CN/icon/skills/d74ffd77be6b76c079e541e161ce87ed.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/d80e0cc9d0d38cc5e17d928afa8a24a3.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/d868528267f41df0abee85cb58f6d3bd.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/d8bd359053440d704b7e2e57aa3e118b.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/d8fdc5a950d2561ce66089a8af059557.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/d9736886859d07d12244d7182787af45.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/d994ec2d570acb4362702b7e9aee70ac.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/d9b08c82ea41a7c4f899e3e00ccbe3a6.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/da546d5e200dba62aa790ef1a41a133b.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/da63c114d21c9155b66b4978f6c3f435.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/da977242759073f5b9b474698a647998.png",
@@ -90955,9 +91424,12 @@
     "/games/bangbang/rez/zh_CN/icon/skills/ecff906f5268e46a07f5a596dbe806d3.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/ed4229b8b4cc8393bdfbd2e901785e12.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/edf9165d8cc41ef7211a706036173040.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/eea160c1ceb45aba1ce96207a5c6cf73.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/ef218eae273ee3a8477e2f640c86b0db.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/ef42b2521828963c700c985b5589e072.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/efff768b312e81ddcf67786e0e4d9006.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/f0112dff28a71a9bfc76aa274a9817fa.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/f06d5b70f2292255fc14ee4d179bac1e.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/f0913733f21240575de2fd6f6bff3545.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/f0bc61d838e1a12184aa2ee576dd8c37.png",
     "/games/bangbang/rez/zh_CN/icon/skills/f0bca7b84b1afd6ff05b61e7b2297392.jpg",
@@ -90980,6 +91452,7 @@
     "/games/bangbang/rez/zh_CN/icon/skills/f9653ba090107c85771d0f8043cb17d2.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/f98732a6d49b720891fab52f51843f01.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/f9b55985994b08ec89872c5df66f1cef.jpg",
+    "/games/bangbang/rez/zh_CN/icon/skills/fabe165d764a76b9782158b4a65b0314.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/fad373647610312415f0d5f28fd41c93.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/fb466950232d84513c4c0d5381840fbf.jpg",
     "/games/bangbang/rez/zh_CN/icon/skills/fbbee545803b04aef93c2479d1d794d2.png",
@@ -91224,6 +91697,7 @@
     "/games/bangbang/rez/zh_CN/individual/big/318beb701367fd7030431d5a3584fc7f.png",
     "/games/bangbang/rez/zh_CN/individual/big/5a43fe4a737e497ffd1deb2f9fa5609d.png",
     "/games/bangbang/rez/zh_CN/individual/big/9c0b4e5b7190b54649efae54d35233a1.png",
+    "/games/bangbang/rez/zh_CN/individual/big/9f3c1b43306701c96253a1ef20562934.png",
     "/games/bangbang/rez/zh_CN/individual/big/a02ed9bb3e4e5a4115375c8cd857aafa.png",
     "/games/bangbang/rez/zh_CN/individual/big/bfa6efa084455116bb331980ebecdd0a.png",
     "/games/bangbang/rez/zh_CN/individual/big/ce578f10ac5cae317eba5ab38c54e47c.png",
@@ -91332,6 +91806,7 @@
     "/games/bangbang/rez/zh_CN/map/0b0c8352b84af0e15897b78983e2ae4e.png",
     "/games/bangbang/rez/zh_CN/map/0b23ee4b870d1070636b2614a1cdf37c.jpg",
     "/games/bangbang/rez/zh_CN/map/0b356b048cbbf937464133542346bb72.jpg",
+    "/games/bangbang/rez/zh_CN/map/0b5a4fabf30e7d6672d55fc4d615c37d.png",
     "/games/bangbang/rez/zh_CN/map/0bf9072aaeac86a3c568aea84adac090.jpg",
     "/games/bangbang/rez/zh_CN/map/0c0b13c84efb58fb9c92beb089ed702a.jpg",
     "/games/bangbang/rez/zh_CN/map/0c15c62ac2b95511e650b9bbdd2cd88a.png",
@@ -91988,6 +92463,8 @@
     "/games/bangbang/rez/zh_CN/map/d9e7332a50ea6acfd906b7159b125226.map",
     "/games/bangbang/rez/zh_CN/map/da575597d5a301e72fb0191fa31a1d1a.jpg",
     "/games/bangbang/rez/zh_CN/map/da94ff1da6b3a90bd326e1c7b7e57953.jpg",
+    "/games/bangbang/rez/zh_CN/map/data170_mechanics_r201_20260911.map",
+    "/games/bangbang/rez/zh_CN/map/data1_npc_r180.map",
     "/games/bangbang/rez/zh_CN/map/data70.map",
     "/games/bangbang/rez/zh_CN/map/db424eae662c383c940ed2381314c7d7.jpg",
     "/games/bangbang/rez/zh_CN/map/dba8ee5264786c30cb7fbf16f594657b.jpg",
@@ -93097,6 +93574,7 @@
     "/games/bangbang/rez/zh_CN/tank/body/685d917acb9c79d3ff3f5a34f185cf5e.png",
     "/games/bangbang/rez/zh_CN/tank/body/6a127a1a2baedf201e00a7e7089ca4b6.png",
     "/games/bangbang/rez/zh_CN/tank/body/6ae6bdf56d90f6f54d8c081e4adf2fc8.png",
+    "/games/bangbang/rez/zh_CN/tank/body/6b08aa1c0cc1f47a7a85a06519e89465.png",
     "/games/bangbang/rez/zh_CN/tank/body/6b586296d25f1707d268532fd2e91c2f.png",
     "/games/bangbang/rez/zh_CN/tank/body/6b622db7b6fa67fb733cd0229887d787.png",
     "/games/bangbang/rez/zh_CN/tank/body/6c34a64639f788fb896f899829455943.png",
@@ -93144,6 +93622,7 @@
     "/games/bangbang/rez/zh_CN/tank/body/84268961d5d80ab019b42c995e0be96a.png",
     "/games/bangbang/rez/zh_CN/tank/body/84c460890ce9d0fcf68b42c9920da6f0.png",
     "/games/bangbang/rez/zh_CN/tank/body/851f72f087121cae1675ff4437bb7ea9.png",
+    "/games/bangbang/rez/zh_CN/tank/body/862189aa0d0002c959fd400943012d48.png",
     "/games/bangbang/rez/zh_CN/tank/body/864a1e31a52419be54abac566d5d5071.png",
     "/games/bangbang/rez/zh_CN/tank/body/87124abee5977b630df8a9ab100684a3.png",
     "/games/bangbang/rez/zh_CN/tank/body/87a7e7ef1612139bb49c354a4f146dcf.png",
@@ -93154,8 +93633,10 @@
     "/games/bangbang/rez/zh_CN/tank/body/8b2ecf8a6c5ce113268c5247504554f1.png",
     "/games/bangbang/rez/zh_CN/tank/body/8ba45354a201dc120c11cdc21eb02b81.png",
     "/games/bangbang/rez/zh_CN/tank/body/8c8f4c0a2e866a9dd7fb534e75547f63.png",
+    "/games/bangbang/rez/zh_CN/tank/body/8cb37c89d8dcf9cf9c6a106d7aa51d68.png",
     "/games/bangbang/rez/zh_CN/tank/body/8df998a568fe0e73f04b4b54e9975c22.png",
     "/games/bangbang/rez/zh_CN/tank/body/9085e1dd61d4f36935a014802bccc8da.png",
+    "/games/bangbang/rez/zh_CN/tank/body/90a154413884c9ef8cf3201c262c2523.png",
     "/games/bangbang/rez/zh_CN/tank/body/90c1629835f7982f4d5eaa1039127f0c.png",
     "/games/bangbang/rez/zh_CN/tank/body/92e8a43db4ae0f6e36acd9c1197282fa.png",
     "/games/bangbang/rez/zh_CN/tank/body/93a865b2528821f5d8c640d0ffa527ab.png",
@@ -93366,6 +93847,7 @@
     "/games/bangbang/rez/zh_CN/tank/body/zhuge_pf01_body.png",
     "/games/bangbang/rez/zh_CN/tank/body/zhuge_pf02_body.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/00dd0112e334e7ac1bb27ae1a6b8f471.png",
+    "/games/bangbang/rez/zh_CN/tank/bullet/014bedab99c4e89b548d3a88f8a9d031.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/017551da78987f7417760aad97e31359.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/01b6a4e9b2afae52e7f71f246418b1d7.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/01f0eacfb331b1a632b5b698272dc9ee.png",
@@ -93503,6 +93985,7 @@
     "/games/bangbang/rez/zh_CN/tank/bullet/50d0c36c8ab88795ac83309c631b1299.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/513bcd626e761dc7d9a3449112572d86.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/51a71c0423fb03c0d94350d3b6d3b879.png",
+    "/games/bangbang/rez/zh_CN/tank/bullet/526d40d28b96acacb7708acc8be691ea.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/52cd4074e671d8562aeb8e9ee90a0b69.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/535676604cf50af0099fb49f726da9f6.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/5408a2f7dab5dacb82b8e30ae8a9324f.png",
@@ -93636,6 +94119,7 @@
     "/games/bangbang/rez/zh_CN/tank/bullet/9b79668fabfe6bfef939ffff42e7ffb6.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/9c8e7d5ce3157e254b7f4d5e29e7ca07.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/9d6ce9138b3b702734754febe834d263.png",
+    "/games/bangbang/rez/zh_CN/tank/bullet/9e952e1435b37c399c0be5caac9fe878.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/9ecae121f0d0a2467a2cd8fe67d145b2.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/9f9e1d6a9d5906524f05c41cf2eb017f.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/9fb89d102d202eb537fcd05530802837.png",
@@ -93643,6 +94127,7 @@
     "/games/bangbang/rez/zh_CN/tank/bullet/a05252c2c22591fbe0004967154a3ec3.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/a08744c39b391abded7ace36571899d5.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/a1f1f42151dfa149c673f0c5b90bc73a.png",
+    "/games/bangbang/rez/zh_CN/tank/bullet/a21bd142ffbd8c82c1cca5f51c96f8eb.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/a241bb0607ab024770ef55729570bf86.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/a3a70cb150c93ca127800378f63d122c.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/a3c500f5e8bd2da28b2cf4a536f29490.png",
@@ -93658,6 +94143,7 @@
     "/games/bangbang/rez/zh_CN/tank/bullet/a9199806a8d4c227beb08b8aec82e00c.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/aaa83e179ee5278ae858972a3d825d92.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/ab9d1fac47db47f84afea8aea4c4c030.png",
+    "/games/bangbang/rez/zh_CN/tank/bullet/aba83c39d10afcc707037521e6bbabc8.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/abd45187b39ccba7a99febe0a66afefc.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/ac0baa603e74129ada9c6c925824c485.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/ac31fe84961b785ed44996a1db823386.png",
@@ -93741,6 +94227,7 @@
     "/games/bangbang/rez/zh_CN/tank/bullet/d195c8bc6909e0290d2ddc03f6242bc1.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/d20e21caec114894b223b1d48bb8b71d.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/d274f4e8aaac9110cd25fd36c9d87d31.png",
+    "/games/bangbang/rez/zh_CN/tank/bullet/d2ecdcaf367fb21389a11c39fc6df1d1.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/d2fb36503c74b87bc21d680e6a9759e2.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/d39a22d1c14950b952a07c761ce36eaa.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/d3c90a34faed29432ed3b08ca001eb22.png",
@@ -93757,6 +94244,7 @@
     "/games/bangbang/rez/zh_CN/tank/bullet/d924ebe986ea7f184680b96f804aa611.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/d9e447530877936ad0aa47b9606105e7.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/da30713e8f59fc8b141065d5bafe7722.png",
+    "/games/bangbang/rez/zh_CN/tank/bullet/da764520bae8c8d65e2b4b1e83ebfdcc.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/dad18c63a1edf6ba3cf63aa862520856.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/daodan.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/db3244c5601e068bbd63526529314421.png",
@@ -93814,6 +94302,7 @@
     "/games/bangbang/rez/zh_CN/tank/bullet/f7df86991cd7a434d145c21a86727ddd.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/f81eacfa11df9470c101331480c393f3.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/f8b1e715325733bebc6843deab918d35.png",
+    "/games/bangbang/rez/zh_CN/tank/bullet/f906b984eb2cb9d1b8a8b8d63dd360fd.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/fb26f47fe9e5a4e189a060b81e663f73.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/fbc23cdea8d74b9bd4e8b1ed08ec162f.png",
     "/games/bangbang/rez/zh_CN/tank/bullet/fc1c0a4092cd297ade9d2f116221f24d.png",
@@ -93869,6 +94358,7 @@
     "/games/bangbang/rez/zh_CN/tank/cannon/130610eed542987aec1fc678bc1ef6d4.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/13ddc82fda10c696f2415253cbd5f774.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/144627fea8ebde6977dc561773f09d59.png",
+    "/games/bangbang/rez/zh_CN/tank/cannon/14a5722ccc7cfd177704b7c59f9f1f79.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/16390a5d25ff98d6b8eddf76ddbb144c.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/170d8b118687ce75e776761012076805.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/1729221712dc5a907347fb6962d03e01.png",
@@ -93907,6 +94397,7 @@
     "/games/bangbang/rez/zh_CN/tank/cannon/2b145d7c229d12da719fcbf21b2612a7.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/2b89e80dc0d510207e95431078312750.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/2c021e88945cc650f7f8fc583b97ebd7.png",
+    "/games/bangbang/rez/zh_CN/tank/cannon/2c31868ed6886a2413e8e4705d1ed00e.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/2cd4cacf8270b033869695bb8b78d557.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/2e935fa2cfc185febfe0cfee49b338c7.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/2f6b1fd17683da92dab045e9adab91e8.png",
@@ -94084,6 +94575,7 @@
     "/games/bangbang/rez/zh_CN/tank/cannon/b89845684a41f3662b0a956201269e4c.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/ba01461929a08b93fb9b9acce45507ec.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/bc2656d0c6ed11cc16411901a01911a2.png",
+    "/games/bangbang/rez/zh_CN/tank/cannon/bc7d83604302ce9b3951aa6df76754bb.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/bde2597286d9300cfad74acb5fba3901.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/bdfc3ac9fddf3fd0959216a3c239ee0d.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/bf1c6edde003f2395c6dc7002b8c02e5.png",
@@ -94104,6 +94596,7 @@
     "/games/bangbang/rez/zh_CN/tank/cannon/c9beb69a92f1cd5f5057769133fc7389.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/cb422f0e892b96283abb866872ce545d.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/cb73a5541273f3cb959d1cfbbc10ef3e.png",
+    "/games/bangbang/rez/zh_CN/tank/cannon/cc3dea0f7b3f775c433ce3811979cc2f.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/cf3470cd210e47604a071643ccac71eb.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/cf9c14e5975996460c05bf3432384714.png",
     "/games/bangbang/rez/zh_CN/tank/cannon/cfa2600328fb4ca71772ec69a0cfd73a.png",
@@ -94418,5 +94911,5 @@
     "/games/bangbang/rez/zh_CN/xml/ff4ec03ed676ac6b48d6d93c6ee5e0fc.xml",
     "/games/bangbang/rez/zh_CN/xml/ff4f9a5e01b37df3c29486b7125198e9.xml"
   ],
-  "bytes": 2804412040
+  "bytes": 2808001851
 }
