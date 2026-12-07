@@ -79,13 +79,13 @@ export class BattleView {
   constructor(client, store, run) {
     this.client = client; this.store = store; this.run = run;
     this.canvas = $('battle-canvas'); this.overlay = $('battle-overlay');
-    this.context = this.overlay.getContext('2d');
     this.surface = createSurface(this.canvas, {forceCanvas: rendererPreference() === 'canvas', onContextLost: event => {
       this.input.releaseAll(); this.message(event?.reason === 'webgl-restoration-failed'
         ? 'Chưa khôi phục được hình ảnh. Chọn Cài đặt → Đồ họa → Tương thích để kết nối lại.'
         : 'Bề mặt hiển thị đang khôi phục; hãy bấm vào bản đồ sau khi tải lại.');
     }});
     this.canvas = this.surface.canvas;
+    this.context = this.surface.overlay || this.overlay.getContext('2d');
     this.camera = {x: 0, y: 0, zoom: 1}; this.geometry = null; this.prepared = null;
     this.roboActive = false; this.roboCamera = new RoboCamera(); this.roboWorld = new RoboWorld(this);
     this.roboInputLife = null; this.roboSoundWanted = true;

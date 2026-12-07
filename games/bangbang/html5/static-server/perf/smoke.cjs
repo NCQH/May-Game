@@ -1040,6 +1040,8 @@ function emptyStats() {
       report.pvp.supported = await page.evaluate(
         () => Boolean(window.bbM8?.snapshot?.().play?.render?.supported));
       if (!report.pvp.supported) throw new Error('PvP scene assets are unsupported: '+await page.evaluate(()=>JSON.stringify(window.bbM8.snapshot().play.render)));
+      report.pvp.backend = await page.evaluate(() => window.bbM8.snapshot().view.backend);
+      assert.match(report.pvp.backend, /^Pixi/, 'battle uses the Pixi backend by default');
       await page.screenshot({ path: join(tmpdir(), 'bangbang-local-pvp.png') });
       report.pvp.screenshot = join(tmpdir(), 'bangbang-local-pvp.png');
       if(process.argv.includes('--motion-full-cycle')) {

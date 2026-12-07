@@ -1,9 +1,151 @@
 // Production PixiJS backend for the battle canvas. It implements the same
 // surface contract as SpriteSurface; BattleView and BattleInput are unchanged.
 import {
-  Application, BaseTexture, BLEND_MODES, ColorMatrixFilter, Container, Matrix,
+  Application, BaseTexture, BLEND_MODES, ColorMatrixFilter, Container, Graphics, Matrix, Text,
   Rectangle, SCALE_MODES, Sprite, Texture,
 } from './vendor/pixi/pixi.mjs';
+
+const OVERLAY_STATE = () => ({ fillStyle: '#000', strokeStyle: '#000', lineWidth: 1,
+  font: '10px sans-serif', textAlign: 'start', textBaseline: 'alphabetic', globalAlpha: 1 });
+
+class PixiOverlayContext {
+  constructor(surface) {
+    this.surface = surface;
+    this.root = new Container();
+    surface.app.stage.addChild(this.root);
+    this.state = OVERLAY_STATE();
+    this.matrix = new Matrix();
+    this.stack = [];
+    this.path = [];
+  }
+  save() { this.stack.push({state: {...this.state}, matrix: this.matrix.clone()}); }
+  restore() { const last = this.stack.pop(); if (last) { this.state = last.state; this.matrix = last.matrix; } }
+  setTransform() { this.matrix = new Matrix(); }
+  translate(x, y) { this.matrix.translate(x, y); }
+  scale(x, y) { this.matrix.scale(x, y); }
+  rotate(radians) { this.matrix.rotate(radians); }
+  clearRect() { this.root.removeChildren(); this.path = []; }
+  set fillStyle(value) { this.state.fillStyle = value; }
+  get fillStyle() { return this.state.fillStyle; }
+  set strokeStyle(value) { this.state.strokeStyle = value; }
+  get strokeStyle() { return this.state.strokeStyle; }
+  set lineWidth(value) { this.state.lineWidth = value; }
+  get lineWidth() { return this.state.lineWidth; }
+  set font(value) { this.state.font = value; }
+  get font() { return this.state.font; }
+  set textAlign(value) { this.state.textAlign = value; }
+  get textAlign() { return this.state.textAlign; }
+  set textBaseline(value) { this.state.textBaseline = value; }
+  get textBaseline() { return this.state.textBaseline; }
+  set globalAlpha(value) { this.state.globalAlpha = value; }
+  get globalAlpha() { return this.state.globalAlpha; }
+
+  holder() {
+    const holder = new Container();
+    holder.transform.setFromMatrix(this.matrix.clone());
+    this.root.addChild(holder);
+    return holder;
+  }
+  color(css, fallbackAlpha = 1) {
+    const value = String(css || '#000').trim();
+    const hex = /^#([0-9a-f]{3,8})$/i.exec(value);
+    if (hex) {
+      let raw = hex[1];
+      if (raw.length === 3) raw = raw.split('').map((c) => c + c).join('');
+      const alpha = raw.length === 8 ? parseInt(raw.slice(6, 8), 16) / 255 : fallbackAlpha;
+      return {color: parseInt(raw.slice(0, 6), 16), alpha: alpha * this.state.globalAlpha};
+    }
+    const rgba = /^rgba?\(([^)]+)\)$/i.exec(value);
+    if (rgba) {
+      const parts = rgba[1].split(',').map((part) => Number(part.trim()));
+      const alpha = (parts.length > 3 ? parts[3] : fallbackAlpha) * this.state.globalAlpha;
+      return {color: (parts[0] << 16) | (parts[1] << 8) | parts[2], alpha};
+    }
+    return {color: 0, alpha: this.state.globalAlpha};
+  }
+  fillRect(x, y, width, height) {
+    const holder = this.holder(), paint = this.color(this.state.fillStyle);
+    const graphics = new Graphics();
+    graphics.beginFill(paint.color, paint.alpha).drawRect(x, y, width, height).endFill();
+    holder.addChild(graphics);
+  }
+  strokeRect(x, y, width, height) {
+    const holder = this.holder(), paint = this.color(this.state.strokeStyle);
+    const graphics = new Graphics();
+    graphics.lineStyle(this.state.lineWidth, paint.color, paint.alpha).drawRect(x, y, width, height);
+    holder.addChild(graphics);
+  }
+  clearFill() { this.path = []; }
+  beginPath() { this.path = []; }
+  moveTo(x, y) { this.path.push(['move', x, y]); }
+  lineTo(x, y) { this.path.push(['line', x, y]); }
+  closePath() { this.path.push(['close']); }
+  arc(x, y, radius, start = 0, end = Math.PI * 2) { this.path.push(['arc', x, y, radius, start, end]); }
+  ellipse(x, y, rx, ry, rotation = 0, start = 0, end = Math.PI * 2) { this.path.push(['ellipse', x, y, rx, ry, rotation, start, end]); }
+  stroke() {
+    if (!this.path.length) return;
+    const holder = this.holder(), paint = this.color(this.state.strokeStyle);
+    const graphics = new Graphics();
+    graphics.lineStyle(this.state.lineWidth, paint.color, paint.alpha);
+    this.trace(graphics);
+    graphics.endFill?.();
+    holder.addChild(graphics);
+  }
+  fill() {
+    if (!this.path.length) return;
+    const holder = this.holder(), paint = this.color(this.state.fillStyle);
+    const graphics = new Graphics();
+    graphics.beginFill(paint.color, paint.alpha);
+    this.trace(graphics, true);
+    graphics.endFill();
+    holder.addChild(graphics);
+  }
+  trace(graphics, close = false) {
+    let started = false;
+    for (const command of this.path) {
+      if (command[0] === 'move') { graphics.moveTo(command[1], command[2]); started = true; }
+      else if (command[0] === 'line') graphics.lineTo(command[1], command[2]);
+      else if (command[0] === 'close') graphics.closePath();
+      else if (command[0] === 'arc') graphics.arc(command[1], command[2], command[3], command[4], command[5]);
+      else if (command[0] === 'ellipse') graphics.drawEllipse(command[1], command[2], command[3], command[4]);
+    }
+    if (close && started) graphics.closePath();
+  }
+  text(value, x, y, stroke = false) {
+    if (value == null || value === '') return;
+    const holder = this.holder();
+    const match = /(\d+(?:\.\d+)?)px\s+(.+)$/.exec(this.state.font) || [];
+    const weight = /^(\d{3})\s/.exec(this.state.font)?.[1] || '400';
+    const text = new Text(String(value), {
+      fontFamily: match[2] || 'system-ui', fontSize: Number(match[1]) || 11, fontWeight: weight,
+      fill: this.color(this.state.fillStyle).color, align: this.state.textAlign,
+    });
+    text.resolution = this.surface.pixelRatio || 1;
+    text.anchor.set(this.state.textAlign === 'center' ? .5 : this.state.textAlign === 'right' ? 1 : 0,
+      this.state.textBaseline === 'middle' ? .5 : 1);
+    text.position.set(x, y);
+    text.alpha = this.state.globalAlpha;
+    if (stroke) {
+      text.style.stroke = this.color(this.state.strokeStyle).color;
+      text.style.strokeThickness = this.state.lineWidth;
+    }
+    holder.addChild(text);
+  }
+  fillText(value, x, y) { this.text(value, x, y, false); }
+  strokeText(value, x, y) { this.text(value, x, y, true); }
+  drawImage(image, ...args) {
+    let sx = 0, sy = 0, sw = image.width, sh = image.height, dx, dy, dw, dh;
+    if (args.length === 2) { [dx, dy] = args; dw = image.width; dh = image.height; }
+    else if (args.length === 4) { [dx, dy, dw, dh] = args; }
+    else { [sx, sy, sw, sh, dx, dy, dw, dh] = args; }
+    const holder = this.holder();
+    const sprite = new Sprite(this.surface.frameTexture(image, sx, sy, sw, sh, false));
+    sprite.anchor.set(0);
+    sprite.position.set(dx, dy); sprite.width = dw; sprite.height = dh;
+    sprite.alpha = this.state.globalAlpha;
+    holder.addChild(sprite);
+  }
+}
 
 export class PixiSurface {
   constructor(canvas, {onContextLost = () => {}} = {}) {
@@ -22,8 +164,11 @@ export class PixiSurface {
       powerPreference: 'high-performance', preserveDrawingBuffer: false,
     });
     this.app.stop();
-    this.root = this.app.stage;
+    this.world = new Container();
+    this.app.stage.addChild(this.world);
+    this.root = this.world;
     this.parents = [this.root];
+    this.overlay = new PixiOverlayContext(this);
     this.gl = this.app.renderer.gl;
     try {
       const extension = this.gl.getExtension('WEBGL_debug_renderer_info');
