@@ -1,6 +1,7 @@
 // Shared browser helpers for Máy Game pages: saved record, status announcements and a small synth.
 // Loaded as a module before each game's own script; exposes globalThis.MayGameKit.
 import { getSettings } from "./settings.js";
+import { createStore as createSdkStore } from "./game-sdk.js";
 
 const PREFIX = "may-game:v1:";
 
@@ -52,27 +53,7 @@ if (typeof addEventListener === "function") {
 }
 
 function createStore(id) {
-  const key = PREFIX + id;
-  return {
-    read() {
-      try {
-        const value = JSON.parse(localStorage.getItem(key) || "null");
-        return value && typeof value === "object" && !Array.isArray(value) ? value : null;
-      } catch { return null; }
-    },
-    save(record) {
-      try {
-        localStorage.setItem(key, JSON.stringify({ ...record, version: record.version ?? 1, updatedAt: Date.now() }));
-        return { ok: true, savedAt: Date.now() };
-      } catch (error) {
-        const reason = error?.name === "QuotaExceededError" ? "quota"
-          : error?.name === "SecurityError" ? "denied" : "unknown";
-        warnSaveFailure(reason);
-        return { ok: false, reason };
-      }
-    },
-    write(record) { return this.save(record).ok; }, // Legacy boolean callers keep working.
-  };
+  return createSdkStore(id, { prefix: PREFIX, onError: warnSaveFailure });
 }
 
 // Notes are [frequency, startOffsetSeconds, durationSeconds, wave?]; gain stays near -20 dBFS.

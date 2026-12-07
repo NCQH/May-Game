@@ -2,7 +2,7 @@
   "private": true,
   "scripts": {
     "check": "node scripts/check-syntax.cjs && node scripts/bangbang/check-release-version.cjs",
-    "test": "node tests/regression-check.cjs && node tests/catalog-check.cjs && node tests/pvz-local-check.cjs && node tests/pvz-widescreen-check.cjs && node tests/flappy-check.cjs && node tests/tetris-check.cjs && node tests/snake-check.cjs && node tests/2048-check.cjs && node tests/do-min-check.cjs && node tests/pha-gach-check.cjs && node tests/co-caro-check.cjs && node tests/o-an-quan-check.cjs && node tests/co-tuong-check.cjs && node tests/pvz-chunk-check.cjs && node tests/pvz-trim-check.cjs && node tests/cloudflare-prune-check.cjs",
+    "test": "node tests/regression-check.cjs && node tests/catalog-check.cjs && node tests/sdk-check.cjs && node tests/pvz-local-check.cjs && node tests/pvz-widescreen-check.cjs && node tests/flappy-check.cjs && node tests/tetris-check.cjs && node tests/snake-check.cjs && node tests/2048-check.cjs && node tests/do-min-check.cjs && node tests/pha-gach-check.cjs && node tests/co-caro-check.cjs && node tests/o-an-quan-check.cjs && node tests/co-tuong-check.cjs && node tests/pvz-chunk-check.cjs && node tests/pvz-trim-check.cjs && node tests/cloudflare-prune-check.cjs",
     "test:browser": "playwright test",
     "bench": "node scripts/bench/run.cjs",
     "test:pvz": "node tests/pvz-local-check.cjs && node tests/pvz-widescreen-check.cjs",

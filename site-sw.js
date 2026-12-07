@@ -12,6 +12,7 @@ const SHELL = [
   "./assets/js/catalog.js",
   "./assets/js/settings.js",
   "./assets/js/game-kit.js",
+  "./assets/js/game-sdk.js",
   "./assets/js/game-menu.js",
   "./assets/css/shared.css",
   "./assets/favicon.ico?v=1",
