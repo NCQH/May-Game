@@ -46,6 +46,21 @@ check('score adds merged values and spawn happens only on change', () => {
   const before = JSON.stringify(s);
   assert.equal(g.move(s, 'left', () => 0), null); assert.equal(JSON.stringify(s), before);
 });
+check('tile sum is conserved except for the single spawn', () => {
+  let seed = 123456789;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const values = [0, 0, 0, 0, 2, 4, 8, 16];
+  const sum = (grid) => grid.reduce((total, value) => total + value, 0);
+  const directions = ['left', 'right', 'up', 'down'];
+  for (let run = 0; run < 200; run += 1) {
+    const grid = Array.from({ length: 16 }, () => values[Math.floor(rand() * values.length)]);
+    const s = state(grid);
+    const before = sum(s.grid);
+    const result = g.move(s, directions[Math.floor(rand() * directions.length)], seq(rand(), rand()));
+    if (!result) { assert.equal(sum(s.grid), before); continue; }
+    assert.equal(sum(s.grid), before + (result.spawned?.value || 0), `run ${run}`);
+  }
+});
 check('spawn picks 2 at 90% and 4 at 10% from injected random', () => {
   const a = Array(16).fill(0); assert.equal(g.spawnTile(a, seq(.99, .89)).value, 2); assert.equal(a[15], 2);
   const b = Array(16).fill(0); assert.equal(g.spawnTile(b, seq(0, .9)).value, 4); assert.equal(b[0], 4);
