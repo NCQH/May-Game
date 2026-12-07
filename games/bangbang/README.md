@@ -11,6 +11,14 @@ Bản PvE/PvP chạy trực tiếp trên web: client HTML5 gốc + JS engine tĩ
 - Đồ họa: chọn **Theo hệ thống / Đầy đủ / Giảm chuyển động**, áp dụng ngay và lưu cục bộ; giữ tín hiệu halo khi giảm chuyển động.
 - Đây là engine và dữ liệu cục bộ, không phải backend authoritative hoặc multiplayer online. Guild, ranked/online và world boss chưa hoàn thiện; công thức nâng phẩm/rank/pity trợ thủ chưa đạt đầy đủ native parity.
 
+## Đồ họa trận — PixiJS production
+
+- `vendor/pixi/pixi.mjs` pin **PixiJS 7.4.3** (MIT, LICENSE kèm theo), không CDN.
+- `pixi_surface.js` thay backend textured-quad: world + overlay Canvas2D-style được vẽ bằng Pixi Sprite/Graphics/Text; `BattleView`, input, asset store và DOM HUD giữ nguyên.
+- Mặc định `auto` dùng Pixi WebGL; `canvas` fallback Canvas2D, `legacy` WebGL cũ để rollback trong Cài đặt → Đồ họa.
+- Gate: `npm run test:renderer-parity` (pixel legacy vs Pixi) và `npm run bench:renderer` (throughput). Full-install smoke kiểm backend `Pixi WebGL`.
+- Cache/version vẫn là `bangbang-web-v46` trong working tree; cần bump release khi phát hành thay đổi renderer.
+
 ## Chạy local
 
 ```bash
