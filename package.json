@@ -12,7 +12,9 @@
     "test:xiangqi-wasm": "bash scripts/xiangqi/build-wasm.sh && node tests/xiangqi-wasm.test.cjs",
     "bench:xiangqi": "bash scripts/xiangqi/build-wasm.sh && node scripts/xiangqi/bench.cjs 4",
     "manifest:check": "node scripts/bangbang/check-manifest-hashes.cjs",
-    "bench:compare": "node scripts/bench/compare.cjs"
+    "bench:compare": "node scripts/bench/compare.cjs",
+    "test:renderer-parity": "node games/bangbang/html5/static-server/perf/renderer-parity.cjs",
+    "bench:renderer": "node games/bangbang/html5/static-server/perf/renderer-bench.cjs 1200"
   },
   "devDependencies": {
     "@playwright/test": "1.64.0"

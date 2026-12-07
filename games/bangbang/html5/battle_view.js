@@ -1,4 +1,4 @@
-import {SpriteSurface, rendererPreference, saveRendererPreference} from './sprite_surface.js';
+import {createSurface, rendererPreference, saveRendererPreference} from './sprite_surface.js';
 import {GodotBuffVfx} from './godot_buff_vfx.js';
 import {createBattleGeometry} from './battle_geometry.js';
 import {BattleInput} from './battle_input.js';
@@ -80,7 +80,7 @@ export class BattleView {
     this.client = client; this.store = store; this.run = run;
     this.canvas = $('battle-canvas'); this.overlay = $('battle-overlay');
     this.context = this.overlay.getContext('2d');
-    this.surface = new SpriteSurface(this.canvas, {forceCanvas: rendererPreference() === 'canvas', onContextLost: event => {
+    this.surface = createSurface(this.canvas, {forceCanvas: rendererPreference() === 'canvas', onContextLost: event => {
       this.input.releaseAll(); this.message(event?.reason === 'webgl-restoration-failed'
         ? 'Chưa khôi phục được hình ảnh. Chọn Cài đặt → Đồ họa → Tương thích để kết nối lại.'
         : 'Bề mặt hiển thị đang khôi phục; hãy bấm vào bản đồ sau khi tải lại.');
@@ -471,6 +471,7 @@ export class BattleView {
       } finally {
         if (this.roboActive) this.store.endRoboHudFrame();
       }
+      this.surface.present?.();
       if (this.lastFrameAt != null && now - this.lastFrameAt < 1000) this.frameTimes.push(now - this.lastFrameAt);
       this.lastFrameAt = now; this.frames += 1; this.drawTimes.push(performance.now() - begun);
       if (this.frameTimes.length > 1200) this.frameTimes.shift();

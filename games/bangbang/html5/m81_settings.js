@@ -407,7 +407,7 @@ export class M81Settings {
       const effective=motionPolicy.snapshot().effective==='reduced'?'Giảm chuyển động':'Đầy đủ';
       body.append(field('Chuyển động giao diện',motion),note(`Áp dụng ngay, không cần tải lại. Hiện tại: ${effective}. Không thay đổi kỹ năng hay tốc độ trận đấu.`));
       const heading=this.artwork('pictureHeading',20,9);if(heading)body.append(heading);
-      const renderer=selectInput([{value:'auto',label:'Tự động · ưu tiên GPU'},{value:'canvas',label:'Tương thích · Canvas 2D'}],rendererPreference());renderer.dataset.testid='m8-renderer';
+      const renderer=selectInput([{value:'auto',label:'Tự động · Pixi WebGL'},{value:'pixi',label:'Pixi WebGL'},{value:'legacy',label:'WebGL cũ'},{value:'canvas',label:'Tương thích · Canvas 2D'}],rendererPreference());renderer.dataset.testid='m8-renderer';
       body.append(field('Đồ họa trong trận',renderer),note('Lưu tại trình duyệt này. Tải lại trang để áp dụng chế độ đồ họa.'));
       body.append(this.button('Lưu đồ họa và tải lại',()=>{saveRendererPreference(renderer.value);globalThis.location.reload();},{disabled:this.pending||!!this.changed,testId:'m8-renderer-save'}));
       if(this.snapshot?.play?.phase==='scene'&&typeof this.onFullscreen==='function')body.append(this.button(document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình',()=>this.toggleFullscreen(),{

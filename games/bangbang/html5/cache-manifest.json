@@ -26670,8 +26670,8 @@
       "bytes": 2674
     },
     "/games/bangbang/html5/battle_view.js": {
-      "sha256": "106e3789a1025584e2df280f49034e70e7edcfa462d4ec7bd6d4fa4075cc6c96",
-      "bytes": 80379
+      "sha256": "382fea11f4c4df24ae050a08d3c496eb7491abcb15a158cf527eca0959f1ba1a",
+      "bytes": 80407
     },
     "/games/bangbang/html5/changelog.html": {
       "sha256": "75860c2d16b84b7f22929d2fc6e53664b24e56c42e43fe7be03cf106dcaebee5",
@@ -27366,8 +27366,8 @@
       "bytes": 6688
     },
     "/games/bangbang/html5/m81_settings.js": {
-      "sha256": "21e0f9945548afc04249a3107001297a48a00b1a576e03ab7114dadb9dec0b09",
-      "bytes": 32823
+      "sha256": "2c5477bdb1265bdeb27cbdb8b5251aa301db1211202ada189b8f5cdd09b90216",
+      "bytes": 32889
     },
     "/games/bangbang/html5/m81_shop_confirmation.css": {
       "sha256": "57e657a809a9db335881a7a3a8d401853b0b693876bd52ad7c101f2f8ca79de7",
@@ -27693,6 +27693,10 @@
       "sha256": "5d2eede55e80c949cb1f194e1102ec5f37616b2fb1ff670679e2737c532fd5bc",
       "bytes": 15804
     },
+    "/games/bangbang/html5/pixi_surface.js": {
+      "sha256": "8631d7c5a4297fb8718a09e717a1a53aeeb181a8147e2b844c22222e80eb8b48",
+      "bytes": 10252
+    },
     "/games/bangbang/html5/protocol.js": {
       "sha256": "f2e57eac0f4e045a44278c8743107a60659051396a3f1b180f2d6a3f81b0e66d",
       "bytes": 12185
@@ -27738,8 +27742,8 @@
       "bytes": 3088
     },
     "/games/bangbang/html5/sprite_surface.js": {
-      "sha256": "ae5f3e8306dd77d7be637e47782c2fa66e10f528229eb03dc8bbeab5299c52a4",
-      "bytes": 16092
+      "sha256": "f7bf9ed6bfa3d99b31c831cc8eec4880b4386ebdda62e17b193c19235ad36ebd",
+      "bytes": 16940
     },
     "/games/bangbang/html5/startup.js": {
       "sha256": "6c53ef0a96261740c61a3112972b96d3c216d04fd471ca7dad7ad1dc145e3dc8",
@@ -28441,6 +28445,14 @@
       "sha256": "d7518f330b7b7ae977425385883d75e68bfd2f57ba3d4b3bf9689b7dd46600e6",
       "bytes": 8678
     },
+    "/games/bangbang/html5/static-server/perf/renderer-bench.cjs": {
+      "sha256": "7c5eef8e45fb78e7c1ac02cf3566df7bd983df14b725be47721e2b38a31eea4d",
+      "bytes": 2806
+    },
+    "/games/bangbang/html5/static-server/perf/renderer-parity.cjs": {
+      "sha256": "ce5020fb7c2e1d1bf20f6fa9fbc2fb0e4bd8fa6ebcab51267dd9ace0546c8421",
+      "bytes": 5261
+    },
     "/games/bangbang/html5/static-server/perf/review-regression.cjs": {
       "sha256": "b9feec0c02f8c5df9f66bb470d0d7c158425c3c7965107b56bf4b46a511568d9",
       "bytes": 28147
@@ -28496,6 +28508,14 @@
     "/games/bangbang/html5/team_hud_state.js": {
       "sha256": "dfa861f06796bde56d1adb9d13462e558ac65c178e652383c3dc5531ad30b060",
       "bytes": 2855
+    },
+    "/games/bangbang/html5/vendor/pixi/LICENSE": {
+      "sha256": "5ce7447bc57f7349ffc48338782fbcabe613696e00712b20d66bc58e780f9473",
+      "bytes": 1092
+    },
+    "/games/bangbang/html5/vendor/pixi/pixi.mjs": {
+      "sha256": "3650b8dd4e7fb99f8af1ddc5a973b50efd4b0e22a24e2f64ea4e95cb38c41df7",
+      "bytes": 1046445
     },
     "/games/bangbang/html5/vendor_m82/ruffle-0.7.1/172de42e6619eac8f371.wasm": {
       "sha256": "1ed33b9b71a6b01b9aafafed660be343ffeb2d246c5d79e6425a32bf93e38207",
@@ -75377,6 +75397,7 @@
     "/games/bangbang/html5/maya_visibility.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/motion_policy.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/net.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/pixi_surface.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/protocol.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/protocol_m3.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/protocol_m4.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
@@ -82519,6 +82540,8 @@
     "/games/bangbang/html5/motion_policy.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/net.js",
     "/games/bangbang/html5/net.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/pixi_surface.js",
+    "/games/bangbang/html5/pixi_surface.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/protocol.js",
     "/games/bangbang/html5/protocol.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/protocol_m3.js",
@@ -82719,6 +82742,8 @@
     "/games/bangbang/html5/static-server/perf/measure.cjs",
     "/games/bangbang/html5/static-server/perf/migrate-e2e.cjs",
     "/games/bangbang/html5/static-server/perf/motion-regression.cjs",
+    "/games/bangbang/html5/static-server/perf/renderer-bench.cjs",
+    "/games/bangbang/html5/static-server/perf/renderer-parity.cjs",
     "/games/bangbang/html5/static-server/perf/review-regression.cjs",
     "/games/bangbang/html5/static-server/perf/serve.cjs",
     "/games/bangbang/html5/static-server/perf/smoke.cjs",
@@ -82736,6 +82761,8 @@
     "/games/bangbang/html5/tank_catalog.json",
     "/games/bangbang/html5/team_hud_state.js",
     "/games/bangbang/html5/team_hud_state.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/vendor/pixi/LICENSE",
+    "/games/bangbang/html5/vendor/pixi/pixi.mjs",
     "/games/bangbang/html5/vendor_m82/ruffle-0.7.1/172de42e6619eac8f371.wasm",
     "/games/bangbang/html5/vendor_m82/ruffle-0.7.1/878d548199cddef07035.wasm",
     "/games/bangbang/html5/vendor_m82/ruffle-0.7.1/LICENSE_APACHE",
@@ -94381,5 +94408,5 @@
     "/games/bangbang/rez/zh_CN/xml/ff4ec03ed676ac6b48d6d93c6ee5e0fc.xml",
     "/games/bangbang/rez/zh_CN/xml/ff4f9a5e01b37df3c29486b7125198e9.xml"
   ],
-  "bytes": 2796080346
+  "bytes": 2797147144
 }

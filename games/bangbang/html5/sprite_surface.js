@@ -1,18 +1,38 @@
 import {NativeColorFilterRenderer} from './m72_sprite_filters.js';
+import {PixiSurface} from './pixi_surface.js';
 
 /** A small textured-quad renderer; it has no game or collision logic.
  * Both backends draw the same source rectangles, pivots, opacity and rotation.
  * WebGL is preferred; Canvas2D is a supported fallback when GL is unavailable.
  */
+const RENDERER_VALUES = ['auto', 'pixi', 'canvas', 'legacy'];
 export function rendererPreference(storage) {
-  try { return (storage ?? globalThis.localStorage)?.getItem('bb-renderer') === 'canvas' ? 'canvas' : 'auto'; }
-  catch { return 'auto'; }
+  try {
+    const value = (storage ?? globalThis.localStorage)?.getItem('bb-renderer');
+    return RENDERER_VALUES.includes(value) ? value : 'auto';
+  } catch { return 'auto'; }
 }
 
 export function saveRendererPreference(value, storage) {
-  if (!['auto', 'canvas'].includes(value)) throw new Error('Chế độ đồ họa không hợp lệ.');
+  if (!RENDERER_VALUES.includes(value)) throw new Error('Chế độ đồ họa không hợp lệ.');
   try { (storage ?? globalThis.localStorage)?.setItem('bb-renderer', value); }
   catch { throw new Error('Trình duyệt chưa cho lưu cài đặt đồ họa.'); }
+}
+
+export function createSurface(canvas, options = {}) {
+  const preference = options.preference || rendererPreference();
+  if (preference === 'canvas') return new SpriteSurface(canvas, {...options, forceCanvas: true});
+  if (preference === 'legacy') return new SpriteSurface(canvas, options);
+  try {
+    return new PixiSurface(canvas, options);
+  } catch (error) {
+    // A canvas cannot switch from WebGL to Canvas2D; replace only this node.
+    const replacement = canvas.cloneNode(false);
+    canvas.replaceWith(replacement);
+    const surface = new SpriteSurface(replacement, options);
+    surface.fallbackReason = `pixi-failed:${error?.message || error}`;
+    return surface;
+  }
 }
 
 export class SpriteSurface {
@@ -293,6 +313,8 @@ export class SpriteSurface {
       }
     }
   }
+
+  present() {}
 
   dispose() {
     this.colorFilters?.dispose();

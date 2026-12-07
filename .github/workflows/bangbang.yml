@@ -73,6 +73,8 @@ jobs:
         run: node games/bangbang/html5/static-server/perf/review-regression.cjs
       - name: Core geometry self-check
         run: node games/bangbang/html5/static-server/engine/selftest.js
+      - name: Renderer parity (legacy WebGL vs Pixi)
+        run: node games/bangbang/html5/static-server/perf/renderer-parity.cjs
       - name: Browser smoke including randomized PvP
         run: node games/bangbang/html5/static-server/perf/smoke.cjs --random-pvp
       - name: Legacy save migration E2E
