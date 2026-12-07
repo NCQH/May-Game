@@ -29,6 +29,8 @@ jobs:
         run: bash scripts/bangbang/build-site.sh
       - name: Release version consistency
         run: node scripts/bangbang/check-release-version.cjs
+      - name: Asset manifest hashes
+        run: node scripts/bangbang/check-manifest-hashes.cjs
       - name: Install E2E dependencies
         run: npm ci
       - name: Install Chromium

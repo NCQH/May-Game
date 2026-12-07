@@ -6,8 +6,8 @@
       "bytes": 19512
     },
     "/games/bangbang/html5/asset-cache.js": {
-      "sha256": "cb87ec273c1cd79561dba644c08d987a347f4d7a7edf37ebb6bde5021d268e65",
-      "bytes": 7072
+      "sha256": "54b8e68703f7d8a2a884ea9595fe0dac5bc9ddaa09944076d59d645d0ab2690a",
+      "bytes": 7938
     },
     "/games/bangbang/html5/assets/boot/splash.png": {
       "sha256": "ccf86902b969ce589289bf6c0f0afeedf01a925f2f42446f0e064f666bff295a",
@@ -28422,8 +28422,8 @@
       "bytes": 688280
     },
     "/games/bangbang/html5/static-server/perf/asset-cache.test.cjs": {
-      "sha256": "89dfa72cfce74157c039b807b51b2ef48412ff744a5d5992d973269919ce3e12",
-      "bytes": 3928
+      "sha256": "860ccb5b5e35841cce55ff7404e5e0775faddb4b879eafe57f30a5cc79ac109e",
+      "bytes": 4164
     },
     "/games/bangbang/html5/static-server/perf/halo-fallback.test.cjs": {
       "sha256": "10e92d6943a626e81f5fcc9d856f2cfbd3f46649ff40f32bcf40d5187bdcd7f3",
@@ -94381,5 +94381,5 @@
     "/games/bangbang/rez/zh_CN/xml/ff4ec03ed676ac6b48d6d93c6ee5e0fc.xml",
     "/games/bangbang/rez/zh_CN/xml/ff4f9a5e01b37df3c29486b7125198e9.xml"
   ],
-  "bytes": 2796079244
+  "bytes": 2796080346
 }

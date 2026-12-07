@@ -33,3 +33,11 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/microsoft-edge \
 - Không đo GPU timing, draw call hay browser-process RAM.
 - PvP/PvE frame chưa có trong harness này; dùng `perf/smoke.cjs` cho chức năng.
 - Playwright xoá `test-results/` khi chạy browser suite; lưu kết quả baseline ra ngoài nếu cần giữ lâu dài.
+
+## So sánh baseline
+
+```bash
+node scripts/bench/compare.cjs baseline.json candidate.json --tolerance 0.2
+```
+
+So sánh median `coldMs`/`readyMs` theo scenario; thoát mã 1 nếu scenario tệ hơn quá tolerance (mặc định 20%). Dùng cùng fixture/viewport/DPR/máy; không so sánh khác điều kiện.

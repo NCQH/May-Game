@@ -10,7 +10,9 @@
     "trim:pvz": "node scripts/pvz/trim-pvz.cjs .site",
     "chunk:pvz": "node scripts/pvz/chunk-main-pak.cjs .site",
     "test:xiangqi-wasm": "bash scripts/xiangqi/build-wasm.sh && node tests/xiangqi-wasm.test.cjs",
-    "bench:xiangqi": "bash scripts/xiangqi/build-wasm.sh && node scripts/xiangqi/bench.cjs 4"
+    "bench:xiangqi": "bash scripts/xiangqi/build-wasm.sh && node scripts/xiangqi/bench.cjs 4",
+    "manifest:check": "node scripts/bangbang/check-manifest-hashes.cjs",
+    "bench:compare": "node scripts/bench/compare.cjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.0"
