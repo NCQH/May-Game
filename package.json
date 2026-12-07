@@ -8,7 +8,9 @@
     "test:pvz": "node tests/pvz-local-check.cjs && node tests/pvz-widescreen-check.cjs",
     "audit:static": "python3 scripts/check-static.py .site",
     "trim:pvz": "node scripts/pvz/trim-pvz.cjs .site",
-    "chunk:pvz": "node scripts/pvz/chunk-main-pak.cjs .site"
+    "chunk:pvz": "node scripts/pvz/chunk-main-pak.cjs .site",
+    "test:xiangqi-wasm": "bash scripts/xiangqi/build-wasm.sh && node tests/xiangqi-wasm.test.cjs",
+    "bench:xiangqi": "bash scripts/xiangqi/build-wasm.sh && node scripts/xiangqi/bench.cjs 4"
   },
   "devDependencies": {
     "@playwright/test": "1.64.0"
