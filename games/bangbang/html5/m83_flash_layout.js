@@ -1,6 +1,7 @@
 /* Game360MainFrame: stretch the sea backdrop, center an unscaled 1000x600
- * middle canvas, and anchor the 760x46 MenuButtonFrame right=-2/bottom=4.
- * Small HTML viewports may shrink to fit; larger windows never magnify UI.
+ * middle canvas, and anchor CharInfo/Coin/BottomBar/MenuButtonFrame to the
+ * resized stage edges (menu right=-2/bottom=4). The reference Ruffle client
+ * proves the chrome stays at native size and the middle canvas never magnifies.
  */
 export const FLASH_WORLD_MIN = Object.freeze({width:1000,height:600});
 export const FLASH_MENU = Object.freeze({width:760,height:46,right:-2,bottom:4});
@@ -19,4 +20,4 @@ export function flashOutsideLayout(width,height,panel=FLASH_WORLD_MIN) {
 
 // The chapter map is a navigable outside screen with the native bottom dock,
 // not a blocking dialog. Equipment/companion windows can be opened above it.
-export const outsideModalScreen=screen=>['garage','crystals','inventory','shop','profile','military','leaderboard','guild','companions','mailbox','worldboss'].includes(screen);
+export const outsideModalScreen=screen=>['garage','crystals','inventory','shop','profile','military','leaderboard','guild','companions','mailbox','worldboss','quests'].includes(screen);

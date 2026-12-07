@@ -69,7 +69,8 @@ export function parseCharacter(stream) {
   const uuid = text.decode(p.subarray(uuidAt + 2, uuidAt + 2 + uuidLength));
   const currencyAt = uuidAt + 2 + uuidLength;
   const currency = [0, 1, 2, 3, 4, 5].map((i) => i32(p, currencyAt + i * 4));
-  return { name, uuid, currency, thew: i16(p, 76), thewBuy: i16(p, 78),
+  return { name, uuid, currency, level: p[5], exp: i32(p, 10),
+    thew: i16(p, 76), thewBuy: i16(p, 78),
     avatarId: u32(p, 52), decorateId: u32(p, 56) };
 }
 
@@ -94,6 +95,8 @@ export function patchCharacter(stream, state) {
   const currencyAt = 130 + name.length + uuidLength;
   (state.currency || []).slice(0, 6).forEach((value, i) => writeI32(payload, currencyAt + i * 4, Number(value) || 0));
   payload.set(tail, currencyAt + 24);
+  if (state.level != null) payload[5] = Number(state.level) & 255;
+  if (state.exp != null) writeI32(payload, 10, Number(state.exp) || 0);
   if (state.thew != null) writeI16(payload, 76, Number(state.thew) || 0);
   if (state.thewBuy != null) writeI16(payload, 78, Number(state.thewBuy) || 0);
   if (state.avatarId != null) writeI32(payload, 52, Number(state.avatarId) || 0);

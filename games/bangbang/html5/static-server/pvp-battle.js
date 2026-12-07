@@ -76,5 +76,6 @@ export async function createPvpBattle({
     tick(deltaMs = 50) { return pack(engine.advance(deltaMs)); },
     handle(msgId, payload) { return pack(engine.handle(msgId, payload)); },
     get finished() { return engine.finished; },
+    get won() { return engine.pk.winner === 1; },
   };
 }

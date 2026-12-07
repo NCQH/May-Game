@@ -1,5 +1,13 @@
 # BangBang Web
 
+## v52 — 2026-12-08 — Nhân vật mới, nhiệm vụ và bot cùng cấp tank
+
+- Nhân vật tạo mới bắt đầu **Lv1**, chỉ có **Pegasus Lv3**, ví tân thủ và quest log; hồ sơ cũ giữ nguyên.
+- Lên cấp bằng nhiệm vụ/PvE/PvP; EXP được lưu qua reload; **PvP bot dùng đúng cấp tank chính**.
+- Garage hiển thị đủ tank, tank chưa mở ở dạng khóa; skin chưa sở hữu để dành làm phần thưởng/shop.
+- Panel nhiệm vụ dùng asset native, 140 quest offline (chính/phụ) có điều kiện, tiến độ và nhận EXP/bạc/vật phẩm.
+- Thay 12 asset UI còn chữ Hán bằng bản Việt/neutral; 294 asset source-only không tham chiếu được giữ nguyên.
+
 ## v48 — 2026-12-07 — Rollback renderer mặc định
 
 - A/B trong trận thật (cùng map 19, cùng phòng bot): Pixi ~66 ms/frame (~15 FPS) so với WebGL cũ ~16,7 ms (~60 FPS); p99 Pixi tới 100 ms.

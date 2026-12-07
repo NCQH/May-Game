@@ -10,6 +10,8 @@ import { companionAttributes } from '../m81314_companion_math.js';
 import { encodeFrame } from '../sixcube.js';
 import { encodeS1104 } from './engine/protocol.js';
 import { crystalReservedCounts } from '../m8_crystal_state.js';
+import { addExperience } from './level-progress.js';
+import { normalizeQuestState, questSnapshot, applyQuestEvent, initQuestProgress, claimQuest } from './quests.js';
 import {
   parseCharacter, patchCharacter, parseContainers, containerFrame, walkFrames,
   garageFrame as buildGarageFrame, settingFlagsFrame, playerOptionsFrame,
@@ -85,6 +87,13 @@ class R {
 }
 let tankVisuals = {};
 let primaryTank;
+let characterProgress = null;
+let levelCatalog = null;
+let gateGarageFrame = null;
+let clearSkinsOnLogin = false;
+let questCatalog = null;
+let questState = null;
+let expRules = { pvp: { win: 60, loss: 25 }, pve: { winBase: 40, winPerDifficulty: 10, loss: 10 } };
 let pveRoom = null;
 let nextPveScene = 1001;
 let pve = null;
@@ -139,6 +148,19 @@ function patchItem(row, values) {
 function avatarFrame(avatarId) { return encodeFrame(1023, new Writer().u32(avatarId || 0).finish()); }
 function characterFieldFrame(fieldType, value) {
   return encodeFrame(85, new Writer().u8(fieldType).u32(value || 0).string('').finish());
+}
+// Local account progression. New characters start at level 1; the client and
+// server share m83_chrome_catalog.levels for the native 0..40 EXP curve.
+async function grantAccountExp(amount) {
+  const gain = Math.max(0, Math.trunc(Number(amount) || 0));
+  if (!gain || !characterProgress) return 0;
+  const before = Math.max(1, Math.trunc(Number(characterProgress.level) || 1));
+  Object.assign(characterProgress, addExperience(characterProgress, gain, levelCatalog));
+  await idbSet('character-progress', characterProgress);
+  if (pvp?.player) pvp.player.level = characterProgress.level;
+  const frames = [characterFieldFrame(28, characterProgress.level), characterFieldFrame(29, characterProgress.exp)];
+  for (const role of ROLES) send(role, joinFrames(frames));
+  return characterProgress.level - before;
 }
 function companionActiveFrame(uuid) { return encodeFrame(1056, new Writer().string(uuid || '').finish()); }
 function companionFrame(action, success, code, uuid, previous, current) {
@@ -335,6 +357,43 @@ async function grantMailRewards(rewards) {
   }
   return { frames };
 }
+async function questHandle(role, id, payload) {
+  let value = null;
+  try {
+    const length = payload[0] | (payload[1] << 8);
+    value = JSON.parse(new TextDecoder().decode(payload.subarray(2, 2 + length)));
+  } catch {}
+  const requestId = typeof value?.request_id === 'string' ? value.request_id : '';
+  const reply = (data) => send(role, encodeFrame(id === 60010 ? 60011 : 60013,
+    new Writer().string(JSON.stringify(data)).finish()));
+  if (!questCatalog || !questState) {
+    reply({ v: 1, ok: false, request_id: requestId, error: 'Nhiệm vụ chưa sẵn sàng.' }); return;
+  }
+  if (id === 60010) {
+    reply({ v: 1, ok: true, request_id: requestId, action: 'snapshot',
+      ...questSnapshot(questCatalog, questState, characterProgress) });
+    return;
+  }
+  const result = claimQuest(questCatalog, questState, characterProgress, Number(value?.quest_id));
+  if (result.error) { reply({ v: 1, ok: false, request_id: requestId, error: result.error }); return; }
+  if (result.rewardExp) await grantAccountExp(result.rewardExp).catch((error) => console.error('Quest EXP:', error));
+  const rewards = [];
+  if (result.rewardGolden) rewards.push({ kind: 'currency', id: 'golden', quantity: result.rewardGolden });
+  for (const item of result.items) {
+    const definition = garageCatalog?.items?.[String(item.itemId)];
+    if (definition && [0, 2, 3, 4, 5, 7, 9, 10].includes(Number(definition.containerType))) {
+      rewards.push({ kind: 'item', id: Number(item.itemId), quantity: Math.max(1, Number(item.count) || 1) });
+    }
+  }
+  const granted = rewards.length ? await grantMailRewards(rewards) : { frames: [] };
+  if (granted.error) console.error('Quest reward:', granted.error);
+  initQuestProgress(questCatalog, questState, characterProgress, primaryTank?.level || 1);
+  await idbSet('quest-profile', questState);
+  for (const frame of granted.frames || []) send(role, frame);
+  reply({ v: 1, ok: true, request_id: requestId, action: 'claim', quest: result.quest,
+    rewards: { exp: result.rewardExp, golden: result.rewardGolden, items: result.items },
+    ...questSnapshot(questCatalog, questState, characterProgress) });
+}
 async function mailboxHandle(role, payload) {
   let value;
   try {
@@ -430,6 +489,9 @@ function pvpHandle(role, data) {
     if (!entry.length) { rejectRequest(role, id, 'Trận PvP không còn ở bước tải.'); return true; }
     const room = pvp.room;
     const player = pvp.characters()[0];
+    // Bot tanks always share the player's primary-tank level, including a
+    // garage upgrade made after the room was created.
+    for (const bot of pvp.bots) bot.tankLevel = primaryTank.level;
     createPvpBattle({
       mapId: room.config.mapId, sceneId: pvp.sceneId,
       player, bots: pvp.bots, charId: accountId, name: player.name,
@@ -439,10 +501,22 @@ function pvpHandle(role, data) {
       sendBattle(role, tickFrame());
       sendBattle(role, joinFrames([entry[0], ...battle.start]));
       clearInterval(pvpTimer);
+      let expSettled = false;
       pvpTimer = setInterval(() => {
         const out = battle.tick(50);
         if (out.length) sendBattle(role, joinFrames(out));
-        if (battle.finished) clearInterval(pvpTimer);
+        if (battle.finished) {
+          if (!expSettled) {
+            expSettled = true;
+            grantAccountExp(battle.won ? expRules.pvp.win : expRules.pvp.loss)
+              .catch((error) => console.error('PvP EXP:', error));
+            if (questCatalog && questState && applyQuestEvent(questCatalog, questState, characterProgress,
+              { kind: 'pvp_match', won: battle.won }).length) {
+              idbSet('quest-profile', questState).catch((error) => console.error('Quest save:', error));
+            }
+          }
+          clearInterval(pvpTimer);
+        }
       }, 50);
     }).catch((error) => {
       if (pvp.room !== room) return;
@@ -552,7 +626,8 @@ function setExternal(tank, externalId) {
   if (pvp.player.externals) pvp.player.externals[tank.tankId] = externalId;
   if (tank === primaryTank) pvp.player.externalId = externalId;
 }
-function parseGarage(stream, savedUuid, savedSkins) {
+function readGarageRows(stream) {
+  const rows = [];
   let off = 0;
   while (off + 8 <= stream.length) {
     const len = stream[off] | (stream[off + 1] << 8);
@@ -560,11 +635,15 @@ function parseGarage(stream, savedUuid, savedSkins) {
     if (id === 1150) {
       const r = new R(stream.subarray(off + 8, off + len));
       const count = r.u16();
-      for (let i = 0; i < count; i++) garageTanks.push(readTankInstance(r));
+      for (let i = 0; i < count; i++) rows.push(readTankInstance(r));
     }
     if (!len) break;
     off += len;
   }
+  return rows;
+}
+function parseGarage(stream, savedUuid, savedSkins) {
+  garageTanks.push(...readGarageRows(stream));
   for (const [uuid, externalId] of Object.entries(savedSkins || {})) {
     const tank = garageTanks.find((row) => row.uuid === uuid);
     if (tank && Number.isInteger(Number(externalId))) setExternal(tank, Number(externalId));
@@ -831,6 +910,7 @@ function syncEnter() {
   if (!frames || !walletState) return enter;
   enter = patchCharacter(frames.gateEnter, {
     name: profile.name, ...walletState,
+    ...(characterProgress ? { level: characterProgress.level, exp: characterProgress.exp } : {}),
     avatarId: cosmeticState?.avatarId, decorateId: cosmeticState?.decorateId,
   });
   return enter;
@@ -864,14 +944,38 @@ async function load() {
   try { garageCatalog = await (await fetch(new URL('../m8_garage_catalog.json', import.meta.url))).json(); } catch { garageCatalog = null; }
   try { accountCatalog = await (await fetch(new URL('../m8_account_catalog.json', import.meta.url))).json(); } catch { accountCatalog = null; }
   try { crystalCatalog = await (await fetch(new URL('../m8_crystal_catalog.json', import.meta.url))).json(); } catch { crystalCatalog = null; }
+  try { levelCatalog = (await (await fetch(new URL('../m83_chrome_catalog.json', import.meta.url))).json()).levels || null; } catch { levelCatalog = null; }
+  try { expRules = await (await fetch(new URL('./exp-rules.json', import.meta.url))).json() || expRules; } catch {}
+  try { questCatalog = await (await fetch(new URL('./quest-catalog.json', import.meta.url))).json(); } catch { questCatalog = null; }
   await Promise.race([initPromise, new Promise((resolve) => setTimeout(resolve, 100))]);
   setProgressProfile(await idbGet('pve-profile'), (profile) => idbSetMany([['pve-profile', structuredClone(profile)]]));
+  const savedGarage = await idbGet('garage-state');
+  const seedMarker = await idbGet('seed-v1');
+  const fresh = !seedMarker && !savedGarage?.rows?.length;
+  clearSkinsOnLogin = fresh && !(await idbGet('skins-cleared-v1'));
   const seed = parseBagUuids(frames.gateExtra1100 || new Uint8Array());
   const saved = await idbGet('pve-bag');
-  setBag(Array.isArray(saved) ? saved.filter((item) => !seed.has(item.uuid)) : saved, (items) => idbSetMany([['pve-bag', structuredClone(items)]]));
+  const starter = fresh ? [
+    { uuid: 'starter-3000004', itemId: 3000004, count: 10, slotNo: 0 },
+    { uuid: 'starter-3000147', itemId: 3000147, count: 10, slotNo: 1 },
+  ] : null;
+  setBag(fresh ? starter : (Array.isArray(saved) ? saved.filter((item) => !seed.has(item.uuid)) : saved),
+    (items) => idbSetMany([['pve-bag', structuredClone(items)]]));
   const character = parseCharacter(frames.gateEnter);
+  characterProgress = await idbGet('character-progress');
+  if (!characterProgress) {
+    characterProgress = fresh ? { level: 1, exp: 0 }
+      : { level: character?.level || 36, exp: character?.exp || 0 };
+    await idbSet('character-progress', characterProgress);
+  }
+  questState = normalizeQuestState(await idbGet('quest-profile'));
   walletState = await idbGet('wallet-stamina');
-  if (!walletState && character) {
+  if (fresh) {
+    walletState = walletState || { currency: character?.currency || [0, 0, 0, 0, 0, 0],
+      thew: character?.thew ?? 200, thewBuy: character?.thewBuy ?? 0, thewVip: 0 };
+    walletState.currency = [100, 0, 1000, 0, 0, 0];
+    await idbSet('wallet-stamina', walletState);
+  } else if (!walletState && character) {
     walletState = { currency: character.currency, thew: character.thew, thewBuy: character.thewBuy, thewVip: 0 };
     await idbSet('wallet-stamina', walletState);
   }
@@ -897,18 +1001,37 @@ async function load() {
   await idbSet('crystals', crystalState);
   syncEnter();
   parseBagItems(frames.gateGarage);
-  const savedGarage = await idbGet('garage-state');
   garageTanks.length = 0;
-  parseGarage(savedGarage?.rows?.length ? buildGarageFrame(savedGarage.rows, 1, 0) : frames.gateGarage,
-    await idbGet('primary-tank'), await idbGet('garage-skins'));
+  let garageSource;
+  if (savedGarage?.rows?.length) garageSource = buildGarageFrame(savedGarage.rows, 1, 0);
+  else if (fresh) {
+    const captured = readGarageRows(frames.gateGarage).find((tank) => tank.tankId === 10000035);
+    if (!captured) throw new Error('Không tìm thấy Pegasus trong capture.');
+    const row = { ...captured, wire: new Uint8Array(captured.wire) };
+    patchTank(row, { level: 3, exp: 0, strength: 0, strengthCount: 0, haloId: 0, crystalSchemeId: 0 });
+    garageSource = buildGarageFrame([row], 1, 0);
+  } else garageSource = frames.gateGarage;
+  parseGarage(garageSource, await idbGet('primary-tank'), await idbGet('garage-skins'));
+  if (fresh) {
+    const pegasus = garageTanks.find((tank) => tank.tankId === 10000035);
+    patchTank(pegasus, { level: 3 });
+    setPrimary(pegasus);
+  }
   for (const tank of garageTanks) if (garageProgress[tank.uuid]) patchTank(tank, garageProgress[tank.uuid]);
   setPrimary(primaryTank); // Derive battle state only after saved progression is applied.
+  if (characterProgress) pvp.player.level = characterProgress.level;
+  if (questCatalog && questState) {
+    initQuestProgress(questCatalog, questState, characterProgress, primaryTank?.level || 1);
+    await idbSet('quest-profile', questState);
+  }
   // parseGarage patches skin ids into the captured frame views; persist copies.
   garageState = { rows: garageTanks.map((tank) => ({
     uuid: tank.uuid, tankId: tank.tankId, level: tank.level,
     externalId: tank.externalId, wire: new Uint8Array(tank.wire),
   })) };
   await idbSet('garage-state', garageState);
+  gateGarageFrame = fresh ? buildGarageFrame(garageState.rows, 1, 0) : frames.gateGarage;
+  await idbSet('seed-v1', { version: 1, at: Date.now() });
   self.postMessage({ buffers: { AUTH: buffers.AUTH.sab, GATE: buffers.GATE.sab } });
   self.postMessage({ ready: true, profile });
   for (const role of ROLES) { send(role, frames.handshake); handshook[role] = true; }
@@ -928,7 +1051,8 @@ function startPveRoom(role) {
 }
 function pvePlayer() {
   const { tankId, level, externalId } = primaryTank;
-  return { ...OFFLINE_PLAYER, name: profile.name, tankId, tankLevel: level, externalId, ready: 1 };
+  return { ...OFFLINE_PLAYER, name: profile.name, tankId, tankLevel: level, externalId, ready: 1,
+    level: characterProgress?.level ?? OFFLINE_PLAYER.level };
 }
 function leavePve(role) {
   const sceneId = pveRoom?.sceneId;
@@ -945,10 +1069,25 @@ async function enterPveScene(role, room) {
     pve = session;
     sendBattle(role, tickFrame());
     sendBattle(role, joinFrames([s1586(0, 0), ...session.start]));
+    let expSettled = false;
     pveTimer = setInterval(() => {
       const out = session.tick(50);
       if (out.length) sendBattle(role, joinFrames(out));
-      if (session.finished) { clearInterval(pveTimer); pve = null; }
+      if (session.finished) {
+        if (!expSettled) {
+          expSettled = true;
+          const gain = session.won
+            ? expRules.pve.winBase + expRules.pve.winPerDifficulty * Number(session.difficulty || 0)
+            : expRules.pve.loss;
+          grantAccountExp(gain).catch((error) => console.error('PvE EXP:', error));
+          if (session.won && questCatalog && questState && applyQuestEvent(questCatalog, questState, characterProgress,
+            { kind: 'pve_win' }).length) {
+            idbSet('quest-profile', questState).catch((error) => console.error('Quest save:', error));
+          }
+        }
+        clearInterval(pveTimer);
+        pve = null;
+      }
     }, 50);
   } catch (error) {
     if (pveRoom !== room) return;
@@ -1002,11 +1141,18 @@ async function handle(role, data) {
     return;
   }
   if (id === 60004 || id === 60008) { send(role,await offlineEconomy.handle(id,data.subarray(8))); return; }
+  if (id === 60010 || id === 60012) { await questHandle(role, id, data.subarray(8)); return; }
   if (id === 52) send(role, frames.gate903);
   else if (id === 54) send(role, frames.gate1008);
   else if (id === 56) send(role, enter);
-  else if (id === 72) send(role, frames.gateGarage);
-  else if (id === 165) send(role, joinFrames([frames.gateExtra1100, frames.gateFinal, ...cityLoginFrames(), ...bagLoginFrames(), ...restoreFrames()]));
+  else if (id === 72) send(role, gateGarageFrame || frames.gateGarage);
+  else if (id === 165) {
+    const clearSkins = clearSkinsOnLogin;
+    clearSkinsOnLogin = false;
+    if (clearSkins) idbSet('skins-cleared-v1', { at: Date.now() }).catch(() => {});
+    send(role, joinFrames([frames.gateExtra1100, frames.gateFinal, ...cityLoginFrames(), ...bagLoginFrames(), ...restoreFrames(),
+      ...(clearSkins ? [containerFrame(6, [], 3)] : [])]));
+  }
   else if (id === 600 || id === 304) {
     const reader = new Reader(data.subarray(8));
     if (id === 600) {
@@ -1379,6 +1525,10 @@ async function handle(role, data) {
     }
     await idbSet('inventory', inventoryState);
     await persistGarageProgress(tank);
+    if (id === 203 && questCatalog && questState && applyQuestEvent(questCatalog, questState, characterProgress,
+      { kind: 'tank_level', level: tank.level }).length) {
+      await idbSet('quest-profile', questState);
+    }
     for (const type of spent.changed) {
       send(role, containerFrame(type, inventoryState.get(type).rows, 3));
     }
@@ -1457,10 +1607,19 @@ self.onmessage = (event) => {
     self.postMessage({ token });
     preloadPveCatalogs().catch(() => {});
   } else if (pve && ['debugWin', 'debugLose'].includes(data.type)) {
-    const out = pve.finish(data.type === 'debugWin');
+    const won = data.type === 'debugWin';
+    const gain = won
+      ? expRules.pve.winBase + expRules.pve.winPerDifficulty * Number(pve.difficulty || 0)
+      : expRules.pve.loss;
+    const out = pve.finish(won);
     if (out.length) sendBattle('GATE', joinFrames(out));
     clearInterval(pveTimer);
     pve = null;
+    grantAccountExp(gain).catch((error) => console.error('PvE EXP:', error));
+    if (won && questCatalog && questState && applyQuestEvent(questCatalog, questState, characterProgress,
+      { kind: 'pve_win' }).length) {
+      idbSet('quest-profile', questState).catch((error) => console.error('Quest save:', error));
+    }
   }
 };
 

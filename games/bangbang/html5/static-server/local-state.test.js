@@ -29,17 +29,24 @@ assert.ok(character.name.length > 0 && character.uuid.length > 0, 'name/uuid par
 assert.equal(character.currency.length, 6);
 assert.equal(character.currency[0], 36000, 'captured cash');
 assert.equal(character.thew, 100, 'captured thew');
+assert.equal(character.level, 36, 'captured level');
+assert.equal(character.exp, 0, 'captured exp');
 
 const patched = patchCharacter(enter, {
   name: 'Kiểm Tra', currency: [1, 2, 3, 4, 5, 6], thew: 700, thewBuy: 3,
+  level: 1, exp: 7,
 });
 const reread = parseCharacter(patched);
 assert.equal(reread.name, 'Kiểm Tra');
 assert.deepEqual(reread.currency, [1, 2, 3, 4, 5, 6]);
 assert.equal(reread.thew, 700);
 assert.equal(reread.thewBuy, 3);
+assert.equal(reread.level, 1);
+assert.equal(reread.exp, 7);
 const decodedCharacter = decodePacket({ msgId: 1016, payload: framePayload(patched, 1016) });
 assert.equal(decodedCharacter.type, 'characterData');
+assert.equal(decodedCharacter.level, 1);
+assert.equal(decodedCharacter.exp, 7);
 assert.equal(decodedCharacter.currency.cash, 1);
 assert.equal(decodedCharacter.currency.presentPoint, 6);
 

@@ -68,7 +68,8 @@ for(const bot of randomRoom.bots) {
   assert.equal(bot.externalId,visuals[bot.tankId].base,'random bot uses supported base appearance');
   assert.notEqual(bot.tankId,randomRoom.player.tankId);
 }
-assert.deepEqual(randomRoom.bots.map(b=>b.tankLevel),[2,3,4,5,1,2,3,4,6]);
+assert.deepEqual(randomRoom.bots.map(b=>b.tankLevel),
+  Array(9).fill(randomRoom.player.tankLevel));
 const stableRoster=structuredClone(randomRoom.bots),previousDraws=draws;
 randomRoom.handle(encodeHallRequest());
 assert.deepEqual(randomRoom.bots,stableRoster);

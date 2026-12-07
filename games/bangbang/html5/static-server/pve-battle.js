@@ -343,5 +343,6 @@ export async function createPveBattle({ mapId = 201, tankId = 10000044, name = '
     finish(won) { const raw = engine.finish(won); const frames = settled(raw); engine.outbox.length = 0; return pack(frames); },
     get finished() { return engine.finished; },
     get won() { return engine.won; },
+    get difficulty() { return difficulty; },
   };
 }

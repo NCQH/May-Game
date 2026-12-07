@@ -1648,26 +1648,26 @@
     },
     "zh_CN/qq/3366/lanzuanshoptip.png": {
       "logical": "zh_CN/qq/3366/lanzuanshoptip.png",
-      "url": "/rez/zh_CN/qq/3366/46632f72cc5c1244a3d16bd99811406b.png",
+      "url": "/html5/assets_m8/zh_clean/46632f72cc5c1244a3d16bd99811406b.png",
       "width": 177,
       "height": 25,
       "bytes": 2761,
       "sha256": "37d640162f1faa3ba1402cd0c09756e1b0cdef9ab36e5cea2970050ea22df5a2",
       "source": {
-        "path": "www/rez/zh_CN/qq/3366/46632f72cc5c1244a3d16bd99811406b.png",
+        "path": "www/html5/assets_m8/zh_clean/46632f72cc5c1244a3d16bd99811406b.png",
         "sha256": "37d640162f1faa3ba1402cd0c09756e1b0cdef9ab36e5cea2970050ea22df5a2"
       },
       "conversion": "Original mapped image bytes unchanged"
     },
     "zh_CN/gui_summer/controls/vip/super/img_shop_tip_t.png": {
       "logical": "zh_CN/gui_summer/controls/vip/super/img_shop_tip_t.png",
-      "url": "/rez/zh_CN/gui_summer/controls/vip/super/73628e27c8fa9438b31581f29d8fca1e.png",
+      "url": "/html5/assets_m8/zh_clean/73628e27c8fa9438b31581f29d8fca1e.png",
       "width": 231,
       "height": 24,
       "bytes": 4280,
       "sha256": "5cbb956a114f5bfd9540d3119243b981cd65677131f5b258b65bbb874c4f81b5",
       "source": {
-        "path": "www/rez/zh_CN/gui_summer/controls/vip/super/73628e27c8fa9438b31581f29d8fca1e.png",
+        "path": "www/html5/assets_m8/zh_clean/73628e27c8fa9438b31581f29d8fca1e.png",
         "sha256": "5cbb956a114f5bfd9540d3119243b981cd65677131f5b258b65bbb874c4f81b5"
       },
       "conversion": "Original mapped image bytes unchanged"
@@ -3195,13 +3195,13 @@
     },
     "zh_CN/char/girl025.png": {
       "logical": "zh_CN/char/girl025.png",
-      "url": "/rez/zh_CN/char/21e2a7674fecb24766d5575ca33c4c97.png",
+      "url": "/html5/assets_m8/zh_clean/21e2a7674fecb24766d5575ca33c4c97.png",
       "width": 180,
       "height": 240,
       "bytes": 18909,
       "sha256": "4ba5f98dd99187b8fa6c27c5ca58ba2c623614a228b4a8de6ab74503732f33ca",
       "source": {
-        "path": "www/rez/zh_CN/char/21e2a7674fecb24766d5575ca33c4c97.png",
+        "path": "www/html5/assets_m8/zh_clean/21e2a7674fecb24766d5575ca33c4c97.png",
         "sha256": "4ba5f98dd99187b8fa6c27c5ca58ba2c623614a228b4a8de6ab74503732f33ca"
       },
       "conversion": "Original mapped image bytes unchanged"
@@ -13678,8 +13678,8 @@
     "www/rez/zh_CN/gui_summer/controls/shop/74fdc4f6d3d963e488b8842499d66567.png": "914665cac2dae88259a9bd842eba14e86c69390beef85cbd3c37d1b71c18247f",
     "www/rez/zh_CN/gui_summer/controls/shop/efa518d33150df583d62ff21e7cabb9c.png": "aa1b6d56b786380c2501541e08d83bcc69081c71662022d69de3a8cdf098143a",
     "www/rez/zh_CN/gui_summer/controls/shop/d4f4608852fb696c5adac867d2d568e4.png": "9c52e4969f7a55decbdc3eea0d4a61d5c955c82c9bc131f6ef903b9e828318d8",
-    "www/rez/zh_CN/qq/3366/46632f72cc5c1244a3d16bd99811406b.png": "37d640162f1faa3ba1402cd0c09756e1b0cdef9ab36e5cea2970050ea22df5a2",
-    "www/rez/zh_CN/gui_summer/controls/vip/super/73628e27c8fa9438b31581f29d8fca1e.png": "5cbb956a114f5bfd9540d3119243b981cd65677131f5b258b65bbb874c4f81b5",
+    "www/html5/assets_m8/zh_clean/46632f72cc5c1244a3d16bd99811406b.png": "37d640162f1faa3ba1402cd0c09756e1b0cdef9ab36e5cea2970050ea22df5a2",
+    "www/html5/assets_m8/zh_clean/73628e27c8fa9438b31581f29d8fca1e.png": "5cbb956a114f5bfd9540d3119243b981cd65677131f5b258b65bbb874c4f81b5",
     "www/rez/zh_CN/gui_summer/controls/public/f6c833403e6c67cbe4987df8fa08e4c6.png": "c6179429093f3dab351f1dc93a19f298e4c48deebf6bdd072581ff29397de54f",
     "www/rez/zh_CN/gui_summer/controls/tankbarn/79fb75f8e04401c6dd144eddd7b4729e.png": "e6937e0921472fbd22d5306cb87dab026f0da7f6a681b0ea17615308c1c4fbc2",
     "www/rez/zh_CN/gui_summer/controls/tankbarn/5bf3b0c5ece8231f08775836a9c6da03.png": "1dd507407aceebff590d88d15670c926b0e0c77d73e283d47c0920a32d6cf279",
@@ -13806,7 +13806,7 @@
     "www/rez/zh_CN/char/15799a09eccb805c45c1704d5be14abc.png": "39136d8c7fdc9cc04d6f8c2a8cc214f9f846c690b1d90fccf64ca6fbc1cc3801",
     "www/rez/zh_CN/char/220983a116749199e22643880578135b.png": "7c2216bcd52cea9392d811b6cf3adfa02abb74881be34f113af8a63e3b34cf7d",
     "www/rez/zh_CN/char/650ef8ca62fa6d24ec94af23307e0614.png": "00324c8331a5257f6da27f572b520e7058edb2fc1cd3ca337d2f7ebc3a252aa4",
-    "www/rez/zh_CN/char/21e2a7674fecb24766d5575ca33c4c97.png": "4ba5f98dd99187b8fa6c27c5ca58ba2c623614a228b4a8de6ab74503732f33ca",
+    "www/html5/assets_m8/zh_clean/21e2a7674fecb24766d5575ca33c4c97.png": "4ba5f98dd99187b8fa6c27c5ca58ba2c623614a228b4a8de6ab74503732f33ca",
     "www/rez/zh_CN/char/4340c1ef742c4b59894df971ec97a947.png": "456d306a77ba0306fe03261a828b131449d615b3f848236c25fc48e94a69060f",
     "www/rez/zh_CN/char/8a726572207aaf940dd5e9ed0145e287.png": "96240cd2161befb29fe7ab6316fd04e4e5a0433f87ff3943629d223355c6c785",
     "www/rez/zh_CN/char/9d8e4eaa9c608bcbf6e67e725d775e0e.png": "4415427e41d84741c9d109a7dd037c767214320824f26ffd70813b5203564bfb",

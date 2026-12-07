@@ -498,22 +498,23 @@ export class PvpRoom {
         const j = Math.floor(this.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      const levels = [...this.setup.allies, ...this.setup.enemies];
-      if (pool.length < levels.length) throw new Error('Không đủ tank bot khác nhau.');
+      const count = this.setup.allies.length + this.setup.enemies.length;
+      if (pool.length < count) throw new Error('Không đủ tank bot khác nhau.');
       this.bots = defaultBots({ allies: this.setup.allies.length, enemies: this.setup.enemies.length,
         humanTankId: this.player.tankId, tanks: pool.map(t => t.tankId) });
       this.bots.forEach((bot, i) => {
         bot.name = pool[i].nativeName || pool[i].name;
-        bot.tankLevel = levels[i];
+        bot.tankLevel = this.player.tankLevel;
         bot.externalId = pool[i].externalId || 0;
       });
       name = botRoomName(row.mode, row.mapId);
     } else if (this.setup) {
       this.bots = defaultBots({ allies: this.setup.allies.length, enemies: this.setup.enemies.length,
         humanTankId: this.player.tankId });
-      const levels = [...this.setup.allies, ...this.setup.enemies];
-      this.bots.forEach((bot, i) => {
-        bot.tankLevel = levels[i];
+      this.bots.forEach((bot) => {
+        // Every bot tank, including the sandbox training map, shares the
+        // player's primary-tank level.
+        bot.tankLevel = this.player.tankLevel;
         bot.externalId = this.tanks.find(tank => tank.tankId === bot.tankId)?.externalId || 0;
       });
     }

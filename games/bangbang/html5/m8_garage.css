@@ -95,3 +95,7 @@
 .m85-skin-scroll-range:focus-visible { outline:2px solid #fff;outline-offset:2px; }
 
 .m812-halo-status{margin:0;line-height:18px;font-size:12px;pointer-events:none;}
+
+/* Catalog tanks not owned by the profile stay visible as locked cells. */
+.m8-garage .m8-garage-cell.m8-garage-locked > img:first-child { filter:grayscale(.55) brightness(.85); }
+.m8-garage .m8-garage-cell.m8-garage-locked .m8-garage-cell-portrait { filter:grayscale(1) brightness(.5); }

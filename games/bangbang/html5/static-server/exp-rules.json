@@ -1,0 +1,4 @@
+{
+  "pvp": { "win": 60, "loss": 25 },
+  "pve": { "winBase": 40, "winPerDifficulty": 10, "loss": 10 }
+}

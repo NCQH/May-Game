@@ -11074,7 +11074,7 @@
     "zh_CN/icon/skills/skill_tiqiu.jpg": {
       "logical": "zh_CN/icon/skills/skill_tiqiu.jpg",
       "mapped": "zh_CN/icon/skills/167dd0d684d47f13292e0e274d42a051.jpg",
-      "url": "/rez/zh_CN/icon/skills/167dd0d684d47f13292e0e274d42a051.jpg",
+      "url": "/html5/assets_m8/zh_clean/167dd0d684d47f13292e0e274d42a051.jpg",
       "exists": true,
       "bytes": 1866,
       "sha256": "5da6f89cdebd1522c4e9daa45b49679cdede439c221daadd8f5ee4c70d701eec",
@@ -11092,14 +11092,14 @@
         255,
         255
       ],
-      "sourcePath": "www/rez/zh_CN/icon/skills/167dd0d684d47f13292e0e274d42a051.jpg",
+      "sourcePath": "www/html5/assets_m8/zh_clean/167dd0d684d47f13292e0e274d42a051.jpg",
       "category": "original",
       "status": "ready"
     },
     "zh_CN/icon/skills/skill_jipao.jpg": {
       "logical": "zh_CN/icon/skills/skill_jipao.jpg",
       "mapped": "zh_CN/icon/skills/4592e11321cf46187a3d78ee13c5ad5b.jpg",
-      "url": "/rez/zh_CN/icon/skills/4592e11321cf46187a3d78ee13c5ad5b.jpg",
+      "url": "/html5/assets_m8/zh_clean/4592e11321cf46187a3d78ee13c5ad5b.jpg",
       "exists": true,
       "bytes": 1856,
       "sha256": "a6ffc627b2d8e56c5888f08dcd99db2d64d2349ba2c62d12d02ea1c54707e765",
@@ -11117,14 +11117,14 @@
         255,
         255
       ],
-      "sourcePath": "www/rez/zh_CN/icon/skills/4592e11321cf46187a3d78ee13c5ad5b.jpg",
+      "sourcePath": "www/html5/assets_m8/zh_clean/4592e11321cf46187a3d78ee13c5ad5b.jpg",
       "category": "original",
       "status": "ready"
     },
     "zh_CN/icon/skills/skill_touqiu.jpg": {
       "logical": "zh_CN/icon/skills/skill_touqiu.jpg",
       "mapped": "zh_CN/icon/skills/fe95fe4a9d31241d9ce20466792c3e90.jpg",
-      "url": "/rez/zh_CN/icon/skills/fe95fe4a9d31241d9ce20466792c3e90.jpg",
+      "url": "/html5/assets_m8/zh_clean/fe95fe4a9d31241d9ce20466792c3e90.jpg",
       "exists": true,
       "bytes": 1867,
       "sha256": "19f3ee5fe0d500a5b7eb2cb8e8ed99969199898b8777ff4d2af05198d5cfd860",
@@ -11142,14 +11142,14 @@
         255,
         255
       ],
-      "sourcePath": "www/rez/zh_CN/icon/skills/fe95fe4a9d31241d9ce20466792c3e90.jpg",
+      "sourcePath": "www/html5/assets_m8/zh_clean/fe95fe4a9d31241d9ce20466792c3e90.jpg",
       "category": "original",
       "status": "ready"
     },
     "zh_CN/icon/skills/skill_xiqiu.jpg": {
       "logical": "zh_CN/icon/skills/skill_xiqiu.jpg",
       "mapped": "zh_CN/icon/skills/a8565424003c693f95f6968396da6bf9.jpg",
-      "url": "/rez/zh_CN/icon/skills/a8565424003c693f95f6968396da6bf9.jpg",
+      "url": "/html5/assets_m8/zh_clean/a8565424003c693f95f6968396da6bf9.jpg",
       "exists": true,
       "bytes": 1870,
       "sha256": "8079aec3dd35de38f4e37c6f7b0adc212fb13d21764890376c2ba9cd99787b45",
@@ -11167,7 +11167,7 @@
         255,
         255
       ],
-      "sourcePath": "www/rez/zh_CN/icon/skills/a8565424003c693f95f6968396da6bf9.jpg",
+      "sourcePath": "www/html5/assets_m8/zh_clean/a8565424003c693f95f6968396da6bf9.jpg",
       "category": "original",
       "status": "ready"
     },
@@ -529277,7 +529277,7 @@
       "asset": {
         "logical": "zh_CN/icon/skills/skill_tiqiu.jpg",
         "mapped": "zh_CN/icon/skills/167dd0d684d47f13292e0e274d42a051.jpg",
-        "url": "/rez/zh_CN/icon/skills/167dd0d684d47f13292e0e274d42a051.jpg",
+        "url": "/html5/assets_m8/zh_clean/167dd0d684d47f13292e0e274d42a051.jpg",
         "exists": true,
         "bytes": 1866,
         "sha256": "5da6f89cdebd1522c4e9daa45b49679cdede439c221daadd8f5ee4c70d701eec",
@@ -529295,7 +529295,7 @@
           255,
           255
         ],
-        "sourcePath": "www/rez/zh_CN/icon/skills/167dd0d684d47f13292e0e274d42a051.jpg",
+        "sourcePath": "www/html5/assets_m8/zh_clean/167dd0d684d47f13292e0e274d42a051.jpg",
         "category": "original",
         "status": "ready"
       }
@@ -529307,7 +529307,7 @@
       "asset": {
         "logical": "zh_CN/icon/skills/skill_jipao.jpg",
         "mapped": "zh_CN/icon/skills/4592e11321cf46187a3d78ee13c5ad5b.jpg",
-        "url": "/rez/zh_CN/icon/skills/4592e11321cf46187a3d78ee13c5ad5b.jpg",
+        "url": "/html5/assets_m8/zh_clean/4592e11321cf46187a3d78ee13c5ad5b.jpg",
         "exists": true,
         "bytes": 1856,
         "sha256": "a6ffc627b2d8e56c5888f08dcd99db2d64d2349ba2c62d12d02ea1c54707e765",
@@ -529325,7 +529325,7 @@
           255,
           255
         ],
-        "sourcePath": "www/rez/zh_CN/icon/skills/4592e11321cf46187a3d78ee13c5ad5b.jpg",
+        "sourcePath": "www/html5/assets_m8/zh_clean/4592e11321cf46187a3d78ee13c5ad5b.jpg",
         "category": "original",
         "status": "ready"
       }
@@ -529337,7 +529337,7 @@
       "asset": {
         "logical": "zh_CN/icon/skills/skill_jipao.jpg",
         "mapped": "zh_CN/icon/skills/4592e11321cf46187a3d78ee13c5ad5b.jpg",
-        "url": "/rez/zh_CN/icon/skills/4592e11321cf46187a3d78ee13c5ad5b.jpg",
+        "url": "/html5/assets_m8/zh_clean/4592e11321cf46187a3d78ee13c5ad5b.jpg",
         "exists": true,
         "bytes": 1856,
         "sha256": "a6ffc627b2d8e56c5888f08dcd99db2d64d2349ba2c62d12d02ea1c54707e765",
@@ -529355,7 +529355,7 @@
           255,
           255
         ],
-        "sourcePath": "www/rez/zh_CN/icon/skills/4592e11321cf46187a3d78ee13c5ad5b.jpg",
+        "sourcePath": "www/html5/assets_m8/zh_clean/4592e11321cf46187a3d78ee13c5ad5b.jpg",
         "category": "original",
         "status": "ready"
       }
@@ -529392,7 +529392,7 @@
       "asset": {
         "logical": "zh_CN/icon/skills/skill_touqiu.jpg",
         "mapped": "zh_CN/icon/skills/fe95fe4a9d31241d9ce20466792c3e90.jpg",
-        "url": "/rez/zh_CN/icon/skills/fe95fe4a9d31241d9ce20466792c3e90.jpg",
+        "url": "/html5/assets_m8/zh_clean/fe95fe4a9d31241d9ce20466792c3e90.jpg",
         "exists": true,
         "bytes": 1867,
         "sha256": "19f3ee5fe0d500a5b7eb2cb8e8ed99969199898b8777ff4d2af05198d5cfd860",
@@ -529410,7 +529410,7 @@
           255,
           255
         ],
-        "sourcePath": "www/rez/zh_CN/icon/skills/fe95fe4a9d31241d9ce20466792c3e90.jpg",
+        "sourcePath": "www/html5/assets_m8/zh_clean/fe95fe4a9d31241d9ce20466792c3e90.jpg",
         "category": "original",
         "status": "ready"
       }
@@ -529422,7 +529422,7 @@
       "asset": {
         "logical": "zh_CN/icon/skills/skill_xiqiu.jpg",
         "mapped": "zh_CN/icon/skills/a8565424003c693f95f6968396da6bf9.jpg",
-        "url": "/rez/zh_CN/icon/skills/a8565424003c693f95f6968396da6bf9.jpg",
+        "url": "/html5/assets_m8/zh_clean/a8565424003c693f95f6968396da6bf9.jpg",
         "exists": true,
         "bytes": 1870,
         "sha256": "8079aec3dd35de38f4e37c6f7b0adc212fb13d21764890376c2ba9cd99787b45",
@@ -529440,7 +529440,7 @@
           255,
           255
         ],
-        "sourcePath": "www/rez/zh_CN/icon/skills/a8565424003c693f95f6968396da6bf9.jpg",
+        "sourcePath": "www/html5/assets_m8/zh_clean/a8565424003c693f95f6968396da6bf9.jpg",
         "category": "original",
         "status": "ready"
       }

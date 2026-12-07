@@ -15,6 +15,7 @@ import {flashOutsideLayout,outsideModalScreen} from './m83_flash_layout.js';
 import {FLASH_CURRENCIES,createFlashCharacterChrome,createNativeCurrency,nativeMenuFilters} from './m83_chrome.js';
 import {BATTLE_MAPS as PK_MAPS,isBattleMode as isPKMode,battleMapName as pkMapName} from './m810_modes.js';
 import {M81314Pve} from './m81314_pve.js';
+import {M813Quests} from './m813_quests.js';
 import {M81330WorldBoss} from './m81330_worldboss_ui.js';
 import {isWorldBossScene} from './m81330_protocol.js';
 import {BOT_AI_OPTIONS,createRoomInvitationBanner} from './m81337_rooms_ui.js';
@@ -22,7 +23,7 @@ import {BOT_AI_OPTIONS,createRoomInvitationBanner} from './m81337_rooms_ui.js';
 const mapName=pkMapName;
 const busyPhases=new Set(['web','auth','gate','sync','reconnecting']);
 const screenNames={lobby:'Sảnh',hall:'Đấu trường',garage:'Tank',crystals:'Ngọc',inventory:'Túi đồ',
-  shop:'Cửa hàng',profile:'Hồ sơ',military:'Quân hàm',leaderboard:'Xếp hạng',guild:'Guild',companions:'Trợ thủ',mailbox:'Hòm thư',worldboss:'Boss Thế Giới',pve:'PvE đơn',room:'Phòng',selecting:'Chọn tank',loading:'Đang vào trận'};
+  shop:'Cửa hàng',profile:'Hồ sơ',military:'Quân hàm',leaderboard:'Xếp hạng',guild:'Guild',companions:'Trợ thủ',mailbox:'Hòm thư',worldboss:'Boss Thế Giới',pve:'PvE đơn',room:'Phòng',selecting:'Chọn tank',loading:'Đang vào trận',quests:'Nhiệm vụ'};
 export function outsideStageSize(screen){return screen==='loading'?{width:1000,height:618}:screen==='shop'?{width:1020,height:620}:['guild','hall','room'].includes(screen)?{width:1018,height:618}:{width:1000,height:600};}
 function place(node,x,y,width,height) {
   Object.assign(node.style,{position:'absolute',left:`${x}px`,top:`${y}px`});
@@ -103,36 +104,37 @@ export class M8UI {
       if(['hall','pve'].includes(this.screen))return this.navigate('lobby');
       if(window.__bbOffline) return location.reload();
       return this.run(()=>this.client.logout());
-    },719,7,{width:32,height:32,testId:'m8-logout'});
+    },720,7,{width:32,height:32,testId:'m8-logout'});
     this.exit.append(place(assetImage(this.assets.get('public.return'),''),-1,-1,34,34));
     this.header.append(this.characterChrome.host,this.wallet);
     this.mailboxButton=actionButton('Hòm thư',()=>this.navigate('mailbox'),{className:'m81329-mail-nav',testId:'m29-nav-mailbox',title:'Mở hòm thư và nhận quà'});
     this.header.append(place(this.mailboxButton,273,8,118,29));
     this.footer.append(this.art('navigation.backgroundLarge',341,0),this.art('navigation.backgroundXL',-15,1),this.art('navigation.background',512,0));
-    for(const x of [610,643,680])this.footer.append(this.art('chrome.settingBackground',x,3, {width:38,height:39}));
-    this.footer.append(this.art('public.returnBackground',713,1));
+    for(const x of [631,659,687])this.footer.append(this.art('chrome.settingBackground',x,3, {width:38,height:39}));
+    this.footer.append(this.art('public.returnBackground',714,1));
     for(const [screen,label,key,icon,x,y,w,h] of [
       ['shop','Cửa hàng','navigation.shop','navigation.shopLabel',-9,3,96,40],
       ['military','Quân hàm','navigation.militaryRank',null,177,0,104,46],
-      ['crystals','Tinh thể','navigation.crystal',null,281,5,90,38],
-      ['garage','Tank','navigation.blue','navigation.tankLabel',347,6,91,34],
-      ['inventory','Túi đồ','navigation.blue','navigation.bagLabel',518,6,91,34]]) {
+      ['crystals','Tinh thể','navigation.crystal',null,281,6,80,34],
+      ['garage','Tank','navigation.blue','navigation.tankLabel',363,6,91,34],
+      ['inventory','Túi đồ','navigation.blue','navigation.bagLabel',538,6,91,34]]) {
       const button=this.imageButton(key,label,()=>this.navigate(screen),x,y,{width:w,height:h,testId:'m8-nav-'+screen});button.dataset.screen=screen;
       if(icon){const asset=this.assets.get(icon);button.append(place(assetImage(asset,''),(w-asset.width)/2,(h-asset.height)/2,asset.width,asset.height));}
       this.footer.append(button);
     }
-    this.footer.append(this.imageButton('chrome.helper','Trợ thủ',()=>this.navigate('companions'),432,6,
+    this.footer.append(this.imageButton('chrome.helper','Trợ thủ',()=>this.navigate('companions'),456,6,
       {width:80,height:34,testId:'m81314-nav-companions'}));
-    for(const [key,label,x,y,w,h] of [['chrome.friend','Bạn bè chưa mở',87,4,92,38]]) {
-      const button=this.imageButton(key,label,null,x,y,{width:w,height:h,className:'m83-native-unavailable'});button.disabled=true;this.footer.append(button);
-    }
-    for(const [key,label,x] of [['chrome.socialIcon','Cộng đồng chưa mở',615],['chrome.questIcon','Nhiệm vụ chưa mở',649]]) {
-      const button=this.imageButton('public.settings',label,null,x,10,{width:26,height:26,className:'m83-native-unavailable'}),icon=this.assets.get(key);
-      button.append(place(assetImage(icon,''),(26-icon.width)/2,(26-icon.height)/2,icon.width,icon.height));button.disabled=true;this.footer.append(button);
+    // Online-only friend/social entries stay out of the offline UI.
+    {
+      const icon=this.assets.get('chrome.questIcon');
+      const button=this.imageButton('public.settings','Nhiệm vụ',()=>this.navigate('quests'),664,10,
+        {width:26,height:26,testId:'m8-quests'});
+      button.append(place(assetImage(icon,''),(26-icon.width)/2,(26-icon.height)/2,icon.width,icon.height));
+      this.footer.append(button);
     }
     this.settings.textContent='';this.settings.className='m8-button m8-image-button';this.settings.setAttribute('aria-label','Cài đặt');
     this.settings.append(assetImage(this.assets.get('public.settings'),''),place(assetImage(this.assets.get('public.settingsIcon'),''),-2,-2,30,30));
-    this.footer.append(place(this.settings,686,10,26,26),this.exit);
+    this.footer.append(place(this.settings,692,10,26,26),this.exit);
     this.bottomBar=element('div',null,'m81-bottom-bar');
     this.bottomBarMiddle=this.art('chrome.bar_02',38,0,{width:923,height:64});this.bottomBarRight=this.art('chrome.bar_03',961,0);
     this.bottomBar.append(this.art('chrome.bar_01',0,0),this.bottomBarMiddle,this.bottomBarRight);this.stage.insertBefore(this.bottomBar,this.footer);this.resize();
@@ -146,7 +148,7 @@ export class M8UI {
     if(screen==='lobby'&&this.state?.play.phase==='room')screen='room';
     if(this.state?.phase==='ready'&&['room','selecting','loading','scene'].includes(this.state.play.phase)
       &&!['room','selecting','loading'].includes(screen)) {
-      if(this.state.play.phase==='room'&&['garage','crystals','inventory','shop','profile','military','leaderboard','guild','companions','pve','mailbox'].includes(screen)) {}
+      if(this.state.play.phase==='room'&&['garage','crystals','inventory','shop','profile','military','leaderboard','guild','companions','pve','mailbox','quests'].includes(screen)) {}
       else return;
     }
     if(this.screen===screen)return;
@@ -209,6 +211,9 @@ export class M8UI {
       } else if(screen==='mailbox'){
         const {M81329Mailbox}=await import('./m81329_mail_ui.js');if(this.screenToken!==token)return;
         this.controller=new M81329Mailbox({host:this.content,client:this.client,assets:this.assets,onClose:()=>this.navigate('lobby')});
+      } else if(screen==='quests'){
+        this.controller=new M813Quests({host:this.content,client:this.client,
+          assets:{...this.assets.ui.assets,...this.assets.panels.assets},onClose:()=>this.navigate('lobby')});
       } else if(screen==='worldboss'){
         this.controller=new M81330WorldBoss({host:this.content,client:this.client,assets:this.assets,run:this.run,
           onClose:()=>this.navigate('lobby'),onInventory:()=>this.navigate('inventory')});
@@ -346,7 +351,8 @@ export class M8UI {
     this.pkMapSelect.dataset.testid='m89-pk-map';
     this.allies=selectInput(Array.from({length:5},(_,i)=>({value:i,label:String(i)})),setup?.allies?.length??4);
     this.enemies=selectInput(Array.from({length:6},(_,i)=>({value:i,label:String(i)})),setup?.enemies?.length??5);
-    this.botLevel=selectInput(Array.from({length:6},(_,i)=>({value:i+1,label:String(i+1)})),setup?.enemies?.[0]||5);
+    const primaryLevel=Number((this.state.meta.tanks.find(tank=>tank.selected)||this.state.meta.tanks[0])?.level)||1;
+    this.botLevel=selectInput([{value:String(primaryLevel),label:`${primaryLevel} · theo tank chính`}],String(primaryLevel));
     this.allies.dataset.testid='m8-allies';this.enemies.dataset.testid='m8-enemies';this.botLevel.dataset.testid='m8-bot-level';
     this.botGuild=selectInput([{value:'0',label:'Không'},{value:'1',label:'Có · cấp tối đa'}],setup?.bot_guild?'1':'0');
     this.botGuild.title='1 kỹ năng chủ động và 4 kỹ năng bị động cấp tối đa, chọn theo vai trò tank.';
@@ -365,11 +371,13 @@ export class M8UI {
     const syncMode=()=>{
       const next=this.pkMapSelect.value==='test_desert';
       if(next&&!training){normalBots.allies=this.allies.value;normalBots.enemies=this.enemies.value;normalBots.level=this.botLevel.value;}
-      if(next){this.allies.value='0';this.enemies.value='5';this.botLevel.value='6';}
+      if(next){this.allies.value='0';this.enemies.value='5';this.botLevel.value=String(primaryLevel);}
       else if(training){this.allies.value=normalBots.allies;this.enemies.value=normalBots.enemies;this.botLevel.value=normalBots.level;}
       training=next;
-      for(const select of [this.allies,this.enemies,this.botLevel,this.botAI,this.botAIEnemies])select.disabled=training;
-      setText(modeNote,training?'5 tank Lv6 đứng yên, hồi sinh sau 5 giây. Không giới hạn giờ. Quân hàm, Guild và ngọc chọn riêng.'
+      for(const select of [this.allies,this.enemies,this.botAI,this.botAIEnemies])select.disabled=training;
+      this.botLevel.disabled=true;
+      this.botLevel.title='Bot luôn dùng đúng cấp tank chính của người chơi.';
+      setText(modeNote,training?'5 tank đứng yên, cấp theo tank chính, hồi sinh sau 5 giây. Không giới hạn giờ. Quân hàm, Guild và ngọc chọn riêng.'
         :this.pkMapSelect.value==='pk_random'?'Mỗi phòng mới chọn ngẫu nhiên 1 trong 10 map PK và tank bot. Tên bot là tên gốc của tank.'
         :'Chọn bot riêng cho mỗi phe. Để 0 bot cả hai bên nếu chơi toàn người; mời bạn hoặc nhập mã phòng sau khi tạo.');
     };
@@ -378,7 +386,7 @@ export class M8UI {
     counts.append(field('Số bot cùng đội',this.allies),field('Số bot đối thủ',this.enemies));
     policies.append(field('Loại bot cùng đội',this.botAI),field('Loại bot đối thủ',this.botAIEnemies));
     const levels=element('div',null,'m81337-create-pair'),equipment=element('div',null,'m81337-create-pair');
-    levels.append(field('Cấp tank của bot',this.botLevel),field('Quân hàm của bot',this.botMilitary));
+    levels.append(field('Cấp tank của bot (theo tank chính)',this.botLevel),field('Quân hàm của bot',this.botMilitary));
     equipment.append(field('Guild: 1 chủ động, 4 bị động',this.botGuild),field('Ngọc đề cử của bot',this.botCrystals));
     form.append(field('Chế độ và bản đồ',this.pkMapSelect),counts,policies,levels,equipment,modeNote);
     this.createConfirm=actionButton('Tạo phòng',()=>this.run(async()=>{

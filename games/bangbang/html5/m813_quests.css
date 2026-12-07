@@ -1,0 +1,20 @@
+.m813-quest-title{margin:0;text-align:center;font:700 20px/34px Tahoma,Arial,sans-serif;color:#fff6c8;text-shadow:0 1px 2px #05345c}
+.m813-quest-tabs{display:flex;gap:6px}
+.m813-quest-tab{min-height:32px;padding:4px 12px;border:1px solid #8ac7e0;border-radius:6px;background:linear-gradient(#2388bb,#105385);color:#fff;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}
+.m813-quest-tab.is-active{border-color:#ffe37a;box-shadow:inset 0 0 10px #fde59455}
+.m813-quest-list{overflow:auto;border:1px solid #63878d66;background:#061d2790;border-radius:6px;padding:4px}
+.m813-quest-row{display:block;width:100%;margin:0 0 3px;padding:7px 8px;border:1px solid transparent;border-radius:4px;background:#0b334d;color:#eaf7ff;text-align:left;cursor:pointer;font:12px/1.35 Tahoma,Arial,sans-serif}
+.m813-quest-row strong{display:block;font-size:13px;color:#fff8d8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m813-quest-row-state{display:block;margin-top:2px;color:#9fc8dd;font-size:11px}
+.m813-quest-row.is-selected{border-color:#ffe37a;background:#12506f}
+.m813-quest-row.is-complete{border-color:#9bd47a}
+.m813-quest-row.is-claimed{opacity:.72}
+.m813-quest-detail{position:relative;border:1px solid #63878d66;background:#061d2790;border-radius:6px;padding:12px 14px;overflow:auto;color:#eaf7ff;font:13px/1.5 Tahoma,Arial,sans-serif}
+.m813-quest-detail h3{margin:0 0 6px;color:#fff2b0;font-size:16px}
+.m813-quest-desc{margin:0 0 8px;color:#cfe9ff}
+.m813-quest-check{margin:0 0 10px;font-weight:700;color:#fff}
+.m813-quest-rewards{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.m813-quest-rewards span{padding:3px 8px;border:1px solid #63878d66;border-radius:4px;background:#0b334d;color:#ffe59c;font-size:12px}
+.m813-quest-status{margin:8px 0;color:#9fc8dd}
+.m813-quest-status.is-complete{color:#b6f08a;font-weight:700}
+.m813-quest-empty{color:#9fc8dd;font-size:13px}

@@ -19,7 +19,8 @@ const CHARACTER_FIELDS = ['accountId', 'sex', 'level', 'vipTime', 'exp', 'tankEx
 const CURRENCY_FIELDS = ['cash', 'golden', 'silver', 'honor', 'crystal', 'presentPoint'];
 const REPLACE_TANK_OPS = new Set([1, 2, 4, 10, 11, 12, 13, 14, 15, 16, 17, 18]);
 const FIELD_UPDATES = Object.freeze({ 1: 'decorateId', 6: 'elo', 8: 'eloSection', 9: 'goldenPool',
-  10: 'threeVThreeElo', 20: 'credit', 25: 'vipTankTryTime', 26: 'buyTalentPageNum', 27: 'militaryStar' });
+  10: 'threeVThreeElo', 20: 'credit', 25: 'vipTankTryTime', 26: 'buyTalentPageNum', 27: 'militaryStar',
+  28: 'level', 29: 'exp' });
 const own = (object, key) => Object.hasOwn(object || {}, key);
 function pick(source, fields) {
   const result = {};

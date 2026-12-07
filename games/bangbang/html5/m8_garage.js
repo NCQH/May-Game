@@ -54,6 +54,7 @@ export function tankDisplayStats(catalog, tank) {
 export function tankProgression(catalog, tank, meta) {
   const base = catalog.tanks?.[tank.tankId];
   const unavailable = (reason) => ({ kind: 'unavailable', reason, costs: [], affordable: false, nextTank: null });
+  if (tank.locked) return unavailable('Tank chưa mở. Nhận qua nhiệm vụ, sự kiện hoặc cửa hàng.');
   if (!base || base.deferred) return unavailable('Tank này hiện chưa mở nâng cấp.');
   if (tank.containerType !== 0) return unavailable('Chỉ nâng cấp tank đang sở hữu vĩnh viễn.');
   const current = catalog.levels?.[levelKey(tank)];
@@ -135,7 +136,7 @@ export class M8Garage {
     this.run = run || ((task) => task());
     this.onClose=onClose||(()=>{});
     this.onLevelUp=onLevelUp;
-    this.selectedUuid = null; this.group = 'all'; this.page = 0;
+    this.selectedUuid = null; this.selectedLockedId = null; this.group = 'all'; this.page = 0;
     this.pending = false; this.status = ''; this.dialog = null; this.portraits = new Map(); this.disposed = false;
     this.tooltipCleanups = [];
     this.epoch=0;this.connectionGeneration=client.generation;this.levelEffect=null;
@@ -156,8 +157,13 @@ export class M8Garage {
     const signature = `${this.epoch}|${meta.revision}|${snapshot.phase}|${snapshot.play?.phase}|${snapshot.play?.busy || ''}|${snapshot.play?.error || ''}`;
     if (this.signature === signature) return;
     this.signature = signature;
-    if (!meta.tanks.some((tank) => tank.uuid === this.selectedUuid)) {
+    const newlyOwned = this.selectedLockedId
+      && meta.tanks.find((tank) => tank.tankId === this.selectedLockedId);
+    if (newlyOwned) { this.selectedUuid = newlyOwned.uuid; this.selectedLockedId = null; }
+    if (!meta.tanks.some((tank) => tank.uuid === this.selectedUuid)
+        && !(this.selectedLockedId && this.catalog.tanks?.[this.selectedLockedId])) {
       this.selectedUuid = (meta.tanks.find((tank) => tank.selected) || meta.tanks[0])?.uuid || null;
+      this.selectedLockedId = null;
       this.dialog = null;
     }
     this.render();
@@ -270,7 +276,9 @@ export class M8Garage {
       {testId:'m83-garage-close'}),971,4));
     this.renderList(stage);
     const tank = this.snapshot.meta.tanks.find((candidate) => candidate.uuid === this.selectedUuid);
+    const locked = !tank && this.selectedLockedId ? this.catalog.tanks?.[this.selectedLockedId] : null;
     if (tank) this.renderTank(stage, tank);
+    else if (locked) this.renderLockedTank(stage, locked);
     else stage.append(textBlock('Chưa nhận được tank đang sở hữu.', 355, 230, 300));
     if (this.status) {
       const status = textBlock(this.status, 320, 577, 660, { fontSize: '12px', textAlign: 'center' });
@@ -325,7 +333,15 @@ export class M8Garage {
       if (background) button.style.background = `url("${background.url}") center/72px 35px no-repeat`;
       stage.append(positioned(button, 18 + index * 70, 42, 72, 35));
     });
-    const tanks = this.snapshot.meta.tanks.filter((tank) => {
+    const owned = this.snapshot.meta.tanks;
+    const ownedIds = new Set(owned.map((tank) => tank.tankId));
+    // The native garage shows the full tank catalog; instances the profile does
+    // not own are rendered as locked cells instead of disappearing.
+    const locked = Object.values(this.catalog.tanks || {})
+      .filter((tank) => !ownedIds.has(tank.tankId))
+      .map((tank) => ({ tankId: tank.tankId, level: 1, strengthenLevel: 0, selected: false,
+        externalId: 0, uuid: `locked:${tank.tankId}`, locked: true }));
+    const tanks = [...owned, ...locked].filter((tank) => {
       const base = this.catalog.tanks?.[tank.tankId];
       return this.group === 'all' || GROUP[base?.classification] === this.group;
     }).sort((a, b) => (this.catalog.tanks?.[a.tankId]?.sortValue ?? 0) - (this.catalog.tanks?.[b.tankId]?.sortValue ?? 0)
@@ -338,23 +354,38 @@ export class M8Garage {
     tanks.slice(this.page * pageSize, (this.page + 1) * pageSize).forEach((tank, index) => {
       const position = cells[index];
       if (!position) return;
-      const selected = tank.uuid === this.selectedUuid;
-      const button = actionButton('', () => { this.selectedUuid = tank.uuid; this.dialog = null; this.status = ''; this.render(); },
-        { title: `${this.name(tank)} · Cấp ${tank.level} · Cường hóa ${tank.strengthenLevel}`, testId: `garage-tank-${tank.tankId}`, className: 'm8-garage-cell' });
-      button.setAttribute('aria-label', `${this.name(tank)}, cấp ${tank.level}${tank.selected ? ', đang xuất chiến' : ''}`);
+      const isLocked = !!tank.locked;
+      const selected = isLocked ? tank.tankId === this.selectedLockedId : tank.uuid === this.selectedUuid;
+      const button = actionButton('', () => {
+        if (isLocked) { this.selectedLockedId = tank.tankId; this.selectedUuid = null; }
+        else { this.selectedLockedId = null; this.selectedUuid = tank.uuid; }
+        this.dialog = null; this.status = ''; this.render();
+      }, { title: isLocked ? `${this.name(tank)} · Chưa mở`
+        : `${this.name(tank)} · Cấp ${tank.level} · Cường hóa ${tank.strengthenLevel}`,
+      testId: `garage-tank-${tank.tankId}`, className: `m8-garage-cell${isLocked ? ' m8-garage-locked' : ''}` });
+      button.setAttribute('aria-label', isLocked ? `${this.name(tank)}, chưa mở`
+        : `${this.name(tank)}, cấp ${tank.level}${tank.selected ? ', đang xuất chiến' : ''}`);
       button.setAttribute('aria-pressed', String(selected));
       Object.assign(button.style, { padding: '0', border: '0', background: 'transparent' });
       // Current TankCellFrame is104×117 with a 200px AvatarView scaled.5 at(4,5).
       button.append(positioned(this.image('garage.cellNormal'),0,0,104,117));
       if(tank.skinFrameType===1||tank.skinFrameType===2)
         button.append(positioned(this.image(tank.skinFrameType===2?'garage.cellOrangeFrame':'garage.cellPurpleFrame'),7,6,91,104));
-      const avatar=this.portrait(tank,100,'m8-garage-cell-portrait');
-      avatar.style.clipPath='polygon(47px 3px,90.30127px 28px,90.30127px 78px,47px 103px,3.69873px 78px,3.69873px 28px)';
-      button.append(positioned(avatar,4,5,100,100));
+      let avatar=null;
+      try { avatar=this.portrait(tank,100,'m8-garage-cell-portrait'); } catch {}
+      if (avatar) {
+        avatar.style.clipPath='polygon(47px 3px,90.30127px 28px,90.30127px 78px,47px 103px,3.69873px 78px,3.69873px 28px)';
+        button.append(positioned(avatar,4,5,100,100));
+      }
       button.append(positioned(this.image('m85.tank.img_cell_grid2'),31,86,41,23));
-      const level=textBlock(String(tank.level),32,87,40,{fontSize:'14px',textAlign:'center',color:'#fdf83a',fontWeight:'700',
-        fontFamily:'Tahoma,sans-serif',height:'24px',lineHeight:'20px',textShadow:'0 0 2px #0f578d,0 0 2px #0f578d,0 0 2px #0f578d'});
-      level.classList.add('m85-tank-cell-level');button.append(level);
+      if (isLocked) {
+        button.append(textBlock('CHƯA MỞ',28,88,60,{fontSize:'9px',textAlign:'center',color:'#d7ecff',fontWeight:'700',
+          fontFamily:'Tahoma,sans-serif',height:'22px',lineHeight:'20px',textShadow:'0 0 2px #0f578d'}));
+      } else {
+        const level=textBlock(String(tank.level),32,87,40,{fontSize:'14px',textAlign:'center',color:'#fdf83a',fontWeight:'700',
+          fontFamily:'Tahoma,sans-serif',height:'24px',lineHeight:'20px',textShadow:'0 0 2px #0f578d,0 0 2px #0f578d,0 0 2px #0f578d'});
+        level.classList.add('m85-tank-cell-level');button.append(level);
+      }
       if(tank.selected)onBattlePosition=position;
       stage.append(positioned(button, position.x, position.y, 104, 117));
       if(selected)selectedPosition=position;
@@ -369,8 +400,14 @@ export class M8Garage {
     stage.append(this.pager);
   }
 
+  renderLockedTank(stage, base) {
+    this.renderTank(stage, { tankId: base.tankId, level: 1, strengthenLevel: 0, externalId: 0,
+      uuid: `locked:${base.tankId}`, locked: true, containerType: 0, skinFrameType: 0 });
+  }
+
   renderTank(stage, tank) {
     const base = this.catalog.tanks[tank.tankId] || {};
+    const locked = !!tank.locked;
     const progress = tankProgression(this.catalog, tank, this.snapshot.meta);
     stage.append(positioned(this.image('garage.tankNameBackground'), 410, 55),
       textBlock(this.name(tank), 372, 58, 234, { fontSize: '16px', fontWeight: '700', textAlign: 'center' }),
@@ -384,11 +421,11 @@ export class M8Garage {
     stage.append(positioned(this.nativeButton('garage.convertItem','Đổi vật phẩm — chưa mở',null,
       {disabled:true,testId:'garage-convert-unavailable'}),618,240),
       positioned(this.nativeButton('garage.halo','Chọn vòng sáng',()=>{this.dialog='halos';this.haloPage=0;this.status='';this.render();},
-      {disabled:tank.containerType!==0,testId:'garage-halo-open'}),618,300));
+      {disabled:locked||tank.containerType!==0,testId:'garage-halo-open'}),618,300));
     if (tank.selected) stage.append(positioned(this.image('garage.currentTankLabel', 'Đang xuất chiến'), 476, 378));
     else stage.append(positioned(this.nativeButton('garage.setPrimary', 'Đặt làm tank xuất chiến',
       () => this.perform(() => this.client.setPrimaryTank(tank.uuid), 'Đã đổi tank xuất chiến.'),
-      { disabled: !this.canMutate(), testId: 'garage-primary' }), 467, 371.5));
+      { disabled: locked || !this.canMutate(), testId: 'garage-primary' }), 467, 371.5));
 
     garageSkillDisplay(this.catalog,tank).forEach((skill, index) => {
       const x = [415, 475, 534][index], y = index === 0 ? 409 : 410;
@@ -405,7 +442,9 @@ export class M8Garage {
       stage.append(frame);
     });
     stage.append(positioned(this.image('garage.experienceStage'), 354, 447));
-    if(tank.containerType===0)stage.append(textBlock(this.assets.presentation.texts.achievedLevel.replace('@num1@',String(tank.level)),370,510,260,
+    if(locked)stage.append(textBlock('CHƯA SỞ HỮU · nhận qua nhiệm vụ, sự kiện hoặc cửa hàng',370,510,260,
+      {fontSize:'12px',fontWeight:'700',textAlign:'center',color:'#ffd76a'}));
+    else if(tank.containerType===0)stage.append(textBlock(this.assets.presentation.texts.achievedLevel.replace('@num1@',String(tank.level)),370,510,260,
       {fontSize:'14px',fontWeight:'700',textAlign:'center'}));
     stage.append(positioned(this.nativeButton('garage.upgradeLevel', 'Xem nâng cấp tank',
       () => { this.dialog = 'upgrade'; this.render(); }, { disabled: !['advance', 'strengthen'].includes(progress.kind), testId: 'garage-upgrade-open' }), 434, 529));
@@ -431,7 +470,7 @@ export class M8Garage {
     });
     if(skinState.frameTip)stage.append(textBlock(skinState.frameTip,706,541,270,{fontSize:'14px',fontWeight:'700',textAlign:'left'}));
     stage.append(positioned(this.nativeButton('garage.skinButton', 'Chọn trang phục tank', () => { this.skinQuality=null;this.skinScroll=0;this.dialog = 'skins'; this.render(); },
-      { disabled: tank.containerType !== 0, testId: 'garage-skins-open' }), 842, 501));
+      { disabled: locked || tank.containerType !== 0, testId: 'garage-skins-open' }), 842, 501));
     if (!this.canMutate() && !this.pending) stage.append(textBlock('Về sảnh hoặc phòng chờ để đổi tank, nâng cấp và trang phục.', 705, 546, 265, { fontSize: '12px' }));
   }
 

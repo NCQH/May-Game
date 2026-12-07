@@ -1,5 +1,5 @@
 {
-  "cache": "bangbang-web-v48",
+  "cache": "bangbang-web-v52",
   "files": {
     "/games/bangbang/html5/app.js": {
       "sha256": "ebd46940f6092b935d0273df0c6f6fa84af0a315b5897619b6f9888c934dc585",
@@ -21669,6 +21669,282 @@
       "sha256": "17e656fe1f6c2fc061ae2e3f1edd70f6d1a5b69057c0148d1fdb2507ee9f8da4",
       "bytes": 723
     },
+    "/games/bangbang/html5/assets_m8/quest-real/0611851fbd9b66e8ecb9975118aa4d47.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/0624af3958a3eb20379d9e2cd2f3e392.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/0cb039ec0a996626c8a5986913501cab.png": {
+      "sha256": "f6dce3238768ce8eb61945d9daac8cd2dad7b90ab7f6f32f4a6e10375b14d8e2",
+      "bytes": 4137
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/2166ccbf921d4a2df0bfad1ed44ba5f5.png": {
+      "sha256": "1c6c0a178793214db4f9f75719eb2933139f87fc674724df6db0580ed1ffbbaa",
+      "bytes": 1948
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/241e1e08185875f1dd9914e4e74c1e5a.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/26795a347293b45b615f5f623deacaae.png": {
+      "sha256": "30e2d24f7222038d566b3c80d25171edefc8a9e46d4ca3084c876f23344d2e77",
+      "bytes": 3182
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/29f487a9b59322d27fb70bcd70e33ebe.png": {
+      "sha256": "8f6d8e3edb7dece45f3df61328a3fbf8c86a4673c0e34eaaadefef2463c3ed12",
+      "bytes": 7127
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/2b91ca956de461cc1a71b8bd41526f2f.png": {
+      "sha256": "c8e40ccbdddeaf02df0963c87ae8dabf1b0665f41aad7be648f1eba98b8290d5",
+      "bytes": 1488
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/2e0d27a9dae40aebf10d6fadc552cc31.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/310677213f152641c7e3c0069fa68f9b.png": {
+      "sha256": "6ac0b0e41da0ac924efd022f365a0636393e2a3fc4a98d936b5a27fdea044f98",
+      "bytes": 2162
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/31673e6880849513ee3c70e9a6687783.png": {
+      "sha256": "b941b0c6357c0c8684f6491f0c4f4f128ebb6db8711aa8388062530d86b7cc52",
+      "bytes": 2074
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/326cb4eeca79cd4c1f62ccb13d3528c4.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/3a885ffa45309bf5324554e8da94e33c.png": {
+      "sha256": "c137e150832322f288412ac998191836ead95d854eb8b27435d21628f93d54aa",
+      "bytes": 3520
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/3e36a7c716fd733c918c52d5d35d3d41.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/45e28b6100afa4544734abe676bfb9a3.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/4a7177d75eb342c6f3f107c4dc24b33c.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/4e4b20ab6fc9f617967d5191f076b9b2.png": {
+      "sha256": "a3fcc32a2f5f1df40e0968e0c2b5edbcd82701085ebf90049be623390f95ff23",
+      "bytes": 3450
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/59e7554d320819c00208c9c46c162e96.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/5bd1c3078b940dc4302f2757cb2cd3c0.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/6033f344b3919af72df210562623ce94.png": {
+      "sha256": "ffa74d77d692daf2600b2288a1714ee2dd215c08f3ec85e0aa14b32d8dd72756",
+      "bytes": 2657
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/72b886c9a1c816b665789a4d92b24bcd.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/747940b8130e55c9048f9bfa2aecef54.png": {
+      "sha256": "cdeb3a08772d0ec641d806f63b0786f20481da7941ddb19fdc074deb6fafcc01",
+      "bytes": 2193
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/78a5102b8daa973960d1e022a9bba4f6.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/7f896c3d4799355e3c9cb43cf9c497f6.png": {
+      "sha256": "c9b8d654fcd0058782192ba83bf832095c3bf97173874486a492cc1a65083f75",
+      "bytes": 2243
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/88663cbadcfa233198d1e61367f8ff03.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/9867b7880dfa4f60d4eb338f61ef0672.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/a0cf6ad2239b4beec8e8227c519719b5.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/a1f2ea7fb95fb783e63325a03892d7af.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/a9357b1df1854e3be4910053683a9cf2.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/aa06268e86a98e330d5776c048848ec4.png": {
+      "sha256": "094a820ef675e24d784d817d06c7a5c3a3cb6f1bbbb0ea176287d55435c8194c",
+      "bytes": 1782
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/af0e187e589295e4972089daa404fb68.png": {
+      "sha256": "b6a31f23a8c3210a89185323fd6f9ac06d0f40f55d3b6f23b18e7afe46a5791c",
+      "bytes": 2181
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/b25440a0b42017edd473527ae7caef84.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/bda471ca363052bbf0c973504db30f78.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/bdd6a869c2cc16b828a8fbc5548af988.png": {
+      "sha256": "b7ffa27ecdf960b894be9c30e0e87da67ce26a040d237fe7dcce389df18a228b",
+      "bytes": 1851
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/bf472736eb1f5e8d1557ce3f9dd69b1b.png": {
+      "sha256": "f3266f2aac0a29bc52c1c56661d2cd7fb64dd9f6d9f8075ea6cb8433e9d28dd9",
+      "bytes": 2344
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/cbb2c3cce13d6589dab1d7f17bfe1624.png": {
+      "sha256": "8bec4b115286baa759c66e2f88ab20222261c6b51248e827094b553db03fe775",
+      "bytes": 3182
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/dc1e2015143a194bb1f4ab5c51009bc4.png": {
+      "sha256": "c430e83601543fafadca22debd397dda41cb65385993d347f3f4f39d03779fa9",
+      "bytes": 2167
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/e0983f31ed17268300592350159b2ede.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/e2e4539927e997f219dbc641a615bf34.png": {
+      "sha256": "155c0094ddede6bbe96039375ec0915e6f8bd738b1e5bb0b0a48d2f04f753e42",
+      "bytes": 1959
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/e453efeae9c7c03f78b7859c574fddc0.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/e9061927d18c9bf89557fa50001d8793.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/eb580cfa0dc029262023eae77dc30cad.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/f0e60488f8a7e9b14babf72fbea57ae0.png": {
+      "sha256": "29f61bcebc15b0ea3a8c812425363c8cd04422e4ec04ec08b9853064aea403c2",
+      "bytes": 1767
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/f16502dc2247ed02f66aac200633e7e6.png": {
+      "sha256": "3aa1fd8ca8a55e3b888f6ae30ce020f3251e82e80ca8d67fc19db293cf7287a0",
+      "bytes": 8080
+    },
+    "/games/bangbang/html5/assets_m8/quest-real/fa3d15f978b3c75e50aed0973138def0.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/0611851fbd9b66e8ecb9975118aa4d47.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/0624af3958a3eb20379d9e2cd2f3e392.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/241e1e08185875f1dd9914e4e74c1e5a.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/2e0d27a9dae40aebf10d6fadc552cc31.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/326cb4eeca79cd4c1f62ccb13d3528c4.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/3e36a7c716fd733c918c52d5d35d3d41.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/45e28b6100afa4544734abe676bfb9a3.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/4a7177d75eb342c6f3f107c4dc24b33c.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/59e7554d320819c00208c9c46c162e96.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/5bd1c3078b940dc4302f2757cb2cd3c0.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/72b886c9a1c816b665789a4d92b24bcd.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/78a5102b8daa973960d1e022a9bba4f6.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/88663cbadcfa233198d1e61367f8ff03.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/9867b7880dfa4f60d4eb338f61ef0672.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/a0cf6ad2239b4beec8e8227c519719b5.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/a1f2ea7fb95fb783e63325a03892d7af.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/a9357b1df1854e3be4910053683a9cf2.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/b25440a0b42017edd473527ae7caef84.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/bda471ca363052bbf0c973504db30f78.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/e0983f31ed17268300592350159b2ede.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/e453efeae9c7c03f78b7859c574fddc0.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/e9061927d18c9bf89557fa50001d8793.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/eb580cfa0dc029262023eae77dc30cad.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
+    "/games/bangbang/html5/assets_m8/quest/fa3d15f978b3c75e50aed0973138def0.png": {
+      "sha256": "ebf4f635a17d10d6eb46ba680b70142419aa3220f228001a036d311a22ee9d2a",
+      "bytes": 67
+    },
     "/games/bangbang/html5/assets_m8/room_addFriend_86617b71e451.png": {
       "sha256": "86617b71e451dd713001591b4d73136b3b75666746de2e86aa2de9203c5e7493",
       "bytes": 231
@@ -21952,6 +22228,54 @@
     "/games/bangbang/html5/assets_m8/upgrade_upIcon_b5422fe77e9d.png": {
       "sha256": "b5422fe77e9d41b266c6c90615e5d446c191c5c8d68ea4f871b5c5f203621682",
       "bytes": 1506
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/167dd0d684d47f13292e0e274d42a051.jpg": {
+      "sha256": "d86c0653777d5678c579c3a77026a087f5beee967a7b70871dcb39361523c960",
+      "bytes": 1644
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/21e2a7674fecb24766d5575ca33c4c97.png": {
+      "sha256": "7adcdb7ba5aa0e41a38c58bd69e59546ef9a525e344d539f8cbfe4bf08cbc780",
+      "bytes": 34645
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/4592e11321cf46187a3d78ee13c5ad5b.jpg": {
+      "sha256": "e704faa1a61747d064e9daccdef3965c14bec576aafa4d9491decf246844f737",
+      "bytes": 1618
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/46632f72cc5c1244a3d16bd99811406b.png": {
+      "sha256": "919cef8c271f76f9049cbfd20473dbeeeda0c2f8a4473f3c8b7162166ae21553",
+      "bytes": 1393
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/5cbaeaff12f70ce97ec255381e7bcba0.png": {
+      "sha256": "9e4b5a8b3b4e1d4c101f962d6151526017a871cd37aef8a234a69354dc1289af",
+      "bytes": 7321
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/73628e27c8fa9438b31581f29d8fca1e.png": {
+      "sha256": "1d7aedf02ee411739f0981a0c55268ab744f1e6775023f09c273da87863dd890",
+      "bytes": 1892
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/7a05ac5f42b7ea72ce597f02c140034a.png": {
+      "sha256": "fc4adf72983540e0f65961faca769566b0e8b9956dccbf4a9f399b6e947f5634",
+      "bytes": 7263
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/a8565424003c693f95f6968396da6bf9.jpg": {
+      "sha256": "73cfc6e19d05d7f85f80549fe6d30fc2016d92b3331762e1229a5efae722fc25",
+      "bytes": 1607
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/a8d326bb3734212e8edcba21e557b5fe.png": {
+      "sha256": "6be74d8335ea074b775c52bfa1b88b1f8bd7e5d01e7964dac8b85a738360e0bd",
+      "bytes": 7519
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/fe95fe4a9d31241d9ce20466792c3e90.jpg": {
+      "sha256": "f8ab0b146304f7a8a528de52de559c00b9ceb253ffc4f5e22dbaae9e39b6370d",
+      "bytes": 1594
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/girl025.png": {
+      "sha256": "7adcdb7ba5aa0e41a38c58bd69e59546ef9a525e344d539f8cbfe4bf08cbc780",
+      "bytes": 34645
+    },
+    "/games/bangbang/html5/assets_m8/zh_clean/r331_ichigo_space_457ee0daae.jpg": {
+      "sha256": "c4206dd78a04d5a987c3b4fe5cb24bf8cc58e56c13295a6f8899d19ea4b46d0a",
+      "bytes": 1543
     },
     "/games/bangbang/html5/assets_m810/modes/06e69a6b3c0500f11cb1_root_m89pad0_0.png": {
       "sha256": "53121de1dfc0ee67a8816c8b205abe8e51015e1d13512b5d643341a4391ba9b1",
@@ -26682,8 +27006,8 @@
       "bytes": 80431
     },
     "/games/bangbang/html5/changelog.html": {
-      "sha256": "5b24787f5cb58076b329f6c67032053f4956e4a74146e37d67328c942d410980",
-      "bytes": 4590
+      "sha256": "61f5aa3f93042b21b3fa34d9d6b017bfe972c40a57556745ae47520ad34d8230",
+      "bytes": 5304
     },
     "/games/bangbang/html5/combat_protocol.js": {
       "sha256": "28a288a416b4f564ddd55cd3376142260c10f5db37cfb6d21160f1565af474c7",
@@ -26718,8 +27042,8 @@
       "bytes": 326861
     },
     "/games/bangbang/html5/index.html": {
-      "sha256": "4c360c6659c8f3f385c2b66c829d5e7644f1c4b65d1a0aa62df141d12ec97d18",
-      "bytes": 41387
+      "sha256": "eb5d7ceddaea9755844034687187a53ab7109f43599267ad51daebc86a509871",
+      "bytes": 41454
     },
     "/games/bangbang/html5/m3.js": {
       "sha256": "cd427ff7b795cf5c7cbb81a9e59571050ca454625905ad3bebb498c55bff5eb2",
@@ -26838,8 +27162,8 @@
       "bytes": 64314
     },
     "/games/bangbang/html5/m7_robo_ui_catalog.json": {
-      "sha256": "30cebfd2a1c52f72177525b4247ba052394943a856973d7c99ad1dbfb9612d91",
-      "bytes": 18130253
+      "sha256": "dd0cbf0063612d3da956b739d29b901acc798beb1f6550e210bf03a901db5a59",
+      "bytes": 18130307
     },
     "/games/bangbang/html5/m7_robo_world.js": {
       "sha256": "dbd5832c2f7366f30c5e2bc06da6cb3b9b1ff35695d589b64a228b76b13783f9",
@@ -27241,6 +27565,22 @@
       "sha256": "04ce265ef30ca6901ae13575768b1397bf49ea8522c434b22825fd2f544f5ed1",
       "bytes": 20831
     },
+    "/games/bangbang/html5/m813_quest_assets.js": {
+      "sha256": "0aaaf43c2bac5bf83d2c90716698b0e0cfcc73bdf40c1ec64bb8b86e3d27557c",
+      "bytes": 5697
+    },
+    "/games/bangbang/html5/m813_quests.css": {
+      "sha256": "a6193691a5d19e01dfbabe09a128c8ef3840b901d1c6d8e07c54bf713b8bfc21",
+      "bytes": 1881
+    },
+    "/games/bangbang/html5/m813_quests.js": {
+      "sha256": "6575ecea9400fe97162c768b7922d42aeafb83bbb110d47d8a7a4d07851b5096",
+      "bytes": 7381
+    },
+    "/games/bangbang/html5/m813_quests_protocol.js": {
+      "sha256": "6dae7f233ead19c5171783f21b077f2724bb478ad08b51b18145902c71635c04",
+      "bytes": 1163
+    },
     "/games/bangbang/html5/m813_ranked.css": {
       "sha256": "9d4ddc2f09675c2c7f6d4d28e689a3a86b8865e29745064d23f8413cf17110d6",
       "bytes": 2046
@@ -27462,8 +27802,8 @@
       "bytes": 2438
     },
     "/games/bangbang/html5/m83_flash_layout.js": {
-      "sha256": "80d7733161fe8adb387dc94544d89efb330ce2856228cbec2df8c8276fd687da",
-      "bytes": 1530
+      "sha256": "d6de1f25adf97fc933ef7a8c029a51f4047a203fa4044d5d93392dce998b69e0",
+      "bytes": 1622
     },
     "/games/bangbang/html5/m83_presentation_catalog.json": {
       "sha256": "39b4fa5d4ea73530c5984a93fa6e6d6c4faec6cfb253073acb743405127f0949",
@@ -27522,8 +27862,8 @@
       "bytes": 7592
     },
     "/games/bangbang/html5/m84_panels_catalog.json": {
-      "sha256": "c7f08cc317e1a23d2597042c2a1fd50df784e36a1039ece2b8a191be57ea5602",
-      "bytes": 540666
+      "sha256": "3e1a37af06ea696aaa6c2ef29a849fbf2c9483f3329ae98ea8fcd1054033960e",
+      "bytes": 540672
     },
     "/games/bangbang/html5/m84_profile.js": {
       "sha256": "b9a23c227cc81a56670ff357d3133e7f1fa78b1e5f3a7aee6894644e7cdb57ec",
@@ -27598,8 +27938,8 @@
       "bytes": 8631
     },
     "/games/bangbang/html5/m89_pk_catalog.json": {
-      "sha256": "5cf9cbb3f0970a3cba9fa3a9530f645e5c8f47cf4a146c731927b1f770ea9e0d",
-      "bytes": 1672075
+      "sha256": "1895e95a5d5f525539cb1d6cd4f6ce3b2dd6f1418a4831564493bd7af079f287",
+      "bytes": 1672251
     },
     "/games/bangbang/html5/m89_pk_maps.js": {
       "sha256": "418c435694a49567b36eddfaa36292f4d0f66af2247c37266aec1c86561843c8",
@@ -27610,8 +27950,8 @@
       "bytes": 12695
     },
     "/games/bangbang/html5/m8_account_catalog.json": {
-      "sha256": "c752143c5b25975ed22fd662f2e14585abe3e0418899b6d63c863a82684ebf8f",
-      "bytes": 200965
+      "sha256": "18c5a2a95e1e9e05dc9270507e6054643b3d1f028c2003db68fdb29be1ddf17e",
+      "bytes": 200985
     },
     "/games/bangbang/html5/m8_account_protocol.js": {
       "sha256": "bf00a2127f0eaaee02195159fdd3d5b49fd280be1273cf5225f0ef6be551edde",
@@ -27654,28 +27994,28 @@
       "bytes": 10394
     },
     "/games/bangbang/html5/m8_garage.css": {
-      "sha256": "9c3022f8556fb68e076585dd9de291fd1268cd601b98d62f5446e49db949645b",
-      "bytes": 5347
+      "sha256": "66a6b81ae64971d729f28a58259beb4a80548b72dcae72d6fa0d2d1b03a8121f",
+      "bytes": 5637
     },
     "/games/bangbang/html5/m8_garage.js": {
-      "sha256": "be3d77f47fcc7ed9a93696225df3dbdbed0ed941ef89af5948cc4a88a21de398",
-      "bytes": 46934
+      "sha256": "c2b60285fde5c09a00048a51ef33d6a5bda0f227e13746c79a11ccc80cae2801",
+      "bytes": 49332
     },
     "/games/bangbang/html5/m8_garage_catalog.json": {
-      "sha256": "f4c9a5acd172f440aad47df05765db64a825cb3f0149065766897b8840f37049",
-      "bytes": 8476637
+      "sha256": "2f81f7530db3d6187b838310f939cb4a71dc61058f273f577022a408d681b139",
+      "bytes": 8476677
     },
     "/games/bangbang/html5/m8_meta_protocol.js": {
       "sha256": "15a25a769f65f1acb6e01ba79c9c036b32589b77ea5842da2d337f424e26bfb7",
       "bytes": 7084
     },
     "/games/bangbang/html5/m8_meta_state.js": {
-      "sha256": "eef66ceb846acae9b72a958df1dc8297e9f0d16e383e2ffd0edd6fed05cdc704",
-      "bytes": 12037
+      "sha256": "dfb6e5f18af10d733a75e6aa102a89fb801579f230d983a11c6456816ec08028",
+      "bytes": 12063
     },
     "/games/bangbang/html5/m8_ui.js": {
-      "sha256": "0401c8bbcc1bc049fea0a86f7e079390eced262e4137097f63c0ec8b04078854",
-      "bytes": 44365
+      "sha256": "105907900c73c98276e9067ef675346b51345e6d890ba41584e2907c09d2c5db",
+      "bytes": 44680
     },
     "/games/bangbang/html5/m8_ui_catalog.json": {
       "sha256": "d48813773f6b4f006ed0ed7748b9293a790301a210fbe867ed46ba59b89033d6",
@@ -27714,8 +28054,8 @@
       "bytes": 574
     },
     "/games/bangbang/html5/protocol_m8.js": {
-      "sha256": "26d3c97f597ba869577d82703880907b80d7444afa0758b5eb7ba7a32d43c6e4",
-      "bytes": 954
+      "sha256": "c585c079be86a3c55007da9a7c800ece77c24cc9cb15894aa34fe6c2b28854da",
+      "bytes": 1043
     },
     "/games/bangbang/html5/pvp_terrain.js": {
       "sha256": "a88b0304e5d2f821a368ed394d46a2b9b628020203243eb16d8358c61daabb83",
@@ -27750,7 +28090,7 @@
       "bytes": 16263
     },
     "/games/bangbang/html5/startup.js": {
-      "sha256": "66dffe98d9626d5afd73d4ad958d5527bf759ba050758824511e87b7033d8f10",
+      "sha256": "7cd944da4e8cc5ff24edac42d36231e53123167e4f39909d312d4aa0d3f9d7cc",
       "bytes": 12264
     },
     "/games/bangbang/html5/static-server/economy-catalog.json": {
@@ -28377,17 +28717,29 @@
       "sha256": "762481086af4114f734c7481eece53ce0be6812c8eac64c8fb17b9ad3fd122a4",
       "bytes": 10580
     },
+    "/games/bangbang/html5/static-server/exp-rules.json": {
+      "sha256": "af8884aa8081eb553e96c8e3c8c773147bf3ef962a2e986228ce77a317930931",
+      "bytes": 103
+    },
     "/games/bangbang/html5/static-server/frames.json": {
       "sha256": "5b8719116f5dd72d6d92e60e29fadc8e1797693088f322c2b4bc9621b52ed800",
       "bytes": 50956
     },
+    "/games/bangbang/html5/static-server/level-progress.js": {
+      "sha256": "529e1feb4aa08991e148a6c85f21e5a4d8d93257ff2143147bcb0920c9bb666d",
+      "bytes": 599
+    },
+    "/games/bangbang/html5/static-server/level-progress.test.js": {
+      "sha256": "30f4212c7239775d1880c89fbb6d112e4464a99470abc81010a371d4b51fc1e7",
+      "bytes": 1169
+    },
     "/games/bangbang/html5/static-server/local-state.js": {
-      "sha256": "70b5f74ad8830925819e77f0564754f0b05f2ba4a7916478087dcef10e001707",
-      "bytes": 7823
+      "sha256": "3b50ded79cb625b1bac19c44b75f141a2744782b364f8f60b653fd276678fc7a",
+      "bytes": 7996
     },
     "/games/bangbang/html5/static-server/local-state.test.js": {
-      "sha256": "c299baf046f705076ece9e92f5d430614240758f0a2ca1c50ce2f2541a250aef",
-      "bytes": 3947
+      "sha256": "80fe7e8a1773e1fd873f7bb407d1dd82c559443e0f09af8f03e9add8021d2167",
+      "bytes": 4208
     },
     "/games/bangbang/html5/static-server/migrate/legacy-fixture.cjs": {
       "sha256": "1b582e9a4f0852fa620c2cbacacf1d66543bfeb867b60fb5c9d4afe07c314cfd",
@@ -28462,32 +28814,44 @@
       "bytes": 71323
     },
     "/games/bangbang/html5/static-server/pve-battle.js": {
-      "sha256": "0367463f0e817df1a5693730457662111c76ffc0125ac9e34175e890b2cb8dff",
-      "bytes": 14953
+      "sha256": "bf69e7bce8d3da1061686c62334720dea9a19356d8fce0a2d3bce4951dd07885",
+      "bytes": 14998
     },
     "/games/bangbang/html5/static-server/pvp-battle.js": {
-      "sha256": "128f73e01d37edb6da4d5f9193f9fa37dcf7129b4ffaec6a123a6a5896196e27",
-      "bytes": 3656
+      "sha256": "d2da117b94c8d7338cef1844761efbeb44f70f2d9173ab4198dfae14b1c88810",
+      "bytes": 3706
     },
     "/games/bangbang/html5/static-server/pvp-room/FLOW.md": {
       "sha256": "19ca9dad4e90c69b0a50c2d486d052ef21de3cfd35db624b87262539f194556a",
       "bytes": 17193
     },
     "/games/bangbang/html5/static-server/pvp-room/pvp-room.js": {
-      "sha256": "b2a67a9413aab113ce9880b84279f46f93bd53c69b47e43e37ff2a5ed82b977e",
-      "bytes": 27371
+      "sha256": "a3d5402b55378b70a3a3bc01cf045457346c157973118e7b00a63a90c6e80ba1",
+      "bytes": 27436
     },
     "/games/bangbang/html5/static-server/pvp-room/pvp-room.test.js": {
-      "sha256": "d7088e56ffa7d704a1a38b52aec9b48b663d44a738f8afab4893bf520e249add",
-      "bytes": 14880
+      "sha256": "36441b6c5b2689518f05407f3244fa47420e7567aff490fe81ab1abd034d2f2b",
+      "bytes": 14906
+    },
+    "/games/bangbang/html5/static-server/quest-catalog.json": {
+      "sha256": "e2efc24a6e2d6961a04378f100d94442cb141388dc5e5a5c898d978e76f6c71d",
+      "bytes": 307652
+    },
+    "/games/bangbang/html5/static-server/quests.js": {
+      "sha256": "36c2cb6514a0466b96885c398731f43c4e316b79ff256f93da600fa365ae9523",
+      "bytes": 5155
+    },
+    "/games/bangbang/html5/static-server/quests.test.js": {
+      "sha256": "81ddd4da8b9d731d5cc6fe0c2528bc4268506c21ea13b7d792c5f29ac1b4161b",
+      "bytes": 2961
     },
     "/games/bangbang/html5/static-server/shop.js": {
       "sha256": "b93981f240bee35d390db9c01c654277a658d43f3d4b86c10ca95dccf6d537e8",
       "bytes": 5121
     },
     "/games/bangbang/html5/static-server/worker.js": {
-      "sha256": "5a20ab50377a0d232785ecbf94975298a2925164a2fe58b6c4d52adc8befd553",
-      "bytes": 71878
+      "sha256": "9d52f7a6e44197eb521a364fec2172a9928a266583b164fa683da37526d20118",
+      "bytes": 80454
     },
     "/games/bangbang/html5/style.css": {
       "sha256": "75f2809e610ff0f54d299f52542860c84f707699c69ae78125777003787b9083",
@@ -28564,54 +28928,6 @@
     "/games/bangbang/rez/zh_CN/II/bag/462aef52586951bf1696f62f917229a1.png": {
       "sha256": "e3d107182ea0111f6a461554b803405aa0e2b2ac86f10847fefdc54b3147d526",
       "bytes": 1605
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/1ee62559cae4605d13ffda467cc254c6.png": {
-      "sha256": "9b2afc6fcdb2c98189773a2e43ba04c18647b1621ee11c3cb85fc3fa2af5a3ac",
-      "bytes": 1322
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/24e7d419f5eb7ff5a0234c308dc33c1b.png": {
-      "sha256": "59698b4a8216b17f270bbcd7ff80bae5d2e54db1b0949d659aadf53564e5d79d",
-      "bytes": 5047
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/3f75d83b8463feb163a982808f37673c.png": {
-      "sha256": "c950c8e85ad34ca716c3d6b814d4a1a5a365e36207f959721f538a8858f968ae",
-      "bytes": 4337
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/505a44de8c76390e6cbda5988f0c2fb9.png": {
-      "sha256": "f88b92965a12331a0dacfba811b012b55c1014c196f40cc86dea5809882046bb",
-      "bytes": 6290
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/643c2be9264bd759c4831196cee487b4.png": {
-      "sha256": "e9e3f69cfca0be278ec21a980bca92428bb66e699d76dc289937313a80d2ff9b",
-      "bytes": 2516
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/6f6cf5e5745a3ac5439c062228c9ae81.png": {
-      "sha256": "0de22127aa9d76e8d8a4d592811997ce5d03b1d55068ec60e7a81ef9a2bdef13",
-      "bytes": 105455
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/74f22931092799e81d2310ef4950b812.png": {
-      "sha256": "13fb29b1512a2947776e718504b428e717be4f3bde3a523d99fe23b087c37f79",
-      "bytes": 10775
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/776bc5166942d6203df48ffa2bc25ca4.png": {
-      "sha256": "cc3ef7ef4dacd0475e03bdd0e03f641e7be480986731329aff2c981835404014",
-      "bytes": 286
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/b1524a03f75dbe9285860e18e34b6979.png": {
-      "sha256": "a65fd1bc693ed4a9d27216f71bf25f4a25a46d191286577e261811250e1920c5",
-      "bytes": 284
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/e745cc7706fc3785c1c32bd22f03523b.png": {
-      "sha256": "dbaa12f4fc97f000ecdfbf2356dc0c3f9bdafe7f787732016abdf68228d371c2",
-      "bytes": 4728
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/f24f757fe2a2facb79ba219cb4ae9c0f.png": {
-      "sha256": "39aad1249505d4bea5c3ec72e71ddfdae454e814c4f119259acaeedc0745c956",
-      "bytes": 3512
-    },
-    "/games/bangbang/rez/zh_CN/II/bonfire/f9987d30444cdc8547d7b8c2aab27f26.png": {
-      "sha256": "4b5b9b0b57e9a6b8eb60046dd384012d636b689be99a50af1ad066481de3515a",
-      "bytes": 403
     },
     "/games/bangbang/rez/zh_CN/II/bulletin/3218d1153eb55e3dcb88ec0514fbdf34.png": {
       "sha256": "a5e9a5d9a2c6f0a0a3b529dc21f1dd9bda20df78c145dcf1c4a4475f5bd46f83",
@@ -75498,7 +75814,7 @@
       "bytes": 86789
     }
   },
-  "version": "v48",
+  "version": "v52",
   "essential": [
     "/games/bangbang/html5/cache-manifest.json",
     "/games/bangbang/html5/index.html",
@@ -75558,7 +75874,6 @@
     "/games/bangbang/rez/zh_CN/char/afc7e559868280089b890b6989a89276.png",
     "/games/bangbang/rez/zh_CN/char/1690f56de6cbae04d908779ad025726e.png",
     "/games/bangbang/rez/zh_CN/char/a68bcd26d957a35ecb590f9423ea2a94.png",
-    "/games/bangbang/rez/zh_CN/char/21e2a7674fecb24766d5575ca33c4c97.png",
     "/games/bangbang/rez/zh_CN/char/4340c1ef742c4b59894df971ec97a947.png",
     "/games/bangbang/rez/zh_CN/char/27e91caa4ffa122a73635683c5cca286.png",
     "/games/bangbang/rez/zh_CN/char/e5e5385f528fa1f2ed6803bbda95f2cb.png",
@@ -75710,6 +76025,10 @@
     "/games/bangbang/html5/m81345_shop_protocol.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/m81345_shop_transactions.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/m81345_shop_ui.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/m813_quest_assets.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/m813_quests.css?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/m813_quests.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/m813_quests_protocol.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/m813_ranked.css?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/m813_ranked.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/m81_account_paging.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
@@ -81238,6 +81557,75 @@
     "/games/bangbang/html5/assets_m8/public_settingsIcon_0a5e2be18c19.png",
     "/games/bangbang/html5/assets_m8/public_settings_3b91c9fe3fdc.png",
     "/games/bangbang/html5/assets_m8/public_tip_17e656fe1f6c.png",
+    "/games/bangbang/html5/assets_m8/quest-real/0611851fbd9b66e8ecb9975118aa4d47.png",
+    "/games/bangbang/html5/assets_m8/quest-real/0624af3958a3eb20379d9e2cd2f3e392.png",
+    "/games/bangbang/html5/assets_m8/quest-real/0cb039ec0a996626c8a5986913501cab.png",
+    "/games/bangbang/html5/assets_m8/quest-real/2166ccbf921d4a2df0bfad1ed44ba5f5.png",
+    "/games/bangbang/html5/assets_m8/quest-real/241e1e08185875f1dd9914e4e74c1e5a.png",
+    "/games/bangbang/html5/assets_m8/quest-real/26795a347293b45b615f5f623deacaae.png",
+    "/games/bangbang/html5/assets_m8/quest-real/29f487a9b59322d27fb70bcd70e33ebe.png",
+    "/games/bangbang/html5/assets_m8/quest-real/2b91ca956de461cc1a71b8bd41526f2f.png",
+    "/games/bangbang/html5/assets_m8/quest-real/2e0d27a9dae40aebf10d6fadc552cc31.png",
+    "/games/bangbang/html5/assets_m8/quest-real/310677213f152641c7e3c0069fa68f9b.png",
+    "/games/bangbang/html5/assets_m8/quest-real/31673e6880849513ee3c70e9a6687783.png",
+    "/games/bangbang/html5/assets_m8/quest-real/326cb4eeca79cd4c1f62ccb13d3528c4.png",
+    "/games/bangbang/html5/assets_m8/quest-real/3a885ffa45309bf5324554e8da94e33c.png",
+    "/games/bangbang/html5/assets_m8/quest-real/3e36a7c716fd733c918c52d5d35d3d41.png",
+    "/games/bangbang/html5/assets_m8/quest-real/45e28b6100afa4544734abe676bfb9a3.png",
+    "/games/bangbang/html5/assets_m8/quest-real/4a7177d75eb342c6f3f107c4dc24b33c.png",
+    "/games/bangbang/html5/assets_m8/quest-real/4e4b20ab6fc9f617967d5191f076b9b2.png",
+    "/games/bangbang/html5/assets_m8/quest-real/59e7554d320819c00208c9c46c162e96.png",
+    "/games/bangbang/html5/assets_m8/quest-real/5bd1c3078b940dc4302f2757cb2cd3c0.png",
+    "/games/bangbang/html5/assets_m8/quest-real/6033f344b3919af72df210562623ce94.png",
+    "/games/bangbang/html5/assets_m8/quest-real/72b886c9a1c816b665789a4d92b24bcd.png",
+    "/games/bangbang/html5/assets_m8/quest-real/747940b8130e55c9048f9bfa2aecef54.png",
+    "/games/bangbang/html5/assets_m8/quest-real/78a5102b8daa973960d1e022a9bba4f6.png",
+    "/games/bangbang/html5/assets_m8/quest-real/7f896c3d4799355e3c9cb43cf9c497f6.png",
+    "/games/bangbang/html5/assets_m8/quest-real/88663cbadcfa233198d1e61367f8ff03.png",
+    "/games/bangbang/html5/assets_m8/quest-real/9867b7880dfa4f60d4eb338f61ef0672.png",
+    "/games/bangbang/html5/assets_m8/quest-real/a0cf6ad2239b4beec8e8227c519719b5.png",
+    "/games/bangbang/html5/assets_m8/quest-real/a1f2ea7fb95fb783e63325a03892d7af.png",
+    "/games/bangbang/html5/assets_m8/quest-real/a9357b1df1854e3be4910053683a9cf2.png",
+    "/games/bangbang/html5/assets_m8/quest-real/aa06268e86a98e330d5776c048848ec4.png",
+    "/games/bangbang/html5/assets_m8/quest-real/af0e187e589295e4972089daa404fb68.png",
+    "/games/bangbang/html5/assets_m8/quest-real/b25440a0b42017edd473527ae7caef84.png",
+    "/games/bangbang/html5/assets_m8/quest-real/bda471ca363052bbf0c973504db30f78.png",
+    "/games/bangbang/html5/assets_m8/quest-real/bdd6a869c2cc16b828a8fbc5548af988.png",
+    "/games/bangbang/html5/assets_m8/quest-real/bf472736eb1f5e8d1557ce3f9dd69b1b.png",
+    "/games/bangbang/html5/assets_m8/quest-real/cbb2c3cce13d6589dab1d7f17bfe1624.png",
+    "/games/bangbang/html5/assets_m8/quest-real/dc1e2015143a194bb1f4ab5c51009bc4.png",
+    "/games/bangbang/html5/assets_m8/quest-real/e0983f31ed17268300592350159b2ede.png",
+    "/games/bangbang/html5/assets_m8/quest-real/e2e4539927e997f219dbc641a615bf34.png",
+    "/games/bangbang/html5/assets_m8/quest-real/e453efeae9c7c03f78b7859c574fddc0.png",
+    "/games/bangbang/html5/assets_m8/quest-real/e9061927d18c9bf89557fa50001d8793.png",
+    "/games/bangbang/html5/assets_m8/quest-real/eb580cfa0dc029262023eae77dc30cad.png",
+    "/games/bangbang/html5/assets_m8/quest-real/f0e60488f8a7e9b14babf72fbea57ae0.png",
+    "/games/bangbang/html5/assets_m8/quest-real/f16502dc2247ed02f66aac200633e7e6.png",
+    "/games/bangbang/html5/assets_m8/quest-real/fa3d15f978b3c75e50aed0973138def0.png",
+    "/games/bangbang/html5/assets_m8/quest/0611851fbd9b66e8ecb9975118aa4d47.png",
+    "/games/bangbang/html5/assets_m8/quest/0624af3958a3eb20379d9e2cd2f3e392.png",
+    "/games/bangbang/html5/assets_m8/quest/241e1e08185875f1dd9914e4e74c1e5a.png",
+    "/games/bangbang/html5/assets_m8/quest/2e0d27a9dae40aebf10d6fadc552cc31.png",
+    "/games/bangbang/html5/assets_m8/quest/326cb4eeca79cd4c1f62ccb13d3528c4.png",
+    "/games/bangbang/html5/assets_m8/quest/3e36a7c716fd733c918c52d5d35d3d41.png",
+    "/games/bangbang/html5/assets_m8/quest/45e28b6100afa4544734abe676bfb9a3.png",
+    "/games/bangbang/html5/assets_m8/quest/4a7177d75eb342c6f3f107c4dc24b33c.png",
+    "/games/bangbang/html5/assets_m8/quest/59e7554d320819c00208c9c46c162e96.png",
+    "/games/bangbang/html5/assets_m8/quest/5bd1c3078b940dc4302f2757cb2cd3c0.png",
+    "/games/bangbang/html5/assets_m8/quest/72b886c9a1c816b665789a4d92b24bcd.png",
+    "/games/bangbang/html5/assets_m8/quest/78a5102b8daa973960d1e022a9bba4f6.png",
+    "/games/bangbang/html5/assets_m8/quest/88663cbadcfa233198d1e61367f8ff03.png",
+    "/games/bangbang/html5/assets_m8/quest/9867b7880dfa4f60d4eb338f61ef0672.png",
+    "/games/bangbang/html5/assets_m8/quest/a0cf6ad2239b4beec8e8227c519719b5.png",
+    "/games/bangbang/html5/assets_m8/quest/a1f2ea7fb95fb783e63325a03892d7af.png",
+    "/games/bangbang/html5/assets_m8/quest/a9357b1df1854e3be4910053683a9cf2.png",
+    "/games/bangbang/html5/assets_m8/quest/b25440a0b42017edd473527ae7caef84.png",
+    "/games/bangbang/html5/assets_m8/quest/bda471ca363052bbf0c973504db30f78.png",
+    "/games/bangbang/html5/assets_m8/quest/e0983f31ed17268300592350159b2ede.png",
+    "/games/bangbang/html5/assets_m8/quest/e453efeae9c7c03f78b7859c574fddc0.png",
+    "/games/bangbang/html5/assets_m8/quest/e9061927d18c9bf89557fa50001d8793.png",
+    "/games/bangbang/html5/assets_m8/quest/eb580cfa0dc029262023eae77dc30cad.png",
+    "/games/bangbang/html5/assets_m8/quest/fa3d15f978b3c75e50aed0973138def0.png",
     "/games/bangbang/html5/assets_m8/room_addFriend_86617b71e451.png",
     "/games/bangbang/html5/assets_m8/room_cancelReadyDisabled_7bb181119151.png",
     "/games/bangbang/html5/assets_m8/room_cancelReady_9cda182eaeed.png",
@@ -81309,6 +81697,18 @@
     "/games/bangbang/html5/assets_m8/upgrade_progress_states_9067c2e5316f.png",
     "/games/bangbang/html5/assets_m8/upgrade_upIconDisabled_1c414bb28c32.png",
     "/games/bangbang/html5/assets_m8/upgrade_upIcon_b5422fe77e9d.png",
+    "/games/bangbang/html5/assets_m8/zh_clean/167dd0d684d47f13292e0e274d42a051.jpg",
+    "/games/bangbang/html5/assets_m8/zh_clean/21e2a7674fecb24766d5575ca33c4c97.png",
+    "/games/bangbang/html5/assets_m8/zh_clean/4592e11321cf46187a3d78ee13c5ad5b.jpg",
+    "/games/bangbang/html5/assets_m8/zh_clean/46632f72cc5c1244a3d16bd99811406b.png",
+    "/games/bangbang/html5/assets_m8/zh_clean/5cbaeaff12f70ce97ec255381e7bcba0.png",
+    "/games/bangbang/html5/assets_m8/zh_clean/73628e27c8fa9438b31581f29d8fca1e.png",
+    "/games/bangbang/html5/assets_m8/zh_clean/7a05ac5f42b7ea72ce597f02c140034a.png",
+    "/games/bangbang/html5/assets_m8/zh_clean/a8565424003c693f95f6968396da6bf9.jpg",
+    "/games/bangbang/html5/assets_m8/zh_clean/a8d326bb3734212e8edcba21e557b5fe.png",
+    "/games/bangbang/html5/assets_m8/zh_clean/fe95fe4a9d31241d9ce20466792c3e90.jpg",
+    "/games/bangbang/html5/assets_m8/zh_clean/girl025.png",
+    "/games/bangbang/html5/assets_m8/zh_clean/r331_ichigo_space_457ee0daae.jpg",
     "/games/bangbang/html5/assets_m810/modes/06e69a6b3c0500f11cb1_root_m89pad0_0.png",
     "/games/bangbang/html5/assets_m810/modes/180625977820cfa860a7_root_m89pad0_0.png",
     "/games/bangbang/html5/assets_m810/modes/1b88a3ea17f5b5a8bca2_root_m89pad0_0.png",
@@ -82739,6 +83139,14 @@
     "/games/bangbang/html5/m81345_shop_transactions.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/m81345_shop_ui.js",
     "/games/bangbang/html5/m81345_shop_ui.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/m813_quest_assets.js",
+    "/games/bangbang/html5/m813_quest_assets.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/m813_quests.css",
+    "/games/bangbang/html5/m813_quests.css?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/m813_quests.js",
+    "/games/bangbang/html5/m813_quests.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
+    "/games/bangbang/html5/m813_quests_protocol.js",
+    "/games/bangbang/html5/m813_quests_protocol.js?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/m813_ranked.css",
     "/games/bangbang/html5/m813_ranked.css?v=m81345-inventory-click-fix-9e251171f0314e86641a",
     "/games/bangbang/html5/m813_ranked.js",
@@ -83127,7 +83535,10 @@
     "/games/bangbang/html5/static-server/engine/tanks/zhaoyun.js",
     "/games/bangbang/html5/static-server/engine/tanks/zhuge.js",
     "/games/bangbang/html5/static-server/engine/tanks/zoro.js",
+    "/games/bangbang/html5/static-server/exp-rules.json",
     "/games/bangbang/html5/static-server/frames.json",
+    "/games/bangbang/html5/static-server/level-progress.js",
+    "/games/bangbang/html5/static-server/level-progress.test.js",
     "/games/bangbang/html5/static-server/local-state.js",
     "/games/bangbang/html5/static-server/local-state.test.js",
     "/games/bangbang/html5/static-server/migrate/legacy-fixture.cjs",
@@ -83153,6 +83564,9 @@
     "/games/bangbang/html5/static-server/pvp-room/FLOW.md",
     "/games/bangbang/html5/static-server/pvp-room/pvp-room.js",
     "/games/bangbang/html5/static-server/pvp-room/pvp-room.test.js",
+    "/games/bangbang/html5/static-server/quest-catalog.json",
+    "/games/bangbang/html5/static-server/quests.js",
+    "/games/bangbang/html5/static-server/quests.test.js",
     "/games/bangbang/html5/static-server/shop.js",
     "/games/bangbang/html5/static-server/worker.js",
     "/games/bangbang/html5/style.css",
@@ -83177,18 +83591,6 @@
     "/games/bangbang/rez/zh_CN/586fae3aec28ef01bad0349258b6ff69.png",
     "/games/bangbang/rez/zh_CN/650790ab20589becae3e8d0bfcd8c194.png",
     "/games/bangbang/rez/zh_CN/II/bag/462aef52586951bf1696f62f917229a1.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/1ee62559cae4605d13ffda467cc254c6.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/24e7d419f5eb7ff5a0234c308dc33c1b.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/3f75d83b8463feb163a982808f37673c.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/505a44de8c76390e6cbda5988f0c2fb9.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/643c2be9264bd759c4831196cee487b4.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/6f6cf5e5745a3ac5439c062228c9ae81.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/74f22931092799e81d2310ef4950b812.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/776bc5166942d6203df48ffa2bc25ca4.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/b1524a03f75dbe9285860e18e34b6979.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/e745cc7706fc3785c1c32bd22f03523b.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/f24f757fe2a2facb79ba219cb4ae9c0f.png",
-    "/games/bangbang/rez/zh_CN/II/bonfire/f9987d30444cdc8547d7b8c2aab27f26.png",
     "/games/bangbang/rez/zh_CN/II/bulletin/3218d1153eb55e3dcb88ec0514fbdf34.png",
     "/games/bangbang/rez/zh_CN/II/bulletin/360cf053feddcfd44c103c994010c863.png",
     "/games/bangbang/rez/zh_CN/II/bulletin/92028c3419b1d690dac29032adb6aa63.png",
@@ -94911,5 +95313,5 @@
     "/games/bangbang/rez/zh_CN/xml/ff4ec03ed676ac6b48d6d93c6ee5e0fc.xml",
     "/games/bangbang/rez/zh_CN/xml/ff4f9a5e01b37df3c29486b7125198e9.xml"
   ],
-  "bytes": 2808001851
+  "bytes": 2808371534
 }
