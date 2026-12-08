@@ -28802,8 +28802,8 @@
       "bytes": 8678
     },
     "/games/bangbang/html5/static-server/perf/review-regression.cjs": {
-      "sha256": "b9feec0c02f8c5df9f66bb470d0d7c158425c3c7965107b56bf4b46a511568d9",
-      "bytes": 28147
+      "sha256": "0674545b5de7ba5e8d72fe67c72e01b8bfcb3425ae9bc605cb804c5becb25b61",
+      "bytes": 28615
     },
     "/games/bangbang/html5/static-server/perf/serve.cjs": {
       "sha256": "e1f77a29366c660d1ad916b72eb0aa9942c08d5f3568ba03317a157a53c42df2",
@@ -28850,8 +28850,8 @@
       "bytes": 5121
     },
     "/games/bangbang/html5/static-server/worker.js": {
-      "sha256": "9d52f7a6e44197eb521a364fec2172a9928a266583b164fa683da37526d20118",
-      "bytes": 80454
+      "sha256": "f510dd31970e1d5574f8b7ac6dd133ec3bed2d49b1f184f4df6c23190ffa66ca",
+      "bytes": 80478
     },
     "/games/bangbang/html5/style.css": {
       "sha256": "75f2809e610ff0f54d299f52542860c84f707699c69ae78125777003787b9083",
@@ -95313,5 +95313,5 @@
     "/games/bangbang/rez/zh_CN/xml/ff4ec03ed676ac6b48d6d93c6ee5e0fc.xml",
     "/games/bangbang/rez/zh_CN/xml/ff4f9a5e01b37df3c29486b7125198e9.xml"
   ],
-  "bytes": 2808371534
+  "bytes": 2808372026
 }

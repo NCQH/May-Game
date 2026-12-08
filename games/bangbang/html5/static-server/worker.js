@@ -951,7 +951,7 @@ async function load() {
   setProgressProfile(await idbGet('pve-profile'), (profile) => idbSetMany([['pve-profile', structuredClone(profile)]]));
   const savedGarage = await idbGet('garage-state');
   const seedMarker = await idbGet('seed-v1');
-  const fresh = !seedMarker && !savedGarage?.rows?.length;
+  const fresh = !self.__reviewLegacy && !seedMarker && !savedGarage?.rows?.length;
   clearSkinsOnLogin = fresh && !(await idbGet('skins-cleared-v1'));
   const seed = parseBagUuids(frames.gateExtra1100 || new Uint8Array());
   const saved = await idbGet('pve-bag');

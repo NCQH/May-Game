@@ -32,6 +32,8 @@ const { createServer } = require('./serve.cjs');
         import(root + 'm81329_mail_protocol.js'),
       ]);
       const companionMath=await import(root+'m81314_companion_math.js');
+      const levelProgress=await import(root+'static-server/level-progress.js');
+      const questModule=await import(root+'static-server/quests.js');
       const [economyModule,shopModule,economyWire,shopWire]=await Promise.all([
         import(root+'static-server/economy.js'),import(root+'static-server/shop.js'),
         import(root+'m81332_economy_protocol.js'),import(root+'m81345_shop_protocol.js')]);
@@ -40,12 +42,16 @@ const { createServer } = require('./serve.cjs');
         ...localDeps, encodeS1104:engineProtocol.encodeS1104, ...room,
         OfflineEconomy:economyModule.OfflineEconomy,shopPlan:shopModule.shopPlan,selectShop:shopModule.selectShop,
         companionAttributes:companionMath.companionAttributes,
+        addExperience:levelProgress.addExperience,
+        normalizeQuestState:questModule.normalizeQuestState,questSnapshot:questModule.questSnapshot,
+        applyQuestEvent:questModule.applyQuestEvent,initQuestProgress:questModule.initQuestProgress,
+        claimQuest:questModule.claimQuest,
         NAMES:data.NAMES, resolveRequest:data.resolveRequest, crystalReservedCounts:crystalStateModule.crystalReservedCounts,
         buildGarageFrame: local.garageFrame, setProgressProfile() {}, setBag() {},
         preloadPveCatalogs: () => Promise.resolve(), bagLoginFrames: () => [], cityLoginFrames: () => [],
         createPvpBattle() {}, createPveBattle() {} };
       const output = [];
-      const fakeSelf = { name: 'player-' + crypto.randomUUID(), postMessage: m => output.push(m) };
+      const fakeSelf = { name: 'player-' + crypto.randomUUID(), postMessage: m => output.push(m), __reviewLegacy: true };
       const declarations = `const {${Object.keys(deps).join(',')}} = deps;\n`;
       const makeApi = () => new Function('deps', 'self', 'setInterval', declarations + source + `
         return { load, enqueue, startOwned, awardFrame, restoreFrames, addInventoryItem,
