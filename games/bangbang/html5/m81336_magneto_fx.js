@@ -2,8 +2,8 @@ import {m81333ValueSha} from './m81333_skins.js';
 
 // Restore the source two-bar R removal movie without changing the native
 // prop, its 100 ms removal event, either damage pulse or any accepted skin.
-export const M81336_MAGNETO_FX_SHA256='08de158996fe294202612096d43c68de26dd197e5422a2164fe8ceac29f214cc';
-const VALUE_SHA256='68a6b6ae4fbd58eb8671b1c737ea85ff464f2b6bcbe495227c679f8c62d65370';
+export const M81336_MAGNETO_FX_SHA256='70f8319a5aef74ebc7e3a97c95a2bcaeb53cc6aee65abe4f16c7598f8024d439';
+const VALUE_SHA256='38f0d944f1ee396307aff7498a0a505b29c4f662e37d0c96b0f3ba9db8b7ed01';
 const RECORD_SHA256='30e527b58cf339e71df442a50156c453b62596c2f19a4d1d920441ebcf917ea3';
 const loads=new Map();
 const fail=reason=>{throw Error(`Hiệu ứng Magneto chưa khớp nguồn: ${reason}.`);};

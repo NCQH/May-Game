@@ -2,8 +2,8 @@ import {m81333ValueSha} from './m81333_skins.js';
 
 // Only the supplied Time Goddess presentation changes. Native skill IDs,
 // guardian identity, skin readiness, combat parameters and audio are retained.
-export const M81336_TIMEGODDESS_FX_SHA256='85b6f52cdd386dca5cc8d3d0ecdd7c74ff98ee17f719c81cc1752147dd366476';
-const VALUE_SHA256='547d63a34d3add3e0c06ae738c148b03cece3cb81c1e04a08cc8c43d44f2fb72';
+export const M81336_TIMEGODDESS_FX_SHA256='862cf1f7ddb0e540a56846a715baf43a4fdfb8ea64db7f6a0ffecbdffc868baa';
+const VALUE_SHA256='3fa6e44ec586f65e0d22013e4fc2360dbb34597650445ca424397050c60f8daf';
 const INPUT_SHA256='35b77d59e29457d583caff8ede371ebb7458d3f1e2740446e940632f77d658c3';
 const loads=new Map();
 const fail=reason=>{throw Error(`Hiệu ứng Nữ Thần Thời Gian chưa khớp nguồn: ${reason}.`);};

@@ -1559,9 +1559,9 @@
   "source": {
     "assetCatalogSha256": "e25d8a1087f04b0c884591c717042ca8bc5544dd4adb80e7e58c2a7c1ec41da8",
     "baselineCatalogSha256": {
-      "m7_robo_ui_catalog.json": "30cebfd2a1c52f72177525b4247ba052394943a856973d7c99ad1dbfb9612d91",
-      "m8_account_catalog.json": "c752143c5b25975ed22fd662f2e14585abe3e0418899b6d63c863a82684ebf8f",
-      "m8_garage_catalog.json": "f4c9a5acd172f440aad47df05765db64a825cb3f0149065766897b8840f37049"
+      "m7_robo_ui_catalog.json": "dd0cbf0063612d3da956b739d29b901acc798beb1f6550e210bf03a901db5a59",
+      "m8_account_catalog.json": "18c5a2a95e1e9e05dc9270507e6054643b3d1f028c2003db68fdb29be1ddf17e",
+      "m8_garage_catalog.json": "2f81f7530db3d6187b838310f939cb4a71dc61058f273f577022a408d681b139"
     },
     "localeSources": [
       {

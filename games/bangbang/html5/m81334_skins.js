@@ -2,8 +2,8 @@ import {m81333ValueSha} from './m81333_skins.js';
 
 // Only the source-complete Hải Linh cosmetic is enabled. The five other
 // supplied exteriors remain staged, with their original item identity/status.
-export const M81334_SKINS_SHA256='5730a6146233eaa820d0a4f987b8b766b281272d1fdb66fcd407a2077f1eccc3';
-const HYDRATED_SHA256='3e4edb94bcc22160c1269c525038488caf2fc107c15633d98eb828bb172200f2';
+export const M81334_SKINS_SHA256='4b0af5044aa3512c12729a5b13c46d57dc989f53d9b5d9829db69f1b4fe84540';
+const HYDRATED_SHA256='c556bd915333aa03916d514a771476753643c3f4231a19e64c7de683de640a03';
 const TANK=10000079,EXTERNAL=10651,BASE=613,ITEM=2907913;
 const SPIDER='zh_CN/tank/bullet/lightning02.png';
 const SPIDER_SHA='873202feade182d9c7db25b70f23a6cdc0ccaf0928d24d782c36bb4c6e7c3956';

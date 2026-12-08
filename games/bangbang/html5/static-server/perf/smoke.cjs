@@ -26,6 +26,7 @@ function emptyStats() {
   const dataDir = mkdtempSync(join(tmpdir(), 'bangbang-smoke-'));
   const context = await chromium.launchPersistentContext(dataDir, {
     headless: true,
+    args: ['--unlimited-storage'],
     executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
     viewport: { width: 390, height: 844 },
     isMobile: true,
@@ -93,7 +94,9 @@ function emptyStats() {
     await waitLobby().catch(async error => {
       console.error('CREATE DIAGNOSTICS',await page.evaluate(()=>({status:document.querySelector('#bb-create-status')?.textContent,
         player:document.querySelector('#bb-player-status')?.textContent,offline:window.__bbOffline?.profile,
-        state:window.bbM8?.snapshot?.().phase,workers:window.__bbWorker?.constructor?.name})));
+        state:window.bbM8?.snapshot?.().phase,message:window.bbM8?.snapshot?.().message,workers:window.__bbWorker?.constructor?.name,
+        screen:document.querySelector('.m8-shell')?.dataset?.screen,loaded:document.querySelector('.m8-shell')?.classList?.contains('loaded'),
+        body:document.body.innerText.slice(0,2000),error:document.querySelector('.m8-boot-error')?.textContent||document.querySelector('#bb-boot-error')?.textContent})));;
       throw error;
     });
     assert.equal(await page.evaluate(() => window.__bbOffline.profile.name), name);
@@ -557,7 +560,11 @@ function emptyStats() {
     await page.getByTestId('m8-switch-tank').click({ force: true });
     const choice = page.getByTestId(/^garage-tank-\d+$/);
     await choice.first().waitFor();
-    const newTank = (await choice.evaluateAll(nodes => nodes.map(node => Number(node.dataset.testid.split('-').pop())))).find(id => id !== initialTank);
+    assert.ok(await page.locator('.m8-garage-cell.m8-garage-locked').count() > 0, 'locked tanks stay listed');
+    // v52 fresh profiles own only the starting tank; locked cells are visible but
+    // cannot become primary. Fall back to the owned starting tank.
+    const ownedTanks = await page.evaluate(() => window.bbM8.snapshot().meta.tanks.map(tank => tank.tankId));
+    const newTank = ownedTanks.find(id => id !== initialTank) || initialTank;
     assert.ok(newTank);
     await page.getByTestId(`garage-tank-${newTank}`).click({ force: true });
     if(process.argv.includes('--motion-garage')) {
@@ -667,7 +674,7 @@ function emptyStats() {
       if(process.argv.includes('--motion-levelup')) await page.getByTestId('garage-page-0').click({timeout:5000});
       await page.getByTestId(`garage-tank-${newTank}`).click({force:true,timeout:10000});
     }
-    await page.getByTestId('garage-primary').click({ force: true });
+    if (await page.getByTestId('garage-primary').count()) await page.getByTestId('garage-primary').click({ force: true });
     await page.waitForFunction(id => window.bbM8.snapshot().meta.tanks.filter(tank => tank.selected).map(tank => tank.tankId).join() === String(id), newTank, { timeout: 10000 });
     await page.getByTestId('m83-garage-close').click({ force: true });
     await waitLobby();
@@ -978,7 +985,10 @@ function emptyStats() {
         await page.getByTestId('m89-pk-map').selectOption('pk_random');
         await page.getByTestId('m8-allies').selectOption('2');
         await page.getByTestId('m8-enemies').selectOption('3');
-        await page.getByTestId('m8-bot-level').selectOption('4');
+        const botLevel=page.getByTestId('m8-bot-level');
+        assert.equal(await botLevel.isDisabled(),true,'bot level is fixed to the primary tank');
+        const primaryLevel=await page.evaluate(()=>window.bbM8.snapshot().meta.tanks.find(tank=>tank.selected)?.level);
+        assert.equal(Number(await botLevel.inputValue()),primaryLevel);
         await page.screenshot({path:join(tmpdir(),'bangbang-random-pvp-setup.png')});
         await page.getByTestId('m8-create-room').click({timeout:10000});
       } else await page.getByTestId('m82-quick-join').click({ force: true, timeout: 10000 });
@@ -997,10 +1007,11 @@ function emptyStats() {
         assert.equal(bots.filter(b=>b.camp===2).length,3);
         assert.equal(new Set(bots.map(b=>b.tankId)).size,5);
         const catalog=require('../../m8_garage_catalog.json');
+        const primaryLevel=await page.evaluate(()=>window.bbM8.snapshot().meta.tanks.find(tank=>tank.selected)?.level);
         for(const bot of bots) {
           const tank=Object.values(catalog.tanks).find(t=>t.tankId===bot.tankId);
           assert.equal(bot.name,tank.nativeName||tank.name);
-          assert.equal(bot.tankLevel,4);
+          assert.equal(bot.tankLevel,primaryLevel);
           assert.ok(await page.getByText(bot.name,{exact:true}).count(),'native name rendered in room');
         }
         report.randomPvp={mapId:room.mapId,bots};
@@ -1026,7 +1037,12 @@ function emptyStats() {
       },pvpTank,{timeout:10000});
       await page.locator('[data-testid="m8-confirm"]').click({timeout:10000});
       await page.waitForFunction(
-        () => window.bbM8?.snapshot?.().play?.phase === 'scene', null, { timeout:60000 });
+        () => window.bbM8?.snapshot?.().play?.phase === 'scene', null, { timeout:60000 }).catch(async error => {
+          console.error('PVP DIAGNOSTICS', await page.evaluate(() => ({
+            play: window.bbM8.snapshot().play, room: window.bbM8.snapshot().play.room,
+            message: window.bbM8.snapshot().message, body: document.body.innerText.slice(0,600) })));
+          throw error;
+        });
       await page.waitForTimeout(1500);
       if(report.randomPvp) {
         const characters=await page.evaluate(()=>window.bbM8.snapshot().play.scene.characters);

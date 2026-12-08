@@ -1,7 +1,7 @@
 // The supplied November source already contains this art. M33 completes only
 // two approved HTML5 skin bindings; original catalogs/assets remain untouched.
 // No inventory, ownership, skin-quality stats or native combat state lives here.
-export const M81333_SKINS_SHA256='bea7b09f1e139635ce2acf17f96e08120cbc9b647be2c1c7a899de4295fdc6c2';
+export const M81333_SKINS_SHA256='50a9b325f06c4dc74e8db30aeeb6ce14d59d3b4937a160dc962768533f13e0d9';
 const PAIRS=Object.freeze({'10000008:10142':[2900802,2910002],'10000107:865':[2970211]});
 const loads=new Map();
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
